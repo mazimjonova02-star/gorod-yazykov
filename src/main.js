@@ -10,12 +10,14 @@ import L2 from './lines2.json';
 import L3 from './lines3.json';
 import {createLevel2} from './level2.js';
 import {createLevel3} from './level3.js';
+import L4 from './lines4.json';
+import {createLevel4} from './level4.js';
 import {audio} from './audio.js';
 import {createMap} from './map.js';
 import {load,finish,setMid} from './save.js';
 import {createEars} from './ears.js';
 import {norm,like} from './match.js';
-const L={...L1,...L2,...L3};let game=null;
+const L={...L1,...L2,...L3,...L4};let game=null;
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -174,15 +176,17 @@ const tell=(id,soft)=>new Promise(ok=>line(id,ok,soft));
 const askP=(p,r,k,id,o={})=>new Promise(ok=>ask(p,r,k,id,ok,o));
 const fade=async f=>{$('fade').classList.add('on');await new Promise(r=>setTimeout(r,650));f();await new Promise(r=>setTimeout(r,120));$('fade').classList.remove('on')};
 function paper(){const b=$('letter');b.className='on note';$('lText').innerHTML='';for(const[a,c]of[['To the king.','Царю.'],['The workers are hungry.','Работники голодные.'],['We want bread!','Мы хотим хлеба!']]){const p=document.createElement('p'),i=document.createElement('span');p.textContent=a;i.textContent=c;p.append(i);$('lText').append(p)}}
+function book(rows,gap){const b=$('letter');b.className='on note book';$('word').className='';$('lText').innerHTML='';for(const[a,c]of rows){const p=document.createElement('p'),i=document.createElement('span');p.textContent=gap&&a.endsWith(gap)?'The '+gap[0]+' _'.repeat(gap.length-1):a;i.textContent=c;p.append(i);$('lText').append(p)}}
 function letter(){const b=$('letter');b.className='on';const T=[['Dear pilot!','Дорогой пилот!'],['I live in a red house.','Я живу в красном доме.'],['It is near the river.','Он рядом с рекой.'],['Please drop the candy in my garden.','Пожалуйста, сбрось конфеты в мой сад.'],['Thank you! Peter','Спасибо! Питер']];$('lText').innerHTML='';for(const[a,c]of T){const p=document.createElement('p'),i=document.createElement('span');p.textContent=a;i.textContent=c;p.append(i);$('lText').append(p)}
  $('lHear').onclick=e=>{e.currentTarget.blur();audio.say('let',L.let)};$('lTr').onclick=e=>{e.currentTarget.blur();b.classList.toggle('tr')};b.onclick=e=>{if(b.classList.contains('mini')&&e.target.tagName!=='BUTTON')b.classList.remove('mini')};
  return new Promise(ok=>{$('lGo').onclick=e=>{e.stopPropagation();e.currentTarget.blur();b.classList.add('mini');audio.hush();ok()}})}
 const LV={
  2:{make:createLevel2,keys:'WASD или стрелки лететь<br>Shift быстрее<br>',bloom:.12,expo:1.02,title:'Город<br>улыбается',words:'Твои новые слова: ready, river, bridge, church, hungry, candy, wings, drop, letter. И одно испанское: ¡de nada!'},
- 3:{make:createLevel3,keys:'WASD или стрелки ходить<br>Shift бежать<br>',bloom:.16,expo:1,title:'Хлеб<br>для всех',words:'Твои новые слова: bread, empty, follow me, work, water, king, pull, heavy, sand, sit down, want. И одно испанское: ¡vamos!'}};
+ 3:{make:createLevel3,keys:'WASD или стрелки ходить<br>Shift бежать<br>',bloom:.16,expo:1,title:'Хлеб<br>для всех',words:'Твои новые слова: bread, empty, follow me, work, water, king, pull, heavy, sand, sit down, want. И одно испанское: ¡vamos!'},
+ 4:{make:createLevel4,keys:'WASD или стрелки ходить и смотреть<br>На небе можно вести мышью<br>Shift быстрее<br>',bloom:.3,expo:1.12,title:'Звёзды<br>целы',words:'Твои новые слова: sky, star, seven, five, nine, bear, bird, lion, hide, book, bag, north. И одно испанское: ¡mira!'}};
 async function startN(n){if(started)return;started=true;const c=LV[n];if(own&&ears.supported)ears.load();document.body.classList.add('day');$('title').classList.add('off');$('fade').classList.add('on');$('fade').textContent='Загружаю историю';audio.start(true);$('book').querySelector('h2').textContent='Блокнот';$('keys').innerHTML=c.keys+'Пробел говорить, Enter написать<br>H подсказка, R повторить';
  const mid=load().mid,from=mid&&mid.n===n?mid.k:0,noted=[];const note2=(...a)=>{if(noted.some(q=>q[0]===a[0]))return;noted.push(a);note(...a)};if(from)for(const a of mid.notes)note2(...a);
- try{game=await c.make({load:async l=>{const o={};let got=0;await Promise.all(l.map(async k=>{o[k]=await loadM(k);$('fade').textContent='Загружаю историю: '+Math.round(++got/l.length*100)+'%'}));return o},tell,ask:askP,line,word,note:note2,goal,audio,K,joy,touch,later,letter,hideLetter(){$('letter').className=''},paper,hidePaper(){$('letter').className=''},baked,fade,heard:heardUI,expo:v=>{ren.toneMappingExposure=v},from,mark:k=>setMid({n,k,notes:noted}),
+ try{game=await c.make({load:async l=>{const o={};let got=0;await Promise.all(l.map(async k=>{o[k]=await loadM(k);$('fade').textContent='Загружаю историю: '+Math.round(++got/l.length*100)+'%'}));return o},tell,ask:askP,line:(id,soft)=>line(id,null,soft),word,note:note2,goal,audio,K,joy,touch,later,letter,hideLetter(){$('letter').className=''},paper,book,hidePaper(){$('letter').className=''},baked,fade,heard:heardUI,expo:v=>{ren.toneMappingExposure=v},from,mark:k=>setMid({n,k,notes:noted}),
   finish(){$('end').querySelector('h1').innerHTML=c.title;$('end').querySelector('p').textContent=c.words;ended=true;if(ears.on)ears.stop();document.body.classList.remove('play');$('sub').className='';$('end').classList.add('on');$('credit').textContent='Голоса: Kokoro. Распознавание речи: Moonshine.';finish(n)}})}catch(e){console.error(e);$('fade').textContent='Не загрузилось. Проверь интернет и обнови страницу.';return}
  game.n=n;phase='game';glowU.value=1;if(bloom)bloom.strength=c.bloom;ren.toneMappingExposure=c.expo;size();game.step(.03);document.body.classList.add('play');$('fade').classList.remove('on');setTimeout(()=>$('fade').textContent='',900);game.story()}
 let lampOn=0;const toMap=()=>{$('title').classList.add('off');atlas.open(load())};const enter=()=>Object.keys(load().done).length&&!location.hash.startsWith('#play')?toMap():play(+location.hash.slice(5)||1);$('go').onclick=e=>{e.currentTarget.blur();enter()};

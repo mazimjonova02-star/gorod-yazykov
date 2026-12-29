@@ -1,0 +1,7 @@
+import {MathUtils} from 'three';
+// Походка, сидение, взмахи и повороты людей. У всех моделей одни и те же части: body, head, armL/R, legL/R.
+const lerp=MathUtils.lerp;export const bit=(o,n)=>o.getObjectByName(n);
+export function pose(o,dt,sp,T_){const u=o.userData,k=1-Math.exp(-7*dt);u.w=lerp(u.w,Math.min(1,sp/2.6),1-Math.exp(-10*dt));u.ph+=dt*(1.6+sp*2.35);u.sit=lerp(u.sit,u.sitT,k);u.arm=lerp(u.arm,u.armT,k);u.wave=Math.max(0,u.wave-dt);u.wv=lerp(u.wv||0,u.wave>0?1:0,k);const s=Math.sin(u.ph),w=u.w,q=T_+u.ph*.001+o.id;let d=u.yaw-o.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));o.rotation.y+=d*(1-Math.exp(-9*dt));
+  o.position.y=-.62*u.sit+Math.abs(Math.cos(u.ph))*.035*w+u.wv*Math.abs(Math.sin(T_*7+o.id))*.07*(1-u.sit);bit(o,'legL').rotation.x=lerp(s*.62*w,-1.42,u.sit);bit(o,'legR').rotation.x=lerp(-s*.62*w,-1.5,u.sit);bit(o,'legL').rotation.y=.18*u.sit;bit(o,'legR').rotation.y=-.18*u.sit;
+  bit(o,'armL').rotation.x=lerp(lerp(-s*.5*w,-1.25,u.arm),-2.7+Math.sin(T_*8+o.id)*.3,u.wv);bit(o,'armR').rotation.x=lerp(lerp(s*.5*w,-1.25,u.arm),-2.7-Math.sin(T_*8+o.id)*.3,u.wv);if(u.sit>.02){bit(o,'armL').rotation.x=lerp(bit(o,'armL').rotation.x,-.62,u.sit*(1-u.wv));bit(o,'armR').rotation.x=lerp(bit(o,'armR').rotation.x,-.62,u.sit*(1-u.wv))}bit(o,'armL').rotation.z=.05;bit(o,'armR').rotation.z=-.05;
+  bit(o,'body').rotation.x=.05*w-.16*u.arm+Math.sin(q*1.3)*.008;bit(o,'head').rotation.y=Math.sin(q*.6)*.12*(1-w);bit(o,'head').rotation.x=Math.sin(q*.9)*.03}

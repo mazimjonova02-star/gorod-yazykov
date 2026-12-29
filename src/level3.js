@@ -1,10 +1,11 @@
 import * as T from 'three';
+import {pose as move,bit} from './people.js';
 // Уровень 3. Главное здесь голос: им ведут за собой людей. Камера смотрит всегда в одну сторону.
 const R=Math.random,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;
 export async function createLevel3(api){
  const{load,tell,ask,word,note,goal,audio,K,joy,touch,finish,later,paper,hidePaper,baked,mark,from}=api;
  const M=await load(['ehero','emom','ew1','ew2','ew3','eguard','escribe','mud0','mud1','mud2','palm','cliff0','cliff1','wall','statue','temple','column','sphinx','jar','basket','grain','torch','donkey','hoopoe','stele']);
- const scene=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,400),bit=(o,n)=>o.getObjectByName(n);scene.fog=new T.Fog(0xffffff,40,150);
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,400);scene.fog=new T.Fog(0xffffff,40,150);
  // небо и время суток: 0 утро, 1 полдень, 2 закат, 3 ночь, 4 рассвет
  const DAY=[{t:0x5f9fd0,m:0xf6cf9e,b:0xffe2ae,s:0xffc98a,i:3.1,h:1.25,d:[-26,26,20],e:1},{t:0x3f8fd2,m:0xbfe0ec,b:0xf6e3c0,s:0xfff0d2,i:3.7,h:1.5,d:[-6,44,14],e:.98},{t:0x4a5a9c,m:0xf08a54,b:0xffb566,s:0xff8f45,i:3.1,h:1.0,d:[34,17,12],e:1.02},{t:0x070f2a,m:0x18305c,b:0x2c4a78,s:0x8fb0ff,i:.8,h:.42,d:[-18,34,16],e:1.18},{t:0x6d8fd0,m:0xffa988,b:0xffd79a,s:0xffb27a,i:3.2,h:1.2,d:[-34,18,14],e:1.02}].map(q=>({...q,t:new T.Color(q.t),m:new T.Color(q.m),b:new T.Color(q.b),s:new T.Color(q.s)}));
  const su={t:{value:new T.Color},m:{value:new T.Color},b:{value:new T.Color},n:{value:0}};
@@ -89,10 +90,6 @@ export async function createLevel3(api){
   if(from===2){hero.position.set(-1,0,-61.5);stX=stT=7.05;crew.forEach((m,i)=>m.position.set(-2+(i%3),0,-60+i*.3))}
   snap=true;if(from<1){await part1();mark(1)}if(from<2){await part2();mark(2)}await part3()}
  let hide=false;
- function pose(o,dt,sp){const u=o.userData,k=1-Math.exp(-7*dt);u.w=lerp(u.w,Math.min(1,sp/2.6),1-Math.exp(-10*dt));u.ph+=dt*(1.6+sp*2.35);u.sit=lerp(u.sit,u.sitT,k);u.arm=lerp(u.arm,u.armT,k);u.wave=Math.max(0,u.wave-dt);u.wv=lerp(u.wv||0,u.wave>0?1:0,k);const s=Math.sin(u.ph),w=u.w,q=T_+u.ph*.001+o.id;let d=u.yaw-o.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));o.rotation.y+=d*(1-Math.exp(-9*dt));
-  o.position.y=-.62*u.sit+Math.abs(Math.cos(u.ph))*.035*w+u.wv*Math.abs(Math.sin(T_*7+o.id))*.07*(1-u.sit);bit(o,'legL').rotation.x=lerp(s*.62*w,-1.42,u.sit);bit(o,'legR').rotation.x=lerp(-s*.62*w,-1.5,u.sit);bit(o,'legL').rotation.y=.18*u.sit;bit(o,'legR').rotation.y=-.18*u.sit;
-  const gd=o.userData.guard;bit(o,'armL').rotation.x=lerp(lerp(-s*.5*w,-1.25,u.arm),-2.7+Math.sin(T_*8+o.id)*.3,u.wv);bit(o,'armR').rotation.x=lerp(lerp(s*.5*w,-1.25,u.arm),-2.7-Math.sin(T_*8+o.id)*.3,u.wv);if(u.sit>.02){bit(o,'armL').rotation.x=lerp(bit(o,'armL').rotation.x,-.62,u.sit*(1-u.wv));bit(o,'armR').rotation.x=lerp(bit(o,'armR').rotation.x,-.62,u.sit*(1-u.wv))}bit(o,'armL').rotation.z=.05;bit(o,'armR').rotation.z=-.05;
-  bit(o,'body').rotation.x=.05*w-.16*u.arm+Math.sin(q*1.3)*.008;bit(o,'head').rotation.y=Math.sin(q*.6)*.12*(1-w);bit(o,'head').rotation.x=Math.sin(q*.9)*.03}
  for(const q of guards)q.userData.guard=1;
  function step(dt){T_+=dt;const p=hero.position,asp=innerWidth/innerHeight,tall=asp<1;if(cam.aspect!==asp){cam.aspect=asp;cam.fov=tall?58:42;cam.updateProjectionMatrix()}
   tod=tod<todT?Math.min(todT,tod+dt*(todT>2.5?.42:.16)):todT;setDay(tod);
@@ -106,7 +103,7 @@ export async function createLevel3(api){
   if(wantAt&&Math.hypot(p.x-wantAt.x,p.z-wantAt.z)<wantAt.r){const w=wantAt;wantAt=null;mkAt=null;free=false;w.ok()}
   for(const o of folk){const u=o.userData;let v=o===hero?sp:0,tx,tz,f=null,mx=u.fast?6:3.1;if(u.mode==='go'){tx=u.x;tz=u.z;f=u.face}else if(u.mode==='follow'){const i=crew.indexOf(o),row=(i/3|0),c=(i%3)-1,t=trail[Math.min(trail.length-1,4+row*4)]||[p.x,p.z+1.6+row*1.4,Math.PI];const narrow=Math.abs(o.position.z-WZ)<3.5?.45:1;tx=t[0]+Math.cos(t[2])*c*1.15*narrow+(trail.length?0:c);tz=t[1]-Math.sin(t[2])*c*1.15*narrow+(trail.length?0:0);mx=6}
    if(tx!==undefined&&!(o===hero&&sp)){const dx=tx-o.position.x,dz=tz-o.position.z,d=Math.hypot(dx,dz);if(d>(u.mode==='follow'?.35:.06)&&u.sit<.4){const s=Math.min(mx,d*3+.4,d/dt);o.position.x+=dx/d*s*dt;o.position.z+=dz/d*s*dt;v=s;if(s>.5)u.yaw=Math.atan2(dx,dz)}else if(f!=null)u.yaw=f}
-   pose(o,dt,v)}
+   move(o,dt,v,T_)}
   for(let i=0;i<crew.length;i++)for(let j=i+1;j<crew.length;j++){const a=crew[i],b=crew[j];if(a.userData.mode!=='follow')continue;const dx=b.position.x-a.position.x,dz=b.position.z-a.position.z,d=Math.hypot(dx,dz);if(d<.62&&d>.001){const k=(.62-d)*.5/d;a.position.x-=dx*k;a.position.z-=dz*k;b.position.x+=dx*k;b.position.z+=dz*k}}
   if(sp&&Math.floor(hero.userData.ph/Math.PI)!==step.f){step.f=Math.floor(hero.userData.ph/Math.PI);audio.step()}
   // предметы
