@@ -1,5 +1,5 @@
 // Готовые файлы из public/audio играют первыми. Если файла нет, говорит голос браузера.
-let ac,out,amb,ui,eng,speaking=false;const set=Object.assign({bg:true,voice:true},(()=>{try{return JSON.parse(localStorage.getItem('gorod-set'))||{}}catch(e){return{}}})());let duckOn=false;let have={},cur=null,drumT=null;
+let ac,out,amb,ui,eng,blz,speaking=false;const set=Object.assign({bg:true,voice:true},(()=>{try{return JSON.parse(localStorage.getItem('gorod-set'))||{}}catch(e){return{}}})());let duckOn=false;let have={},cur=null,drumT=null;
 fetch('audio/manifest.json').then(r=>r.ok?r.json():{}).then(j=>have=j).catch(()=>{});
 const syn=window.speechSynthesis;if(syn)syn.getVoices();
 const want={radio:[/Daniel|Arthur|Google UK English Male/,'en-GB',.95,.68],farmer:[/Lee|Gordon|Fred|Google UK English Male|Aaron/,'en-AU',.75,.68],hero:[/Samantha|Karen|Ava|Google US English/,'en-US',1.1,.68]  ,kid:[/Samantha|Karen|Ava|Google US English/,'en-US',1.6,.7],boy:[/Samantha|Karen|Ava|Google US English/,'en-US',1.35,.7],spanish:[/M[oó]nica|Paulina|Google español/,'es-ES',1.1,.7]};
@@ -9,6 +9,9 @@ export const audio={
  voiced:()=>Object.keys(have).length>0,
  // гул моторов: 0 выключить, 1 полёт
  engine(v){if(!ac)return;if(!eng){eng=ac.createGain();eng.gain.value=0;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=210;for(const q of[52,53.1,78.5]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=q;o.connect(f);o.start()}f.connect(eng).connect(amb)}eng.gain.setTargetAtTime(v*.05,ac.currentTime,.8)},
+ // гул и треск огня
+ fire(){noise(.7,420,.22,.6,'lowpass');noise(.25,1500,.06,.6)},crack(){noise(.03+Math.random()*.05,1400+Math.random()*2200,.05+Math.random()*.08,1.4)},
+ blaze(v){if(!ac)return;if(!blz){blz=ac.createGain();blz.gain.value=0;const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),a=b.getChannelData(0);let l=0;for(let i=0;i<a.length;i++){l=l*.97+(Math.random()*2-1)*.06;a[i]=l*(.7+.3*Math.sin(i/ac.sampleRate*Math.PI*4/3))}n.buffer=b;n.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=520;n.connect(f).connect(blz).connect(amb);n.start()}blz.gain.setTargetAtTime(v,ac.currentTime,.6)},
  start(day){try{ac=new(window.AudioContext||webkitAudioContext)();ui=ac.createGain();ui.gain.value=.8;ui.connect(ac.destination);amb=ac.createGain();amb.gain.value=set.bg?.8:0;amb.connect(ac.destination);out=amb;const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),a=b.getChannelData(0);let l=0;for(let i=0;i<a.length;i++){l=l*.985+(Math.random()*2-1)*.05;a[i]=l}const n=ac.createBufferSource(),F=ac.createBiquadFilter(),G=ac.createGain(),lf=ac.createOscillator(),lg=ac.createGain();n.buffer=b;n.loop=true;F.type='lowpass';F.frequency.value=420;G.gain.value=.3;lf.frequency.value=.11;lg.gain.value=.14;lf.connect(lg).connect(G.gain);n.connect(F).connect(G).connect(out);n.start();lf.start();setInterval(()=>{if(day||document.hidden||Math.random()<.4)return;for(let i=0;i<4;i++)tone(4300+Math.random()*250,.035,.012,'sine',i*.06)},1300)}catch(e){}},
  // пока игра слушает, ветер и барабаны почти молчат, иначе они попадают в микрофон
  duck(on){duckOn=on;gains()},

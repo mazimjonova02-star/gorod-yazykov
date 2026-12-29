@@ -12,12 +12,14 @@ import {createLevel2} from './level2.js';
 import {createLevel3} from './level3.js';
 import L4 from './lines4.json';
 import {createLevel4} from './level4.js';
+import L5 from './lines5.json';
+import {createLevel5} from './level5.js';
 import {audio} from './audio.js';
 import {createMap} from './map.js';
 import {load,finish,setMid} from './save.js';
 import {createEars} from './ears.js';
 import {norm,like} from './match.js';
-const L={...L1,...L2,...L3,...L4};let game=null;
+const L={...L1,...L2,...L3,...L4,...L5};let game=null;
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -152,7 +154,7 @@ function talkSR(){if(!started||ended)return;if(rec){keep=false;const r=rec;r.sto
   r.onend=()=>{if(rec!==r)return;if(!done&&!wave&&last)return accept([last]);const k=keep&&phase==='wave';close();if(k)setTimeout(()=>{if(!rec&&phase==='wave'&&keep)talkSR()},120);else if(!any)heardUI('Не слышно. Нажми и скажи ещё раз.')};
   try{r.start()}catch(e){close();heardUI('Микрофон не включился. Нажми ещё раз.')}}
 function hear(a,typed){if(want&&want.write&&!typed){$('type').classList.add('on');$('say').focus();return heardUI('А это нужно написать')}const t=a.map(x=>x.toLowerCase().trim());heardUI('«'+a[0].trim()+'»');
-  if(want){const w=want;if(t.some(x=>w.k.test(x)||like(x,w.p))){fails=0;if(!w.many){want=null;prompt()}heardUI('«'+a[0].trim()+'»','ok');audio.good();return w.f()}fails++;audio.miss();showHint();heardUI('Я услышала «'+a[0].trim()+'». Попробуй: '+want.p);return}
+  if(want){const w=want;if(t.some(x=>w.k.test(x)||like(x,w.p))){fails=0;if(!w.many){want=null;prompt()}heardUI('«'+a[0].trim()+'»','ok');audio.good();return w.f(t.join(' '))}fails++;audio.miss();showHint();heardUI('Я услышала «'+a[0].trim()+'». Попробуй: '+want.p);return}
   if(t.some(x=>/jump/.test(x))){pl.vy=5.4;audio.whoosh()}else if(t.some(x=>/dance|dancing/.test(x)))pl.dance=6}
 function prompt(){const p=$('prompt');if(!want){p.className='';return}p.className='on';$('phrase').textContent=want.g&&!want.open?want.g:want.p;$('hint').textContent=want.r||'';if(want.write){$('type').classList.add('on');$('say').focus()}$('bHint').hidden=!want.g||want.open}
 function ask(p,r,k,id,f,o={}){want={p,r,k,id,f,...o,t:T_};fails=0;prompt()}
@@ -183,7 +185,8 @@ function letter(){const b=$('letter');b.className='on';const T=[['Dear pilot!','
 const LV={
  2:{make:createLevel2,keys:'WASD или стрелки лететь<br>Shift быстрее<br>',bloom:.12,expo:1.02,title:'Город<br>улыбается',words:'Твои новые слова: ready, river, bridge, church, hungry, candy, wings, drop, letter. И одно испанское: ¡de nada!'},
  3:{make:createLevel3,keys:'WASD или стрелки ходить<br>Shift бежать<br>',bloom:.16,expo:1,title:'Хлеб<br>для всех',words:'Твои новые слова: bread, empty, follow me, work, water, king, pull, heavy, sand, sit down, want. И одно испанское: ¡vamos!'},
- 4:{make:createLevel4,keys:'WASD или стрелки ходить и смотреть<br>На небе можно вести мышью<br>Shift быстрее<br>',bloom:.3,expo:1.12,title:'Звёзды<br>целы',words:'Твои новые слова: sky, star, seven, five, nine, bear, bird, lion, hide, book, bag, north. И одно испанское: ¡mira!'}};
+ 4:{make:createLevel4,keys:'WASD или стрелки ходить и смотреть<br>На небе можно вести мышью<br>Shift быстрее<br>',bloom:.3,expo:1.12,title:'Звёзды<br>целы',words:'Твои новые слова: sky, star, seven, five, nine, bear, bird, lion, hide, book, bag, north. И одно испанское: ¡mira!'},
+ 5:{make:createLevel5,keys:'WASD или стрелки ходить<br>Shift бежать<br>',bloom:.24,expo:1.05,title:'Город<br>живёт',words:'Твои новые слова: fire, window, wake up, run, big, hole, cheese, under, behind, city, pull down и пять цветов. И одно испанское: ¡corre!'}};
 async function startN(n){if(started)return;started=true;const c=LV[n];if(own&&ears.supported)ears.load();document.body.classList.add('day');$('title').classList.add('off');$('fade').classList.add('on');$('fade').textContent='Загружаю историю';audio.start(true);$('book').querySelector('h2').textContent='Блокнот';$('keys').innerHTML=c.keys+'Пробел говорить, Enter написать<br>H подсказка, R повторить';
  const mid=load().mid,from=mid&&mid.n===n?mid.k:0,noted=[];const note2=(...a)=>{if(noted.some(q=>q[0]===a[0]))return;noted.push(a);note(...a)};if(from)for(const a of mid.notes)note2(...a);
  try{game=await c.make({load:async l=>{const o={};let got=0;await Promise.all(l.map(async k=>{o[k]=await loadM(k);$('fade').textContent='Загружаю историю: '+Math.round(++got/l.length*100)+'%'}));return o},tell,ask:askP,line:(id,soft)=>line(id,null,soft),word,note:note2,goal,audio,K,joy,touch,later,letter,hideLetter(){$('letter').className=''},paper,book,hidePaper(){$('letter').className=''},baked,fade,heard:heardUI,expo:v=>{ren.toneMappingExposure=v},from,mark:k=>setMid({n,k,notes:noted}),
