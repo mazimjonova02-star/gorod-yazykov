@@ -3,7 +3,7 @@ const RATE=16000;
 export function createEars({onState,onLevel,onText,busy}){
  let w=null,ready=false,failed=false,pct=0,ctx=null,stream=null,node=null,on=false,starting=null,id=0,out=0,seq=0;
  let floor=.004,pre=[],buf=[],talk=false,quiet=0,loud=0,len=0,lastPart=0,silent=0,peak=0,device='';
- function load(){if(w||failed)return;try{w=new Worker('ears.js?v=5')}catch(e){failed=true;return onState('fail')}
+ function load(){if(w||failed)return;try{w=new Worker('ears.js?v=6')}catch(e){failed=true;return onState('fail')}
   w.onerror=()=>{failed=true;w=null;onState('fail')};
   w.onmessage=e=>{const m=e.data;if(m.k==='load'){pct=m.v;if(on)onState('load',pct)}else if(m.k==='ready'){ready=true;if(on)onState('listen')}else if(m.k==='fail'){console.warn('ears',m.v);failed=true;onState('fail')}else{out--;const f=m.id.final;if(m.id.seq===seq||f)onText(m.t,f)}}}
  function send(a,final){const n=a.reduce((s,b)=>s+b.length,0),pcm=new Float32Array(n+3200);let o=1600,mx=0;for(const b of a){pcm.set(b,o);o+=b.length;for(const v of b)mx=Math.max(mx,Math.abs(v))}if(mx>0){const g=Math.min(30,.7/mx);for(let i=0;i<pcm.length;i++)pcm[i]*=g}out++;w.postMessage({id:{n:++id,seq,final},pcm},[pcm.buffer])}

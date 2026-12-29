@@ -17,7 +17,7 @@
 "e16":["old","It is too heavy! One more time!","Она слишком тяжёлая! Ещё раз!"],
 "e17":["paint","It does not move. Look at the old picture over there!","Она не двигается. Посмотри на старый рисунок вон там!"],
 "e18":["old","Water on the sand? Good idea! Let's try!","Вода на песок? Хорошая идея! Давай попробуем!"],
-"e19":["old","Now pull!","А теперь тяните!"],
+"e19":["old","Now pull the rope!","А теперь тяните верёвку!"],
 "e20":["man","It moves! Now it is easy!","Она двигается! Теперь легко!"],
 "e21":["old","This is the temple. The king can see us here. What do we do?","Это храм. Здесь царь может нас увидеть. Что нам делать?"],
 "e22":["old","Good idea. We sit here and we wait.","Хорошая идея. Мы сидим здесь и ждём."],
@@ -36,6 +36,6 @@
 "e35":["story","The men who built the tombs of the kings sat down and did not work.","Люди, которые строили гробницы царей, сели и не работали."],
 "e36":["story","A writer wrote it down. We can read his words today.","Писец всё записал. Мы можем прочитать его слова сегодня."],
 "e37":["old","Three baskets. They are not empty now!","Три корзины. Теперь они не пустые!"],
-"u_bread":["hero","Where is the bread?",""],"u_hungry":["hero","Are you hungry?",""],"u_follow":["hero","Follow me!",""],"u_nowork":["hero","No bread, no work!",""],"u_water":["hero","I have water.",""],"u_workers":["hero","We are workers.",""],"u_king":["hero","To the king!",""],"u_weh":["hero","We are hungry!",""],"u_pull":["hero","Pull!",""],"u_sand":["hero","Water on the sand.",""],"u_sit":["hero","Sit down!",""],"u_drink":["hero","Water!",""],"u_no":["hero","No! We are hungry!",""],"u_want":["hero","We want bread.",""],"u_vamos":["spanish","¡Vamos!",""],"u_thanks":["hero","Thank you!",""],
+"u_bread":["hero","Where is the bread?",""],"u_hungry":["hero","Are you hungry?",""],"u_follow":["hero","Follow me!",""],"u_nowork":["hero","No bread, no work!",""],"u_water":["hero","I have water.",""],"u_workers":["hero","We are workers.",""],"u_king":["hero","To the king!",""],"u_weh":["hero","We are hungry!",""],"u_pull":["hero","Pull the rope!",""],"u_sand":["hero","Water on the sand.",""],"u_sit":["hero","Sit down!",""],"u_drink":["hero","Here is water!",""],"u_no":["hero","No! We are hungry!",""],"u_want":["hero","We want bread.",""],"u_vamos":["spanish","¡Vamos!",""],"u_thanks":["hero","Thank you!",""],
 "u_empty":["hero","empty",""],"u_heavy":["hero","heavy",""],"u_basket":["hero","basket",""]
 }
