@@ -116,4 +116,4 @@ export async function createLevel4(api){
   const c=mode==='sky'?cam.position:cine?cl:p;key.target.position.set(Math.round(c.x),0,Math.round(c.z-2));key.position.copy(key.target.position).addScaledVector(moonV,60);
   lamps.sort((a,b)=>a.p.distanceToSquared(c)-b.p.distanceToSquared(c));pool.forEach((l,i)=>{const q=lamps[i];l.position.copy(q.p);const d=q.p.distanceTo(c);l.intensity=(13+Math.sin(T_*10+i*2)*1.2)*q.k*clamp((24-d)/8,0,1)})}
  const cv2=new T.Quaternion();
- return{scene,cam,step,story,hint(){hinted=true},get dbg(){return{x:hero.position.x,z:hero.position.z,at:wantAt&&[wantAt.x,wantAt.z],mode,left:tgt&&tgt.v.filter((v,i)=>!tgt.lit[i]).map(v=>[Math.atan2(v.x,-v.z),Math.asin(v.y)]),asked:[...asked]}},warp(x,z){hero.position.x=x;hero.position.z=z},aim(a,b){yaw=a;pit=b}}}
+ return{scene,cam,step,story,hint(){hinted=true},get noJoy(){return mode==="sky"},get dbg(){return{x:hero.position.x,z:hero.position.z,at:wantAt&&[wantAt.x,wantAt.z],mode,left:tgt&&tgt.v.filter((v,i)=>!tgt.lit[i]).map(v=>[Math.atan2(v.x,-v.z),Math.asin(v.y)]),asked:[...asked]}},warp(x,z){hero.position.x=x;hero.position.z=z},aim(a,b){yaw=a;pit=b}}}
