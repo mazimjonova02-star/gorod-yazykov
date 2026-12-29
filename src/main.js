@@ -11,7 +11,7 @@ const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'hig
 ren.toneMapping=T.ACESFilmicToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene(), cam=new T.PerspectiveCamera(55,1,.1,600);
 let quality=1,slow=0;
-function size(){ren.setPixelRatio(Math.min(devicePixelRatio,touch?1.5:2)*quality);ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?68:55;cam.updateProjectionMatrix()}
+function size(){ren.setPixelRatio(Math.min(devicePixelRatio,1.5)*quality);ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?68:55;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 // земля
 const height=(x,z)=>{const d=Math.hypot(x,z-8),k=clamp((d-34)/40,0,1);return k*(Math.sin(x*.09)*1.3+Math.cos(z*.075+x*.03)*1.6+1.2)+Math.sin(x*.7)*Math.cos(z*.6)*.035};
@@ -94,7 +94,7 @@ function talk(){if(!started||ended)return;if(rec){keep=false;const r=rec;r.stop(
     const f=e.results[e.results.length-1],alts=[...f].map(x=>x.transcript);if(f.isFinal)return accept(alts);
     const t=[...e.results].map(x=>x[0].transcript).join(' ').trim();if(!t||t===last)return;last=t;say('«'+t+'»');
     if(want&&(norm(t).includes(norm(want.p))||(!norm(want.p).includes(' ')&&want.k.test(t.toLowerCase()))))return accept([t]);
-    clearTimeout(pause);clearTimeout(fb);pause=setTimeout(()=>{r.stop();fb=setTimeout(()=>accept([last]),900)},1200)};
+    clearTimeout(pause);clearTimeout(fb);const near=want&&want.k.test(t.toLowerCase())&&norm(t).split(' ').length>=norm(want.p).split(' ').length-1;pause=setTimeout(()=>{if(near)return accept([last]);r.stop();fb=setTimeout(()=>accept([last]),250)},near?300:750)};
   r.onerror=e=>{if(done||rec!==r)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){keep=false;any=true;heardUI('Микрофон закрыт. Разреши его в браузере или нажми «Написать».')}else if(e.error==='network'){keep=false;any=true;heardUI('Браузер не достучался до распознавания речи. Проверь интернет или нажми «Написать».')}else if(e.error==='audio-capture'){keep=false;any=true;heardUI('Микрофон не найден или занят. Можно нажать «Написать».')}};
   r.onend=()=>{if(rec!==r)return;if(!done&&!wave&&last)return accept([last]);const k=keep&&phase==='wave';close();if(k)setTimeout(()=>{if(!rec&&phase==='wave'&&keep)talk()},120);else if(!any)heardUI('Не слышно. Нажми и скажи ещё раз.')};
   try{r.start()}catch(e){close();heardUI('Микрофон не включился. Нажми ещё раз.')}}
@@ -184,5 +184,5 @@ let lampK=0;const heads=[-1,1].map(s=>{const l=new T.SpotLight(0xffd9a0,0,45,.42
 truck.rotation.y=Math.PI-.25;heads.forEach((l,i)=>{const a=truck.rotation.y,s=i?1:-1;l.position.set(4.2+Math.sin(a)*2.25+Math.cos(a)*.42*s,1.1,33+Math.cos(a)*2.25-Math.sin(a)*.42*s);l.target.position.set(l.position.x+Math.sin(a)*14,0,l.position.z+Math.cos(a)*14)});
 const rd=M.radio.clone();rd.scale.setScalar(.7);rd.position.set(4.2,1.27,33);rd.position.x+=-.1;rd.rotation.y=.4;rd.position.set(3.2,0,35.2);const cr=new T.Mesh(new T.BoxGeometry(.8,.6,.6),new T.MeshStandardMaterial({color:0x4a2a14}));cr.position.set(3.2,.3,35.2);cr.castShadow=true;rd.position.y=.6;scene.add(cr,rd);solid.push([3.2,35.2,.6]);
 if(Object.keys(load().done).length&&location.hash!=='#play')$('go').textContent='Открыть карту';$('title').classList.add('ready');if(location.hash==='#map')toMap();
-ren.setAnimationLoop(()=>{const raw=clock.getDelta(),dt=Math.min(.05,raw);if(raw<.2){slow=raw>.024?slow+1:Math.max(0,slow-1);if(slow>45&&quality>.5){quality*=.8;slow=0;size()}}if(atlas.on){ren.toneMappingExposure=1;atlas.step(dt);ren.render(atlas.scene,atlas.cam);return}step(dt);ren.render(scene,cam)});
+ren.setAnimationLoop(()=>{const raw=clock.getDelta(),dt=Math.min(.05,raw);let left=Math.min(.25,raw);if(raw<.2){slow=raw>.024?slow+1:Math.max(0,slow-1);if(slow>45&&quality>.5){quality*=.8;slow=0;size()}}if(atlas.on){ren.toneMappingExposure=1;atlas.step(dt);ren.render(atlas.scene,atlas.cam);return}/* при просадке кадров мир идёт с обычной скоростью, а не в замедлении */while(left>.0005){const d=Math.min(.05,left);step(d);left-=d}ren.render(scene,cam)});
 window.__g={atlas,talk,hero,pl,hear,talkFarmer,emus,clues,setWant:()=>want,listen,step:(n)=>{for(let i=0;i<n*30;i++)step(1/30);ren.render(scene,cam)},get s(){return{phase,found,away,want:want&&want.p,calls:ren.info.render.calls,tris:ren.info.render.triangles,day}},cam:(y,p)=>{camYaw=y;camP=p}};
