@@ -3,6 +3,8 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import L from './lines.json';
 import {audio} from './audio.js';
+import {createMap} from './map.js';
+import {load,finish} from './save.js';
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -25,8 +27,9 @@ const disc=(r,c)=>{const m=new T.Mesh(new T.CircleGeometry(r,48),new T.MeshBasic
 const moon=disc(14,0xf2ead2),sun=disc(42,0xffe3a8);
 scene.fog=new T.FogExp2(N.fog.clone(),.017);
 const hemi=new T.HemisphereLight(0x7ea6d8,0x3a2a25,.75),key=new T.DirectionalLight(0xa9c6ff,1.25);key.castShadow=true;key.shadow.mapSize.set(touch?1024:2048,touch?1024:2048);Object.assign(key.shadow.camera,{left:-26,right:26,top:26,bottom:-26,near:1,far:130});key.shadow.bias=-.0006;key.shadow.normalBias=.04;scene.add(hemi,key,key.target);
+const fill=new T.DirectionalLight(0x9db8e6,0);scene.add(fill,fill.target); // мягкий свет от камеры, чтобы ночью героиня не была чёрным силуэтом
 let day=0;function setDay(d){day=d;for(const k of['top','mid','low'])sky[k].value.lerpColors(N[k],D[k],d);scene.fog.color.lerpColors(N.fog,D.fog,d);scene.fog.density=lerp(.017,.0085,d);stars.material.opacity=1-d;moon.material.opacity=1-d;hemi.intensity=lerp(.75,1.5,d);hemi.color.setHex(0x7ea6d8).lerp(new T.Color(0xffc9a8),d);key.color.setHex(0xa9c6ff).lerp(new T.Color(0xffb377),d);key.intensity=lerp(1.25,3.4,d);ren.toneMappingExposure=lerp(1.15,1,d)}
-const lamp=new T.PointLight(0xff9d45,0,17,1.5);scene.add(lamp);
+const lamp=new T.PointLight(0xffa552,0,19,1.15);scene.add(lamp);
 // модели
 const baked=new T.MeshStandardMaterial({vertexColors:true,roughness:.85});
 baked.onBeforeCompile=s=>{s.vertexShader='attribute float glow;varying float vG;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG=glow;');s.fragmentShader='varying float vG;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vColor.rgb*vG*2.2;')};
@@ -66,20 +69,35 @@ for(const[x,z]of[[24,-14],[30,-4],[-26,-18],[28,-20]]){const e=emu(x,z,.95+R()*.
 function run(e,dt,sp){const dx=e.tx-e.o.position.x,dz=e.tz-e.o.position.z,d=Math.hypot(dx,dz);e.sp=lerp(e.sp,d>.5?sp:0,1-Math.exp(-5*dt));if(d>.3){const a=Math.atan2(dx,dz);let k=a-e.yaw;k=Math.atan2(Math.sin(k),Math.cos(k));e.yaw+=k*Math.min(1,6*dt)}const p=e.o.position;p.x+=Math.sin(e.yaw)*e.sp*dt;p.z+=Math.cos(e.yaw)*e.sp*dt;p.y=height(p.x,p.z)+Math.abs(Math.sin(e.ph))*.09*Math.min(1,e.sp/4);e.o.rotation.y=e.yaw;e.ph+=dt*(2+e.sp*1.7);const a=Math.min(1,e.sp/3)*.75;e.l.rotation.x=Math.sin(e.ph)*a;e.r.rotation.x=-Math.sin(e.ph)*a;return d}
 // ввод
 const K={},joy={x:0,y:0,id:null},look={id:null};
-addEventListener('keydown',e=>{if(document.activeElement===$('say')){if(e.key==='Escape')$('say').blur();return}K[e.code]=1;if(!started&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();return start()}if(e.code==='Space'){e.preventDefault();if(!e.repeat)talk()}if(e.code==='Enter'&&started){e.preventDefault();$('type').classList.add('on');$('say').focus()}if(e.code==='KeyH')showHint();if(e.code==='KeyR')repeat();if(e.code==='KeyT')document.body.classList.toggle('noru')});
+addEventListener('keydown',e=>{if(document.activeElement===$('say')){if(e.key==='Escape')$('say').blur();return}K[e.code]=1;if(atlas.on)return;if(!started){if((e.code==='Enter'||e.code==='Space')&&document.activeElement===document.body&&$('title').classList.contains('ready')){e.preventDefault();enter()}return}if(e.code==='Space'){e.preventDefault();if(!e.repeat)talk()}if(e.code==='Enter'&&started){e.preventDefault();$('type').classList.add('on');$('say').focus()}if(e.code==='KeyH')showHint();if(e.code==='KeyR')repeat();if(e.code==='KeyT')document.body.classList.toggle('noru')});
 addEventListener('keyup',e=>K[e.code]=0);addEventListener('blur',()=>{for(const k in K)K[k]=0});
-const cv=$('c');cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);if(touch&&e.clientX<innerWidth*.45&&joy.id===null){joy.id=e.pointerId;joy.ox=e.clientX;joy.oy=e.clientY;$('joy').style.cssText=`display:block;left:${e.clientX}px;top:${e.clientY}px`}else{look.id=e.pointerId;look.x=e.clientX;look.y=e.clientY}});
-cv.addEventListener('pointermove',e=>{if(e.pointerId===joy.id){joy.x=clamp((e.clientX-joy.ox)/50,-1,1);joy.y=clamp((e.clientY-joy.oy)/50,-1,1);$('joy').firstChild.style.transform=`translate(${joy.x*34}px,${joy.y*34}px)`}else if(e.pointerId===look.id){camYaw-=(e.clientX-look.x)*.005;camP=clamp(camP+(e.clientY-look.y)*.004,-.05,.9);look.x=e.clientX;look.y=e.clientY;look.t=T_}});
-const up=e=>{if(e.pointerId===joy.id){joy.id=null;joy.x=joy.y=0;$('joy').style.display='none'}if(e.pointerId===look.id)look.id=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('wheel',e=>{e.preventDefault();camD=clamp(camD+e.deltaY*.005,3,9)},{passive:false});
+const cv=$('c');cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);if(atlas.on)return atlas.down(e);if(touch&&e.clientX<innerWidth*.45&&joy.id===null){joy.id=e.pointerId;joy.ox=e.clientX;joy.oy=e.clientY;$('joy').style.cssText=`display:block;left:${e.clientX}px;top:${e.clientY}px`}else{look.id=e.pointerId;look.x=e.clientX;look.y=e.clientY}});
+cv.addEventListener('pointermove',e=>{if(atlas.on)return atlas.move(e);if(e.pointerId===joy.id){joy.x=clamp((e.clientX-joy.ox)/50,-1,1);joy.y=clamp((e.clientY-joy.oy)/50,-1,1);$('joy').firstChild.style.transform=`translate(${joy.x*34}px,${joy.y*34}px)`}else if(e.pointerId===look.id){camYaw-=(e.clientX-look.x)*.005;camP=clamp(camP+(e.clientY-look.y)*.004,-.05,.9);look.x=e.clientX;look.y=e.clientY;look.t=T_}});
+const up=e=>{if(atlas.on)return atlas.up(e.type==='pointerup'?e:null);if(e.pointerId===joy.id){joy.id=null;joy.x=joy.y=0;$('joy').style.display='none'}if(e.pointerId===look.id)look.id=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('wheel',e=>{e.preventDefault();camD=clamp(camD+e.deltaY*.005,3,9)},{passive:false});
 // речь
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let want=null,rec=null,keep=false,fails=0;
 function heardUI(t,c=''){$('heard').textContent=t;$('heard').className=c;clearTimeout(heardUI.t);heardUI.t=setTimeout(()=>$('heard').textContent='',3500)}
-function talk(){if(!started||ended)return;if(rec){keep=false;rec.stop();return}if(!SR){$('type').classList.add('on');$('say').focus();return heardUI('Этот браузер не слышит речь. Напиши фразу или открой игру в Chrome.')}
-  audio.hush();keep=phase==='wave';rec=new SR();rec.lang=phase==='fuera'?'es-ES':'en-US';rec.maxAlternatives=4;rec.interimResults=keep;rec.continuous=keep;let any=false,used=-1;
-  rec.onresult=e=>{any=true;for(let i=e.resultIndex;i<e.results.length;i++){if(keep&&used===i)continue;const a=[...e.results[i]].map(x=>x.transcript);if(e.results[i].isFinal||(keep&&want&&want.k.test(a[0].toLowerCase()))){used=i;hear(a)}}};
-  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){keep=false;any=true;heardUI('Микрофон закрыт. Разреши его или нажми на фразу.')}else if(e.error==='network'){keep=false;any=true;heardUI('Речь сейчас не распознаётся. Нажми на фразу.')}};
-  rec.onend=()=>{const k=keep&&phase==='wave';rec=null;$('mic').classList.remove('rec');if(k)setTimeout(()=>{if(!rec&&phase==='wave')talk()},150);else if(!any)heardUI('Не слышно. Нажми и скажи ещё раз.')};
-  try{rec.start();$('mic').classList.add('rec')}catch(e){rec=null}}
+const norm=t=>t.toLowerCase().replace(/[^a-záéíóúñü ]/g,'').trim();
+function micUI(c){$('mic').className=c;audio.duck(!!c)}
+function say(t){clearTimeout(heardUI.t);$('heard').textContent=t;$('heard').className=''}
+// Текст виден сразу, пока человек говорит. Ответ засчитывается, как только фраза прозвучала целиком или наступила пауза.
+function talk(){if(!started||ended)return;if(rec){keep=false;const r=rec;r.stop();return}if(!SR){$('type').classList.add('on');$('say').focus();return heardUI('Этот браузер не слышит речь. Напиши фразу или открой игру в Chrome.')}
+  audio.hush();keep=phase==='wave';const wave=keep,r=rec=new SR();r.lang=phase==='fuera'?'es-ES':'en-US';r.maxAlternatives=4;r.interimResults=true;r.continuous=wave;
+  let any=false,done=false,last='',pause=0,shots=[],fb=0;micUI('wait');say('Секунду, включаю микрофон');
+  const wd=setTimeout(()=>{if(rec===r&&$('mic').className==='wait'){any=true;keep=false;heardUI('Микрофон не ответил. Нажми ещё раз или напиши фразу.');r.abort();close()}},6000);
+  const ready=()=>{if(rec===r&&!done){clearTimeout(wd);micUI('rec');if(!any)say('Говори, я слушаю')}};
+  const close=()=>{if(rec!==r)return;clearTimeout(wd);clearTimeout(pause);clearTimeout(fb);rec=null;micUI('')};
+  const accept=a=>{if(done)return;done=true;clearTimeout(pause);clearTimeout(fb);hear(a);try{r.abort()}catch(e){}close()};
+  r.onaudiostart=ready;r.onspeechstart=ready;
+  r.onresult=e=>{if(done||rec!==r)return;any=true;ready();
+    if(wave){for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript,n=(t.toLowerCase().match(/away|a way|shoo|get out/g)||[]).length||(want&&want.k.test(t.toLowerCase())?1:0);if(n>(shots[i]||0)){shots[i]=n;hear([t])}else if(e.results[i].isFinal&&!shots[i])hear([t])}return}
+    const f=e.results[e.results.length-1],alts=[...f].map(x=>x.transcript);if(f.isFinal)return accept(alts);
+    const t=[...e.results].map(x=>x[0].transcript).join(' ').trim();if(!t||t===last)return;last=t;say('«'+t+'»');
+    if(want&&(norm(t).includes(norm(want.p))||(!norm(want.p).includes(' ')&&want.k.test(t.toLowerCase()))))return accept([t]);
+    clearTimeout(pause);clearTimeout(fb);pause=setTimeout(()=>{r.stop();fb=setTimeout(()=>accept([last]),900)},1200)};
+  r.onerror=e=>{if(done||rec!==r)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){keep=false;any=true;heardUI('Микрофон закрыт. Разреши его в браузере или нажми «Написать».')}else if(e.error==='network'){keep=false;any=true;heardUI('Браузер не достучался до распознавания речи. Проверь интернет или нажми «Написать».')}else if(e.error==='audio-capture'){keep=false;any=true;heardUI('Микрофон не найден или занят. Можно нажать «Написать».')}};
+  r.onend=()=>{if(rec!==r)return;if(!done&&!wave&&last)return accept([last]);const k=keep&&phase==='wave';close();if(k)setTimeout(()=>{if(!rec&&phase==='wave'&&keep)talk()},120);else if(!any)heardUI('Не слышно. Нажми и скажи ещё раз.')};
+  try{r.start()}catch(e){close();heardUI('Микрофон не включился. Нажми ещё раз.')}}
 function hear(a){const t=a.map(x=>x.toLowerCase().trim());heardUI('«'+a[0].trim()+'»');
   if(want){const w=want;if(t.some(x=>w.k.test(x))){fails=0;if(!w.many){want=null;prompt()}heardUI('«'+a[0].trim()+'»','ok');audio.good();return w.f()}fails++;audio.miss();showHint();heardUI('Я услышала «'+a[0].trim()+'». Попробуй: '+want.p);return}
   if(t.some(x=>/jump/.test(x))){pl.vy=5.4;audio.whoosh()}else if(t.some(x=>/dance|dancing/.test(x)))pl.dance=6}
@@ -97,8 +115,9 @@ function line(id,f,soft){const l=L[id];line.id=id;$('en').textContent=l[1];$('ru
 const goal=t=>{$('goal').textContent=t};
 function word(w,r){$('word').innerHTML='';const a=document.createElement('b'),b=document.createElement('span');a.textContent=w;b.textContent=r;$('word').append(a,b);$('word').className='on';clearTimeout(word.t);word.t=setTimeout(()=>$('word').className='',4000)}
 function note(w,ru,why,id){const b=document.createElement('button');b.innerHTML='<b></b> <span></span><i></i>';b.children[0].textContent=w;b.children[1].textContent=ru;b.children[2].textContent=why||'';b.onclick=()=>{b.blur();audio.say(id,L[id],null,true)};$('notes').append(b);$('book').classList.add('on')}
-function start(){if(started)return;started=true;$('title').classList.add('off');document.body.classList.add('play');audio.start();phase='dark';camYaw=0;goal('');later(1.2,()=>line('r1'));later(1.3,()=>ask('Light!','Свет!',/\bli(gh|k)?t|light|lite|\bright\b/,'s_light',()=>{lampOn=1;audio.click();note('light','свет','','s_light');phase='trail';goal('Иди по светящимся следам');clues.footprint.on=true;later(.8,()=>{if(!want)line('r2')})}))}
-let lampOn=0;$('go').onclick=start;
+function start(){if(started)return;started=true;setDay(day);$('title').classList.add('off');document.body.classList.add('play');audio.start();phase='dark';camYaw=0;goal('');later(1.2,()=>line('r1'));later(1.3,()=>ask('Light!','Свет!',/\bli(gh|k)?t|light|lite|\bright\b/,'s_light',()=>{lampOn=1;audio.click();note('light','свет','','s_light');phase='trail';goal('Иди по светящимся следам');clues.footprint.on=true;later(.8,()=>{if(!want)line('r2')})}))}
+let lampOn=0;const toMap=()=>{$('title').classList.add('off');atlas.open(load())};const enter=()=>Object.keys(load().done).length&&location.hash!=='#play'?toMap():start();$('go').onclick=e=>{e.currentTarget.blur();enter()};
+const atlas=createMap({audio,lines:L,play(){atlas.close();start()}});
 const info={footprint:['footprint','след','Три пальца. Это не человек.',/foot|print/],feather:['feather','перо','Вор его потерял.',/feather|father|further|weather|fever|heather/],bullets:['bullets','пули','Армия стреляла, но вор вернулся.',/bullet|ballet|pallet|billet|bulet/],wheat:['wheat','пшеница','За ней вор и приходит.',/wheat|weed|wait|week|white|heat|sweet|\bwe\b|\bwit\b|what/]};
 let show3=null;
 function meet(id){line('q_'+id);ask(info[id][0],info[id][1],info[id][3],'s_'+id,()=>take(id),{clue:id})}
@@ -112,8 +131,8 @@ let ring=null,cool=0;function shout(){if(T_<cool)return;cool=T_+.7;pl.shout=.8;a
   let n=0;for(const e of emus.filter(e=>e.st==='come'||e.st==='eat').sort((a,b)=>a.o.position.distanceTo(p)-b.o.position.distanceTo(p))){const d=e.o.position.distanceTo(p);if(d<13&&n<3){n++;away++;e.st='flee';const a=Math.atan2(e.o.position.x-p.x,e.o.position.z-p.z)+(R()-.5)*.5;e.tx=p.x+Math.sin(a)*90;e.tz=p.z+Math.cos(a)*90;audio.boom()}}
   if(!n)heardUI('Подойди ближе и крикни');goal('Прогони птиц: '+Math.min(12,away)+' из 12');if(away>=12&&phase==='wave')win()}
 function win(){phase='won';want=null;prompt();keep=false;if(rec)rec.stop();audio.drums(false);goal('');for(const e of emus)if(e.st!=='flee'){e.st='flee';e.tx=e.o.position.x+80;e.tz=-60}later(1.5,()=>line('f6',()=>line('f10',()=>{phase='fuera';const p=hero.position,e=emu(p.x-11,p.z+9,1.12,true);const fx=-Math.sin(camYaw),fz=-Math.cos(camYaw);e.tx=p.x+fx*2.6-fz*-1.3;e.tz=p.z+fz*2.6-fx*1.3;e.st='boss';line('f7',()=>ask('¡Fuera!','прочь (по-испански)',/fuera|afuera|fuer|where/,'s_fuera',()=>{e.st='flee';e.tx=p.x-80;e.tz=p.z+50;audio.shout();audio.boom();later(3,end)}))})))}
-function end(){ended=true;phase='end';document.body.classList.remove('play');$('sub').className='';$('end').classList.add('on');if(audio.voiced())$('credit').textContent='Голоса: ElevenLabs (elevenlabs.io)';cine={p:hero.position.clone().add(V(-5,2.6,7)),l:hero.position.clone().add(V(0,1.3,0)),drift:V(.1,.05,0)};pl.dance=999;try{localStorage.setItem('gorod-1',JSON.stringify({day:new Date().toISOString().slice(0,10),words:Object.values(info)}))}catch(e){}}
-$('again').onclick=()=>location.reload();
+function end(){ended=true;phase='end';document.body.classList.remove('play');$('sub').className='';$('end').classList.add('on');if(audio.voiced())$('credit').textContent='Голоса: ElevenLabs (elevenlabs.io)';cine={p:hero.position.clone().add(V(-5,2.6,7)),l:hero.position.clone().add(V(0,1.3,0)),drift:V(.1,.05,0)};pl.dance=999;finish(1)}
+const go=h=>{location.hash=h;location.reload()};$('again').onclick=()=>go('play');$('endMap').onclick=$('toMap').onclick=()=>go('map');
 let sunT=0;setDay(0);
 // кадр
 const tmp=V(),clock=new T.Clock(),cl=V(0,1.4,38);cam.position.set(6,2.4,46);
@@ -131,7 +150,7 @@ function step(dt){T_+=dt;wind.value=T_;for(let i=timers.length-1;i>=0;i--)if(T_>
   const a=Math.min(1,pl.sp/4)*.72,s=Math.sin(pl.ph);pl.dance=Math.max(0,pl.dance-dt);pl.shout=Math.max(0,(pl.shout||0)-dt);const dn=pl.dance>0?1:0,b=T_*7;
   p.y=height(p.x,p.z)+pl.y+Math.abs(s)*.05*a+dn*Math.abs(Math.sin(b))*.12;hero.rotation.y=pl.yaw+dn*Math.sin(b*.5)*.6;
   bit(hero,'legL').rotation.x=s*a+dn*Math.sin(b)*.4;bit(hero,'legR').rotation.x=-s*a-dn*Math.sin(b)*.4;const sh=pl.shout>0?-2.5:0;bit(hero,'armL').rotation.x=-s*a+sh-dn*(2.2+Math.sin(b)*.6);bit(hero,'armR').rotation.x=s*a*.35-(lampOn?.35:0)+sh-dn*(2.2-Math.sin(b)*.6);bit(hero,'body').rotation.x=pl.sp*.018;bit(hero,'head').rotation.y=Math.sin(T_*.6)*.12*(1-a);bit(hero,'head').rotation.x=pl.shout>0?-.25:0;
-  lampK=lerp(lampK,lampOn,1-Math.exp(-6*dt));tmp.set(Math.sin(pl.yaw)*.7-Math.cos(pl.yaw)*.35,1.15,Math.cos(pl.yaw)*.7+Math.sin(pl.yaw)*.35).add(p);lamp.position.copy(tmp);lamp.intensity=lampK*(26+Math.sin(T_*13)*1.2)*(1-day*.9);fm.emissiveIntensity=lampK*.28*(1-day);
+  lampK=lerp(lampK,lampOn,1-Math.exp(-6*dt));tmp.set(Math.sin(pl.yaw)*1.15-Math.cos(pl.yaw)*.6,1.05,Math.cos(pl.yaw)*1.15+Math.sin(pl.yaw)*.6).add(p);lamp.position.copy(tmp);lamp.intensity=lampK*(13+Math.sin(T_*13)*1.2)*(1-day*.9);fm.emissiveIntensity=lampK*.28*(1-day);
   for(const h of heads)h.intensity=lampK*170*(1-day);
   if(phase==='farmer'||phase==='tofarmer'){const q=farmer.position;farmer.rotation.y=lerp(farmer.rotation.y,Math.atan2(p.x-q.x,p.z-q.z),.06);bit(farmer,'armR').rotation.x=-.5-Math.sin(T_*3)*.25*(phase==='farmer'?1:0)}bit(farmer,'head').rotation.y=Math.sin(T_*.8)*.15;
   bit(mill,'rotor').rotation.z+=dt*(1.1+day);
@@ -157,13 +176,13 @@ function step(dt){T_+=dt;wind.value=T_;for(let i=timers.length-1;i>=0;i--)if(T_>
   else{const h=1.55,k=1-Math.exp(-12*dt),gy=height(p.x,p.z);tmp.set(p.x+Math.sin(camYaw)*Math.cos(camP)*camD,gy+h+Math.sin(camP)*camD,p.z+Math.cos(camYaw)*Math.cos(camP)*camD);tmp.y=Math.max(tmp.y,height(tmp.x,tmp.z)+.35);cam.position.lerp(tmp,k);cl.lerp(new T.Vector3(p.x,gy+h,p.z),k*1.0);cam.lookAt(cl)}
   if(show3){const u=show3.userData;u.t+=dt;cam.updateMatrixWorld();tmp.set(cam.aspect<1?0:.95,.32+u.dy,-2.7).applyMatrix4(cam.matrixWorld);show3.position.copy(tmp);const z=Math.min(1,u.t*3)*(u.t>4?Math.max(.001,1-(u.t-4)*2):1)*u.s;show3.scale.setScalar(z);show3.rotation.set(u.tilt,u.t*1.6,0);if(u.t>4.5){scene.remove(show3);show3=null}}
   moon.position.set(p.x-110,120,p.z-300);moon.lookAt(cam.position);sun.position.set(p.x+90,lerp(-70,34,day),p.z-330);sun.lookAt(cam.position);dome.position.copy(p);stars.position.copy(p);
-  tmp.set(day>.5?22:-22,day>.5?24:38,-34);key.position.copy(p).add(tmp);key.target.position.copy(p)}
+  tmp.set(day>.5?22:-22,day>.5?24:38,-34);key.position.copy(p).add(tmp);key.target.position.copy(p);fill.position.copy(cam.position);fill.position.y+=2;fill.target.position.copy(p);fill.intensity=.85*(1-day)}
 const arrow=(()=>{const sh=new T.Shape();[[0,.42],[.3,-.2],[0,-.05],[-.3,-.2]].forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y));const g=new T.ShapeGeometry(sh);const m=new T.Mesh(g,new T.MeshBasicMaterial({color:0xffc05c,side:T.DoubleSide,toneMapped:false,fog:false}));m.visible=false;scene.add(m);return m})();
 function guide(p){let t=null;if(!want&&!cine&&!ended){if(phase==='trail')t=clues.footprint.done?[0,12]:[clues.footprint.x,clues.footprint.z];else if(phase==='farm'){let b=1e9;for(const k in clues){const c=clues[k],d=Math.hypot(c.x-p.x,c.z-p.z);if(c.on&&d<b){b=d;t=[c.x,c.z]}}if(t&&p.z>10&&Math.abs(p.x)>1)t=[0,9.5]}else if(phase==='tofarmer')t=[-7,-3]}
   arrow.visible=!!t;if(t){const a=Math.atan2(t[0]-p.x,t[1]-p.z),d=1.35+Math.sin(T_*4)*.12;const k=(d-1.23)*.8;arrow.position.set(p.x+Math.sin(a)*k,height(p.x,p.z)+2.3,p.z+Math.cos(a)*k);arrow.quaternion.copy(cam.quaternion);arrow.rotateZ(a-camYaw-Math.PI)}}
 let lampK=0;const heads=[-1,1].map(s=>{const l=new T.SpotLight(0xffd9a0,0,45,.42,.6,1.3);l.position.set(4.2+Math.sin(-.5)*2.2+Math.cos(-.5)*.42*s,1.1,33+Math.cos(-.5)*2.2-Math.sin(-.5)*.42*s);l.target.position.set(l.position.x+Math.sin(-.5)*12,.2,l.position.z+Math.cos(-.5)*12);scene.add(l,l.target);return l});
 truck.rotation.y=Math.PI-.25;heads.forEach((l,i)=>{const a=truck.rotation.y,s=i?1:-1;l.position.set(4.2+Math.sin(a)*2.25+Math.cos(a)*.42*s,1.1,33+Math.cos(a)*2.25-Math.sin(a)*.42*s);l.target.position.set(l.position.x+Math.sin(a)*14,0,l.position.z+Math.cos(a)*14)});
 const rd=M.radio.clone();rd.scale.setScalar(.7);rd.position.set(4.2,1.27,33);rd.position.x+=-.1;rd.rotation.y=.4;rd.position.set(3.2,0,35.2);const cr=new T.Mesh(new T.BoxGeometry(.8,.6,.6),new T.MeshStandardMaterial({color:0x4a2a14}));cr.position.set(3.2,.3,35.2);cr.castShadow=true;rd.position.y=.6;scene.add(cr,rd);solid.push([3.2,35.2,.6]);
-$('title').classList.add('ready');
-ren.setAnimationLoop(()=>{const raw=clock.getDelta(),dt=Math.min(.05,raw);if(raw<.2){slow=raw>.024?slow+1:Math.max(0,slow-1);if(slow>45&&quality>.5){quality*=.8;slow=0;size()}}step(dt);ren.render(scene,cam)});
-window.__g={hero,pl,hear,talkFarmer,emus,clues,setWant:()=>want,listen,step:(n)=>{for(let i=0;i<n*30;i++)step(1/30);ren.render(scene,cam)},get s(){return{phase,found,away,want:want&&want.p,calls:ren.info.render.calls,tris:ren.info.render.triangles,day}},cam:(y,p)=>{camYaw=y;camP=p}};
+if(Object.keys(load().done).length&&location.hash!=='#play')$('go').textContent='Открыть карту';$('title').classList.add('ready');if(location.hash==='#map')toMap();
+ren.setAnimationLoop(()=>{const raw=clock.getDelta(),dt=Math.min(.05,raw);if(raw<.2){slow=raw>.024?slow+1:Math.max(0,slow-1);if(slow>45&&quality>.5){quality*=.8;slow=0;size()}}if(atlas.on){ren.toneMappingExposure=1;atlas.step(dt);ren.render(atlas.scene,atlas.cam);return}step(dt);ren.render(scene,cam)});
+window.__g={atlas,talk,hero,pl,hear,talkFarmer,emus,clues,setWant:()=>want,listen,step:(n)=>{for(let i=0;i<n*30;i++)step(1/30);ren.render(scene,cam)},get s(){return{phase,found,away,want:want&&want.p,calls:ren.info.render.calls,tris:ren.info.render.triangles,day}},cam:(y,p)=>{camYaw=y;camP=p}};

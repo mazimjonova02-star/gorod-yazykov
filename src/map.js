@@ -1,0 +1,36 @@
+import * as T from 'three';
+import {feature} from 'topojson-client';
+import world from 'world-atlas/land-110m.json';
+import {LEVELS} from './levels.js';
+// Карта мира: глобус тёмный, пройденные места на нём раскрашиваются.
+const $=i=>document.getElementById(i),rad=Math.PI/180;
+export const at=(lat,lon,r=1)=>new T.Vector3(r*Math.cos(lat*rad)*Math.cos(lon*rad),r*Math.sin(lat*rad),-r*Math.cos(lat*rad)*Math.sin(lon*rad));
+export function createMap({audio,lines,play}){
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,50),globe=new T.Group();scene.background=new T.Color(0x07101c);scene.add(globe);
+ const W=2048,H=1024,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),X=l=>(l+180)/360*W,Y=l=>(90-l)/180*H;
+ const land=new Path2D();for(const f of feature(world,world.objects.land).features)for(const poly of f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)for(const ring of poly){let sh=0,pr=null;const u=ring.map(([a,b])=>{if(pr!==null&&b>-89&&Math.abs(a-pr)>180)sh+=a>pr?-360:360;pr=a;return[a+sh,b]});for(const o of u.some(q=>Math.abs(q[0])>180)?[-360,0,360]:[0]){u.forEach(([a,b],i)=>i?land.lineTo(X(a+o),Y(b)):land.moveTo(X(a+o),Y(b)));land.closePath()}}
+ const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
+ globe.add(new T.Mesh(new T.SphereGeometry(1,96,64),new T.MeshStandardMaterial({map:tex,roughness:.75})));
+ const rim=new T.Mesh(new T.SphereGeometry(1.045,64,40),new T.ShaderMaterial({side:T.BackSide,transparent:true,depthWrite:false,vertexShader:'varying vec3 n,v;void main(){n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec3 n,v;void main(){float k=pow(clamp(-dot(n,v)*3.2,0.,1.),1.6);gl_FragColor=vec4(.35,.62,.85,k*.5);}'}));scene.add(rim);
+ {const a=[];for(let i=0;i<700;i++){const v=new T.Vector3().randomDirection().multiplyScalar(30);a.push(v.x,v.y,v.z)}const s=new T.BufferGeometry();s.setAttribute('position',new T.Float32BufferAttribute(a,3));scene.add(new T.Points(s,new T.PointsMaterial({color:0xfff2d8,size:1.5,sizeAttenuation:false})))}
+ const sun=new T.DirectionalLight(0xffe6c4,3);sun.position.set(-2,2.2,3);scene.add(sun,new T.HemisphereLight(0x9fc4ea,0x24304a,1.5));
+ const pins=[];let cur=null,save={done:{}},yaw=0,pitch=0,ty=0,tp=0,t=0,drag=null,on=false;
+ function paint(){g.fillStyle='#0f2c47';g.fillRect(0,0,W,H);g.strokeStyle='#ffffff0f';g.lineWidth=1.5;for(let l=-150;l<=180;l+=30){g.beginPath();g.moveTo(X(l),0);g.lineTo(X(l),H);g.stroke()}for(let l=-60;l<=60;l+=30){g.beginPath();g.moveTo(0,Y(l));g.lineTo(W,Y(l));g.stroke()}
+  g.fillStyle='#31475a';g.fill(land,'evenodd');g.strokeStyle='#55708a';g.lineWidth=1.5;g.stroke(land);
+  for(const L of LEVELS){if(!save.done[L.n])continue;g.save();g.beginPath();g.ellipse(X(L.lon+15),Y(L.lat+4),L.r/360*W/Math.cos(L.lat*rad),L.r/180*H,0,0,7);g.clip();g.fillStyle='#1c5a78';g.globalAlpha=.55;g.fillRect(0,0,W,H);g.globalAlpha=1;g.fillStyle='#d98b45';g.fill(land,'evenodd');g.strokeStyle='#ffdca3';g.lineWidth=3;g.stroke(land);g.restore()}tex.needsUpdate=true}
+ for(const L of LEVELS){const p=new T.Group(),m=new T.MeshStandardMaterial({color:0xffc05c,emissive:0xff9a30,emissiveIntensity:.7,roughness:.4}),c=new T.Mesh(new T.ConeGeometry(.026,.11,20),m),b=new T.Mesh(new T.SphereGeometry(.036,24,16),m);c.rotation.x=Math.PI;c.position.y=.055;b.position.y=.125;p.add(c,b);p.position.copy(at(L.lat,L.lon));p.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),p.position.clone().normalize());p.userData=L;globe.add(p);pins.push(p)}
+ function look(L){ty=-(L.lon+90)*rad;tp=L.lat*rad*.75;const d=ty-yaw;ty=yaw+Math.atan2(Math.sin(d),Math.cos(d))}
+ function show(L){cur=L;const d=save.done[L.n];look(L);$('mName').textContent=L.name;$('mPlace').textContent=d?L.place:'Место узнаешь в игре';$('mFact').textContent=d?L.fact:'Пройди уровень, и место на карте загорится.';$('mWords').innerHTML='';$('mHear').hidden=!d;
+  if(d)for(const[w,r,id]of L.words){const b=document.createElement('button'),i=document.createElement('span');b.textContent=w;i.textContent=r;b.append(i);b.onclick=()=>audio.say(id,lines[id],null,true);$('mWords').append(b)}
+  $('mPlay').textContent=d?'Сыграть ещё раз':'Играть';list()}
+ function list(){const n=LEVELS.length;$('mList').innerHTML='';for(const L of LEVELS){const b=document.createElement('button');b.textContent=L.n+'. '+L.name+(save.done[L.n]?' ✓':'');b.className=L===cur?'cur':'';b.onclick=()=>show(L);$('mList').append(b)}const s=document.createElement('p');s.textContent=(n+1)+'. ??? Скоро. Где и когда, пока секрет.';$('mList').append(s)}
+ $('mPlay').onclick=e=>{e.currentTarget.blur();play(cur.n)};
+ return{scene,cam,
+  open(s){save=s;on=true;paint();show(LEVELS.find(L=>!save.done[L.n])||LEVELS[LEVELS.length-1]);yaw=ty-.9;pitch=tp;document.body.classList.add('atlas')},
+  close(){on=false;audio.hush();document.body.classList.remove('atlas')},
+  get on(){return on},
+  down(e){drag={x:e.clientX,y:e.clientY,m:0}},
+  move(e){if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;ty+=dx*.006;tp=T.MathUtils.clamp(tp+dy*.005,-1.2,1.2);drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY},
+  up(e){if(drag&&drag.m<6&&e){const r=new T.Raycaster();r.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam);const h=r.intersectObjects([globe.children[0],...pins],true)[0];if(h&&h.object.parent.userData.n)show(h.object.parent.userData)}drag=null},
+  step(dt){t+=dt;const k=1-Math.exp(-6*dt);yaw+=(ty-yaw)*k;pitch+=(tp-pitch)*k;globe.rotation.set(pitch,yaw,0,'XYZ');for(const p of pins)p.scale.setScalar(p.userData===cur?1.25+Math.sin(t*3)*.1:1);
+   const a=innerWidth/innerHeight,tall=a<1;cam.aspect=a;cam.fov=tall?50:35;cam.position.set(0,0,tall?4.6:4.2);cam.setViewOffset(innerWidth,innerHeight,tall?0:-innerWidth*.17,tall?innerHeight*.25:0,innerWidth,innerHeight);cam.updateProjectionMatrix()}}}

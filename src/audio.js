@@ -8,6 +8,8 @@ function tone(f,d,g,type='sine',t0=0,to=f){if(!ac)return;const o=ac.createOscill
 export const audio={
  voiced:()=>Object.keys(have).length>0,
  start(){try{ac=new(window.AudioContext||webkitAudioContext)();out=ac.createGain();out.gain.value=.8;out.connect(ac.destination);const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),a=b.getChannelData(0);let l=0;for(let i=0;i<a.length;i++){l=l*.985+(Math.random()*2-1)*.05;a[i]=l}const n=ac.createBufferSource(),F=ac.createBiquadFilter(),G=ac.createGain(),lf=ac.createOscillator(),lg=ac.createGain();n.buffer=b;n.loop=true;F.type='lowpass';F.frequency.value=420;G.gain.value=.3;lf.frequency.value=.11;lg.gain.value=.14;lf.connect(lg).connect(G.gain);n.connect(F).connect(G).connect(out);n.start();lf.start();setInterval(()=>{if(document.hidden||Math.random()<.4)return;for(let i=0;i<4;i++)tone(4300+Math.random()*250,.035,.012,'sine',i*.06)},1300)}catch(e){}},
+ // пока игра слушает, ветер и барабаны почти молчат, иначе они попадают в микрофон
+ duck(on){if(ac)out.gain.setTargetAtTime(on?.05:.8,ac.currentTime,.06)},
  hush(){line.n++;if(syn)syn.cancel();if(cur){cur.pause();cur=null}},
  say(id,l,done,slow){this.hush();const tok=line.n;let ok=false;const fin=()=>{if(ok)return;ok=true;if(done)done()};const stop=setTimeout(fin,3000+l[1].length*170);const end=()=>{clearTimeout(stop);if(tok===line.n)fin();else fin()};
   if(l[0]==='radio'){noise(.35,1800,.1,.8);}
