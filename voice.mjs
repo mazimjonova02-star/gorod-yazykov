@@ -9,6 +9,6 @@ const pick=(g,acc,skip=[])=>{const c=vs.filter(v=>v.labels?.gender===g&&!skip.in
 const radio=pick('male',/british/i),farmer=pick('male',/austral/i,[radio]),hero=pick('female',/american/i),V={radio,farmer,hero,spanish:hero};
 const L=JSON.parse(fs.readFileSync('src/lines.json')),mf='docs/audio/manifest.json',M=JSON.parse(fs.readFileSync(mf));
 for(const[id,[who,text]]of Object.entries(L)){const f=`docs/audio/${id}.mp3`;if(M[id]&&fs.existsSync(f)&&!process.argv.includes('--all'))continue;
-  const q=await fetch(api+'text-to-speech/'+V[who]+'?output_format=mp3_44100_64',{method:'POST',headers:H,body:JSON.stringify({text,model_id:'eleven_multilingual_v2',voice_settings:{stability:.4,similarity_boost:.8,style:.35,speed:.9}})});
+  const q=await fetch(api+'text-to-speech/'+V[who]+'?output_format=mp3_44100_64',{method:'POST',headers:H,body:JSON.stringify({text,model_id:'eleven_multilingual_v2',voice_settings:{stability:.4,similarity_boost:.8,style:.35,speed:.75}})});
   if(!q.ok){console.error(id,q.status,(await q.text()).slice(0,200));process.exitCode=1;break}
   fs.writeFileSync(f,Buffer.from(await q.arrayBuffer()));M[id]=Date.now();fs.writeFileSync(mf,JSON.stringify(M));console.log('готово:',id)}
