@@ -7,13 +7,15 @@ import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 import L1 from './lines.json';
 import L2 from './lines2.json';
+import L3 from './lines3.json';
 import {createLevel2} from './level2.js';
+import {createLevel3} from './level3.js';
 import {audio} from './audio.js';
 import {createMap} from './map.js';
-import {load,finish} from './save.js';
+import {load,finish,setMid} from './save.js';
 import {createEars} from './ears.js';
 import {norm,like} from './match.js';
-const L={...L1,...L2};let game=null;
+const L={...L1,...L2,...L3};let game=null;
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -171,16 +173,21 @@ for(const[id,k]of[['tBg','bg'],['tVoice','voice']]){const b=$(id),f=()=>b.setAtt
 const tell=(id,soft)=>new Promise(ok=>line(id,ok,soft));
 const askP=(p,r,k,id,o={})=>new Promise(ok=>ask(p,r,k,id,ok,o));
 const fade=async f=>{$('fade').classList.add('on');await new Promise(r=>setTimeout(r,650));f();await new Promise(r=>setTimeout(r,120));$('fade').classList.remove('on')};
+function paper(){const b=$('letter');b.className='on note';$('lText').innerHTML='';for(const[a,c]of[['To the king.','Царю.'],['The workers are hungry.','Работники голодные.'],['We want bread!','Мы хотим хлеба!']]){const p=document.createElement('p'),i=document.createElement('span');p.textContent=a;i.textContent=c;p.append(i);$('lText').append(p)}}
 function letter(){const b=$('letter');b.className='on';const T=[['Dear pilot!','Дорогой пилот!'],['I live in a red house.','Я живу в красном доме.'],['It is near the river.','Он рядом с рекой.'],['Please drop the candy in my garden.','Пожалуйста, сбрось конфеты в мой сад.'],['Thank you! Peter','Спасибо! Питер']];$('lText').innerHTML='';for(const[a,c]of T){const p=document.createElement('p'),i=document.createElement('span');p.textContent=a;i.textContent=c;p.append(i);$('lText').append(p)}
  $('lHear').onclick=e=>{e.currentTarget.blur();audio.say('let',L.let)};$('lTr').onclick=e=>{e.currentTarget.blur();b.classList.toggle('tr')};b.onclick=e=>{if(b.classList.contains('mini')&&e.target.tagName!=='BUTTON')b.classList.remove('mini')};
  return new Promise(ok=>{$('lGo').onclick=e=>{e.stopPropagation();e.currentTarget.blur();b.classList.add('mini');audio.hush();ok()}})}
-async function start2(){if(started)return;started=true;if(own&&ears.supported)ears.load();document.body.classList.add('day');$('title').classList.add('off');$('fade').classList.add('on');$('fade').textContent='Загружаю историю';audio.start(true);$('book').querySelector('h2').textContent='Блокнот';$('keys').innerHTML='WASD или стрелки лететь<br>Shift быстрее<br>Пробел говорить, Enter написать<br>H подсказка, R повторить';
- const g=await createLevel2({load:async n=>{const o={};await Promise.all(n.map(async k=>{o[k]=await loadM(k)}));return o},tell,ask:askP,line,word,note,goal,audio,K,joy,touch,later,letter,hideLetter(){$('letter').className=''},baked,fade,heard:heardUI,
-  finish(){$('end').querySelector('h1').innerHTML='Город<br>улыбается';$('end').querySelector('p').textContent='Твои новые слова: ready, river, bridge, church, hungry, candy, wings, drop, letter. И одно испанское: ¡de nada!';ended=true;if(ears.on)ears.stop();document.body.classList.remove('play');$('sub').className='';$('end').classList.add('on');$('credit').textContent='Голоса: Kokoro. Распознавание речи: Moonshine.';finish(2)}});
- game=g;phase='two';glowU.value=1;if(bloom)bloom.strength=.12;ren.toneMappingExposure=1.02;size();g.step(.03);document.body.classList.add('play');$('fade').classList.remove('on');setTimeout(()=>$('fade').textContent='',900);g.story()}
+const LV={
+ 2:{make:createLevel2,keys:'WASD или стрелки лететь<br>Shift быстрее<br>',bloom:.12,expo:1.02,title:'Город<br>улыбается',words:'Твои новые слова: ready, river, bridge, church, hungry, candy, wings, drop, letter. И одно испанское: ¡de nada!'},
+ 3:{make:createLevel3,keys:'WASD или стрелки ходить<br>Shift бежать<br>',bloom:.16,expo:1,title:'Хлеб<br>для всех',words:'Твои новые слова: bread, empty, follow me, work, water, king, pull, heavy, sand, sit down, want. И одно испанское: ¡vamos!'}};
+async function startN(n){if(started)return;started=true;const c=LV[n];if(own&&ears.supported)ears.load();document.body.classList.add('day');$('title').classList.add('off');$('fade').classList.add('on');$('fade').textContent='Загружаю историю';audio.start(true);$('book').querySelector('h2').textContent='Блокнот';$('keys').innerHTML=c.keys+'Пробел говорить, Enter написать<br>H подсказка, R повторить';
+ const mid=load().mid,from=mid&&mid.n===n?mid.k:0,noted=[];const note2=(...a)=>{if(noted.some(q=>q[0]===a[0]))return;noted.push(a);note(...a)};if(from)for(const a of mid.notes)note2(...a);
+ try{game=await c.make({load:async l=>{const o={};let got=0;await Promise.all(l.map(async k=>{o[k]=await loadM(k);$('fade').textContent='Загружаю историю: '+Math.round(++got/l.length*100)+'%'}));return o},tell,ask:askP,line,word,note:note2,goal,audio,K,joy,touch,later,letter,hideLetter(){$('letter').className=''},paper,hidePaper(){$('letter').className=''},baked,fade,heard:heardUI,expo:v=>{ren.toneMappingExposure=v},from,mark:k=>setMid({n,k,notes:noted}),
+  finish(){$('end').querySelector('h1').innerHTML=c.title;$('end').querySelector('p').textContent=c.words;ended=true;if(ears.on)ears.stop();document.body.classList.remove('play');$('sub').className='';$('end').classList.add('on');$('credit').textContent='Голоса: Kokoro. Распознавание речи: Moonshine.';finish(n)}})}catch(e){console.error(e);$('fade').textContent='Не загрузилось. Проверь интернет и обнови страницу.';return}
+ game.n=n;phase='game';glowU.value=1;if(bloom)bloom.strength=c.bloom;ren.toneMappingExposure=c.expo;size();game.step(.03);document.body.classList.add('play');$('fade').classList.remove('on');setTimeout(()=>$('fade').textContent='',900);game.story()}
 let lampOn=0;const toMap=()=>{$('title').classList.add('off');atlas.open(load())};const enter=()=>Object.keys(load().done).length&&!location.hash.startsWith('#play')?toMap():play(+location.hash.slice(5)||1);$('go').onclick=e=>{e.currentTarget.blur();enter()};
-const atlas=createMap({audio,lines:L,play(n){atlas.close();play(n)}});
-function play(n){return n===2?start2():start()}
+const atlas=createMap({audio,lines:L,play(n,fresh){atlas.close();if(fresh)setMid(null);play(n)}});
+function play(n){return n>1?startN(n):start()}
 const info={footprint:['footprint','след','Три пальца. Это не человек.',/foot|print/],feather:['feather','перо','Вор его потерял.',/feather|father|further|weather|fever|heather/],bullets:['bullets','пули','Армия стреляла, но вор вернулся.',/bullet|ballet|pallet|billet|bulet/],wheat:['wheat','пшеница','За ней вор и приходит.',/wheat|weed|wait|weigh|week|white|heat|sweet|\bwe\b|\bwit\b|what/]};
 let show3=null;
 function meet(id){line('q_'+id);ask(info[id][0],info[id][1],info[id][3],'s_'+id,()=>take(id),{clue:id})}
@@ -195,7 +202,7 @@ let ring=null,cool=0;function shout(){if(T_<cool)return;cool=T_+.7;pl.shout=.8;a
   if(!n)heardUI('Подойди ближе и крикни');goal('Прогони птиц: '+Math.min(12,away)+' из 12');if(away>=12&&phase==='wave')win()}
 function win(){phase='won';want=null;prompt();keep=false;if(rec)rec.stop();audio.drums(false);goal('');for(const e of emus)if(e.st!=='flee'){e.st='flee';e.tx=e.o.position.x+80;e.tz=-60}later(1.5,()=>line('f6',()=>line('f10',()=>{phase='fuera';const p=hero.position,e=emu(p.x-11,p.z+9,1.12,true);const fx=-Math.sin(camYaw),fz=-Math.cos(camYaw);e.tx=p.x+fx*2.6-fz*-1.3;e.tz=p.z+fz*2.6-fx*1.3;e.st='boss';line('f7',()=>ask('¡Fuera!','прочь (по-испански)',/fuera|afuera|fuer|where/,'s_fuera',()=>{e.st='flee';e.tx=p.x-80;e.tz=p.z+50;audio.shout();audio.boom();later(3,end)}))})))}
 function end(){ended=true;if(ears.on)ears.stop();phase='end';document.body.classList.remove('play');$('sub').className='';$('end').classList.add('on');if(audio.voiced())$('credit').textContent='Голоса: Kokoro. Распознавание речи: Moonshine.';cine={p:hero.position.clone().add(V(-5,2.6,7)),l:hero.position.clone().add(V(0,1.3,0)),drift:V(.1,.05,0)};pl.dance=999;finish(1)}
-const go=h=>{location.hash=h;location.reload()};$('again').onclick=()=>go(game?'play2':'play');$('endMap').onclick=$('toMap').onclick=()=>go('map');
+const go=h=>{location.hash=h;location.reload()};$('again').onclick=()=>go(game?'play'+game.n:'play');$('endMap').onclick=$('toMap').onclick=()=>go('map');
 let sunT=0;setDay(0);
 // кадр
 const tmp=V(),clock=new T.Clock(),cl=V(0,1.4,38);cam.position.set(6,2.4,46);
@@ -246,6 +253,6 @@ function guide(p){let t=null;if(!want&&!cine&&!ended){if(phase==='trail')t=clues
 let lampK=0;const heads=[1].map(s=>{const l=new T.SpotLight(0xffd9a0,0,45,.42,.6,1.3);l.position.set(4.2+Math.sin(-.5)*2.2+Math.cos(-.5)*.42*s,1.1,33+Math.cos(-.5)*2.2-Math.sin(-.5)*.42*s);l.target.position.set(l.position.x+Math.sin(-.5)*12,.2,l.position.z+Math.cos(-.5)*12);scene.add(l,l.target);return l});
 truck.rotation.y=Math.PI-.25;heads.forEach(l=>{const a=truck.rotation.y,s=0;l.position.set(4.2+Math.sin(a)*2.25+Math.cos(a)*.42*s,1.1,33+Math.cos(a)*2.25-Math.sin(a)*.42*s);l.target.position.set(l.position.x+Math.sin(a)*14,0,l.position.z+Math.cos(a)*14)});
 const rd=M.radio.clone();rd.scale.setScalar(.62);rd.position.set(4.2,1.27,33);rd.position.x+=-.1;rd.rotation.y=.4;rd.position.set(3.25,.65,35.25);scene.add(rd);solid.push([3.2,35.2,.6]);
-if(Object.keys(load().done).length&&!location.hash.startsWith('#play'))$('go').textContent='Открыть карту';if(location.hash==='#play2')$('intro').textContent='Новая история ждёт. Включи звук и микрофон.';$('title').classList.add('ready');if(location.hash==='#map')toMap();
+if(Object.keys(load().done).length&&!location.hash.startsWith('#play'))$('go').textContent='Открыть карту';if(location.hash.length>5&&location.hash.startsWith('#play'))$('intro').textContent='Новая история ждёт. Включи звук и микрофон.';$('title').classList.add('ready');if(location.hash==='#map')toMap();
 ren.setAnimationLoop(()=>{const raw=clock.getDelta();if(window.__g&&__g.still)return;const dt=Math.min(.05,raw);let left=Math.min(.25,raw);if(raw<.2){slow=raw>.024?slow+1:Math.max(0,slow-1);if(slow>45&&quality>.5){quality*=.8;slow=0;size()}}if(atlas.on){ren.toneMappingExposure=1;atlas.step(dt);ren.render(atlas.scene,atlas.cam);return}/* при просадке кадров мир идёт с обычной скоростью, а не в замедлении */while(left>.0005){const d=Math.min(.05,left);step(d);left-=d}draw()});
 window.__g={atlas,talk,ears,like,hero,pl,hear,talkFarmer,emus,clues,setWant:()=>want,listen,step:(n)=>{for(let i=0;i<n*30;i++)step(1/30);if(!__g.still)draw()},get game(){return game},play,get s(){return{phase,found,away,want:want&&want.p,calls:ren.info.render.calls,tris:ren.info.render.triangles,day}},cam:(y,p)=>{camYaw=y;camP=p}};

@@ -23,9 +23,9 @@ export function createMap({audio,lines,play}){
  function look(L){ty=-(L.lon+90)*rad;tp=L.lat*rad*.75;const d=ty-yaw;ty=yaw+Math.atan2(Math.sin(d),Math.cos(d))}
  function show(L){cur=L;const d=save.done[L.n];if(seen(L))look(L);$('mName').textContent=d||L.n===1?L.name:'Новая история';$('mPlace').textContent=d?L.place:'Место узнаешь в игре';$('mFact').textContent=d?L.fact:'Пройди уровень, и место на карте загорится.';$('mWords').innerHTML='';$('mHear').hidden=!d;
   if(d)for(const[w,r,id]of L.words){const b=document.createElement('button'),i=document.createElement('span');b.textContent=w;i.textContent=r;b.append(i);b.onclick=()=>audio.say(id,lines[id],null,true);$('mWords').append(b)}
-  $('mPlay').textContent=d?'Сыграть ещё раз':'Играть';list()}
+  const m=save.mid&&save.mid.n===L.n;$('mFresh').hidden=!m;$('mPlay').textContent=m?'Продолжить':d?'Сыграть ещё раз':'Играть';list()}
  function list(){const n=LEVELS.length;$('mList').innerHTML='';for(const L of LEVELS){const b=document.createElement('button');b.textContent=L.n+'. '+(save.done[L.n]||L.n===1?L.name+(save.done[L.n]?' ✓':''):'Новая история');b.className=L===cur?'cur':'';b.onclick=()=>show(L);$('mList').append(b)}const s=document.createElement('p');s.textContent=(n+1)+'. ??? Скоро. Где и когда, пока секрет.';$('mList').append(s)}
- $('mPlay').onclick=e=>{e.currentTarget.blur();play(cur.n)};
+ $('mPlay').onclick=e=>{e.currentTarget.blur();play(cur.n)};$('mFresh').onclick=e=>{e.currentTarget.blur();play(cur.n,true)};
  return{scene,cam,
   open(s){save=s;on=true;paint();for(const p of pins)p.visible=seen(p.userData);show(LEVELS.find(L=>!save.done[L.n])||LEVELS[LEVELS.length-1]);yaw=ty-.9;pitch=tp;document.body.classList.add('atlas')},
   close(){on=false;audio.hush();document.body.classList.remove('atlas')},

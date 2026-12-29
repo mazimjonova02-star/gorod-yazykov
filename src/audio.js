@@ -23,4 +23,4 @@ export const audio={
 };
 function gains(){if(ac)amb.gain.setTargetAtTime(set.bg?(duckOn?.12:.8):0,ac.currentTime,.06)}
 function line(){}line.n=0;
-function speak(l,end,slow){if(!syn)return;const w=want[l[0]],u=new SpeechSynthesisUtterance(l[1]),vs=syn.getVoices(),lang=w[1].slice(0,2);u.voice=vs.find(v=>w[0].test(v.name)&&v.lang.startsWith(lang))||vs.find(v=>v.lang.replace('_','-')===w[1])||null;u.lang=u.voice?u.voice.lang:w[1];u.pitch=w[2];u.rate=slow?.5:w[3];u.onend=end;u.onerror=end;syn.speak(u)}
+function speak(l,end,slow){if(!syn)return;const w=want[l[0]]||(l[0]==='mom'?want.hero:l[0]==='bird'?want.spanish:want.radio),u=new SpeechSynthesisUtterance(l[1]),vs=syn.getVoices(),lang=w[1].slice(0,2);u.voice=vs.find(v=>w[0].test(v.name)&&v.lang.startsWith(lang))||vs.find(v=>v.lang.replace('_','-')===w[1])||null;u.lang=u.voice?u.voice.lang:w[1];u.pitch=w[2];u.rate=slow?.5:w[3];u.onend=end;u.onerror=end;syn.speak(u)}

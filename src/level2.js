@@ -3,7 +3,7 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 // Уровень 2. Камера не поворачивается: самолёт летает над городом, а смотрим мы всегда с одной стороны.
 const R=Math.random,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;
 export async function createLevel2(api){
- const{load,tell,ask,word,note,goal,audio,K,joy,touch,finish,later,letter,hideLetter,baked,smooth}=api;
+ const{load,tell,ask,word,note,goal,audio,K,joy,touch,finish,later,mark,from,letter,hideLetter,baked,smooth}=api;
  const M=await load(['plane','hA','hB','hC','hR','hred','hblue','church','bridge','airport','cloud','chute','bird','kidA','kidB','kidC','pilot','fence','tree','grass','flowery','flowerw','crate']);
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,400),bit=(o,n)=>o.getObjectByName(n);
  let sky;const FOG=new T.Color(0xf0bd92);scene.fog=new T.Fog(FOG,62,150);
@@ -65,22 +65,25 @@ export async function createLevel2(api){
  function drop(x,z,n=5){audio.whoosh();for(let i=0;i<n;i++)later(i*.22,()=>{const c=put('chute',plane.position.x,plane.position.y-1,plane.position.z,R()*6,1.35);c.userData={t:0,d:3.4+R()*.8,a:c.position.clone(),b:V(x+(R()-.5)*6,.0,z+(R()-.5)*4),ph:R()*6};chutes.push(c)})}
  const group=()=>groups.filter(q=>!q.done).sort((a,b)=>dist(a.x,a.z)-dist(b.x,b.z))[0];
  async function story(){
-  await wait(1);await tell('p1');await tell('p2');await ask('I am ready','Я готова',/ready|red|really|reading/,'t_ready');word('ready','готова');note('ready','готов','','t_ready');
+  if(from<1){await wait(1);await tell('p1');await tell('p2');await ask('I am ready','Я готова',/ready|red|really|reading/,'t_ready');word('ready','готова');note('ready','готов','','t_ready');
   await tell('p3');await ask('Go away!','Помнишь? Уходите!',/away|go a way|\bgo\b/,'t_away',{g:'Go a _ _ _!'});for(const b of birds)b.userData.fly=.01;audio.patter();await wait(1.6);
   await tell('p4');await ask("Let's fly!",'Полетели!',/fly|flight|\bfli|lets|let's/,'t_fly');note("let's fly",'полетели','','t_fly');goal('');audio.engine(1);rpm=34;await wait(1.2);
   cine={p:V(-24,6.5,73),l:V(-20,3,50),track:true};fl.go=true;await wait(5.2);fl.go=false;cine=null;fl.on=true;
-  await find('river','p5');await find('bridge','p7');await find('church','p8');goal('');await tell('p10');
+  await find('river','p5');await find('bridge','p7');await find('church','p8');goal('');await tell('p10');mark(1)}else{audio.engine(1);rpm=34;cine=null;fl.on=true;plane.position.y=14}
+  if(from<2){
   await api.fade(()=>{fl.on=false;audio.engine(.0);cine={p:V(-.15,1.75,424.6),l:V(.15,1.02,420)};cam.position.copy(cine.p);cl.copy(cine.l)});
   goal('Поговори с детьми');await wait(.6);await tell('k1');await ask('My name is …','Меня зовут … Скажи своё имя',/name|\bi'?m\b|\bi am\b|\bmy\b/,'t_name');note('my name is','меня зовут','','t_name');
   await tell('k2');await ask('Are you hungry?','Вы голодные?',/hungry|hungary|angry|hangry|hunger/,'t_hungry',{g:'Are you h _ _ _ _ _?'});word('hungry','голодный');note('hungry','голодный','','t_hungry');
   await tell('k3');await ask('I have candy','У меня есть конфеты',/cand|kend|handy|sandy|can de|can d/,'t_candy');candy.visible=true;candy.position.set(-.55,.62,.62);later(.1,()=>{candy.userData.give=1});word('candy','конфеты');note('candy','конфеты','','t_candy');anna.userData.joy=max.userData.joy=3;audio.pick();
-  await tell('k4');await tell('k5');await ask('Look at my wings!','Смотрите на мои крылья!',/wing|win\b|queen|rings|look at my/,'t_wings');word('wings','крылья');note('wings','крылья','','t_wings');anna.userData.joy=max.userData.joy=2.5;await tell('k6');
+  await tell('k4');await tell('k5');await ask('Look at my wings!','Смотрите на мои крылья!',/wing|win\b|queen|rings|look at my/,'t_wings');word('wings','крылья');note('wings','крылья','','t_wings');anna.userData.joy=max.userData.joy=2.5;await tell('k6');mark(2)}
+  if(from<3){
   await api.fade(()=>{fl.hold=null;fl.lock=false;plane.position.set(0,15,34);fl.v.set(0,0,-9);fl.yaw=Math.PI;fl.on=true;audio.engine(1);cine=null;snap=true});
   await tell('p11');goal('Сбрось конфеты детям: 0 из 5');let n=0,first=true;
   while(n<5){const q=await new Promise(ok=>{zone=ok});if(first){first=false;fl.hold=[q.x,q.z];await ask('Look at my wings!','Покачай крыльями, чтобы дети узнали тебя',/wing|win\b|queen|rings|look/,'t_wings',{g:'Look at my w _ _ _ _!'});fl.wig=2.2;for(const k of q.l)k.userData.joy=3;await wait(1.6)}
    await new Promise(ok=>{fl.hold=[q.x,q.z];const go=()=>ask('Drop the candy!','Сбрось конфеты!',/drop|crop|trop|\btop\b|candy|dropped/,'t_drop',{}).then(()=>{if(dist(q.x,q.z)<17)ok();else{api.heard('Далеко. Подлети к детям и скажи ещё раз');go()}});go()});
    fl.hold=null;q.done=true;q.ring.visible=false;n++;drop(q.x,q.z);for(const k of q.l)later(1.6,()=>k.userData.joy=9);if(n===1){word('drop','сбросить');note('drop','сбросить','','t_drop')}goal('Сбрось конфеты детям: '+n+' из 5');audio.pick();await wait(1.2)}
-  await wait(2);await tell('p12');await tell('p13');goal('Прочитай письмо и найди дом');note('letter','письмо','','let');note('house','дом','','let');note('near the river','рядом с рекой','','let');await letter();
+  await wait(2);await tell('p12');mark(3)}else{plane.position.set(0,14,20);snap=true}
+  await tell('p13');goal('Прочитай письмо и найди дом');note('letter','письмо','','let');note('house','дом','','let');note('near the river','рядом с рекой','','let');await letter();
   peter.visible=true;house=true;await flyTo(()=>[RED.x,RED.z+3],8);house=false;fl.hold=[RED.x,RED.z+2];audio.pick();goal('Подпиши конфеты');await tell('p16');await ask('For Peter','Для Питера. Напиши это',/for peter|4 peter|four peter|for piter/,'t_for',{write:true});
   await ask('Drop the candy!','Сбрось конфеты!',/drop|crop|trop|\btop\b|candy/,'t_drop',{g:'D _ _ _ the c _ _ _ _!'});fl.lock=true;drop(RED.x+1,RED.z+6,4);goal('');hideLetter();later(1.5,()=>peter.userData.joy=14);await wait(3.4);
   cine={p:V(RED.x+4,6,RED.z+25),l:V(RED.x+2,3.2,RED.z+3)};await tell('k7');await tell('p17');await tell('p18');await tell('p19');
