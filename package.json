@@ -1,1 +1,17 @@
-{"name":"gorod-yazykov","private":true,"type":"module","scripts":{"build":"esbuild src/main.js --bundle --minify --format=esm --outfile=docs/game.js"},"dependencies":{"esbuild":"^0.28.2","three":"^0.188.0"},"devDependencies":{"topojson-client":"^3.1.0","world-atlas":"^2.0.2"}}
+{
+ "name": "gorod-yazykov",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "esbuild src/main.js --bundle --minify --format=esm --outfile=docs/game.js && esbuild src/ears-worker.js --bundle --minify --format=iife --define:import.meta.url=self.location.href --outfile=docs/ears.js"
+ },
+ "dependencies": {
+  "esbuild": "^0.28.2",
+  "three": "^0.188.0"
+ },
+ "devDependencies": {
+  "onnxruntime-web": "^1.31.1",
+  "topojson-client": "^3.1.0",
+  "world-atlas": "^2.0.2"
+ }
+}

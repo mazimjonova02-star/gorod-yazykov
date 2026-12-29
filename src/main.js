@@ -5,6 +5,8 @@ import L from './lines.json';
 import {audio} from './audio.js';
 import {createMap} from './map.js';
 import {load,finish} from './save.js';
+import {createEars} from './ears.js';
+import {norm,like} from './match.js';
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -77,11 +79,26 @@ const up=e=>{if(atlas.on)return atlas.up(e.type==='pointerup'?e:null);if(e.point
 // речь
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let want=null,rec=null,keep=false,fails=0;
 function heardUI(t,c=''){$('heard').textContent=t;$('heard').className=c;clearTimeout(heardUI.t);heardUI.t=setTimeout(()=>$('heard').textContent='',3500)}
-const norm=t=>t.toLowerCase().replace(/[^a-záéíóúñü ]/g,'').trim();
 function micUI(c){$('mic').className=c;audio.duck(!!c)}
 function say(t){clearTimeout(heardUI.t);$('heard').textContent=t;$('heard').className=''}
 // Текст виден сразу, пока человек говорит. Ответ засчитывается, как только фраза прозвучала целиком или наступила пауза.
-function talk(){if(!started||ended)return;if(rec){keep=false;const r=rec;r.stop();return}if(!SR){$('type').classList.add('on');$('say').focus();return heardUI('Этот браузер не слышит речь. Напиши фразу или открой игру в Chrome.')}
+// Главный способ: свои уши в браузере. Запасной (телефон, старый браузер): распознавание самого браузера.
+const own=!touch;let earBad=false,dead=false;
+const ears=createEars({busy:()=>audio.busy()||!started||ended||!!document.hidden,
+ onLevel(v,t){$('mic').style.setProperty('--lv',v.toFixed(2));$('mic').classList.toggle('talk',t)},
+ onState(s,v){const m=$('mic');m.className=s==='off'||s==='denied'||s==='nomic'||s==='fail'?'':s==='open'?'wait':'live';audio.duck(!!m.className);if(s!=='dead')dead=false;
+  if(s==='open')say('Включаю микрофон');else if(s==='load')say('Игра учится слышать: '+Math.round(v*100)+'%. Это только в первый раз');else if(s==='listen'){say('Говори, я слушаю');mics()}
+  else if(s==='think')say('Думаю');else if(s==='dead'&&!dead){dead=true;say('Микрофон молчит. Выбери другой вверху справа');mics(true)}
+  else if(s==='denied')heardUI('Микрофон закрыт. Разреши его в браузере или нажми «Написать».');else if(s==='nomic')heardUI('Микрофон не найден или занят. Можно нажать «Написать».');
+  else if(s==='fail'){earBad=true;if(ears.on)ears.stop();heardUI('Перехожу на запасной способ. Нажми на микрофон ещё раз.')}},
+ onText(t,final){if(!started||ended)return;const w=norm(t);if(!w){if(final)say(want?'Не разобрала. Скажи ещё раз':'Говори, я слушаю');return}
+  if(!want){if(final){if(/jump|danc/.test(w))hear([t]);else say('«'+t+'»')}return}
+  if(!final){say('«'+t+'»');if(!want.many&&like(t,want.p)&&norm(t).split(' ').length>=norm(want.p).split(' ').length){ears.reset();hear([t])}return}
+  if(/^(you|the|uh|um|hmm|oh|a|so)$/.test(w))return say('Не разобрала. Скажи ещё раз');hear([t])}});
+async function mics(open){const l=await ears.devices(),s=$('micSel'),c=ears.current();s.hidden=l.length<2;s.innerHTML='';for(const d of l){const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||'Микрофон';o.selected=d.deviceId===c;s.append(o)}if(open&&!s.hidden)s.focus()}
+$('micSel').onchange=e=>{ears.use(e.target.value);e.target.blur()};
+function talk(){if(!started||ended)return;if(!own||earBad||!ears.supported)return talkSR();if(ears.on){audio.hush();say(ears.ready?'Говори, я слушаю':'Игра ещё учится слышать');return}audio.hush();ears.start()}
+function talkSR(){if(!started||ended)return;if(rec){keep=false;const r=rec;r.stop();return}if(!SR){$('type').classList.add('on');$('say').focus();return heardUI('Этот браузер не слышит речь. Напиши фразу или открой игру в Chrome.')}
   audio.hush();keep=phase==='wave';const wave=keep,r=rec=new SR();r.lang=phase==='fuera'?'es-ES':'en-US';r.maxAlternatives=4;r.interimResults=true;r.continuous=wave;
   let any=false,done=false,last='',pause=0,shots=[],fb=0;micUI('wait');say('Секунду, включаю микрофон');
   const wd=setTimeout(()=>{if(rec===r&&$('mic').className==='wait'){any=true;keep=false;heardUI('Микрофон не ответил. Нажми ещё раз или напиши фразу.');r.abort();close()}},6000);
@@ -96,10 +113,10 @@ function talk(){if(!started||ended)return;if(rec){keep=false;const r=rec;r.stop(
     if(want&&(norm(t).includes(norm(want.p))||(!norm(want.p).includes(' ')&&want.k.test(t.toLowerCase()))))return accept([t]);
     clearTimeout(pause);clearTimeout(fb);const near=want&&want.k.test(t.toLowerCase())&&norm(t).split(' ').length>=norm(want.p).split(' ').length-1;pause=setTimeout(()=>{if(near)return accept([last]);r.stop();fb=setTimeout(()=>accept([last]),250)},near?300:750)};
   r.onerror=e=>{if(done||rec!==r)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){keep=false;any=true;heardUI('Микрофон закрыт. Разреши его в браузере или нажми «Написать».')}else if(e.error==='network'){keep=false;any=true;heardUI('Браузер не достучался до распознавания речи. Проверь интернет или нажми «Написать».')}else if(e.error==='audio-capture'){keep=false;any=true;heardUI('Микрофон не найден или занят. Можно нажать «Написать».')}};
-  r.onend=()=>{if(rec!==r)return;if(!done&&!wave&&last)return accept([last]);const k=keep&&phase==='wave';close();if(k)setTimeout(()=>{if(!rec&&phase==='wave'&&keep)talk()},120);else if(!any)heardUI('Не слышно. Нажми и скажи ещё раз.')};
+  r.onend=()=>{if(rec!==r)return;if(!done&&!wave&&last)return accept([last]);const k=keep&&phase==='wave';close();if(k)setTimeout(()=>{if(!rec&&phase==='wave'&&keep)talkSR()},120);else if(!any)heardUI('Не слышно. Нажми и скажи ещё раз.')};
   try{r.start()}catch(e){close();heardUI('Микрофон не включился. Нажми ещё раз.')}}
 function hear(a){const t=a.map(x=>x.toLowerCase().trim());heardUI('«'+a[0].trim()+'»');
-  if(want){const w=want;if(t.some(x=>w.k.test(x))){fails=0;if(!w.many){want=null;prompt()}heardUI('«'+a[0].trim()+'»','ok');audio.good();return w.f()}fails++;audio.miss();showHint();heardUI('Я услышала «'+a[0].trim()+'». Попробуй: '+want.p);return}
+  if(want){const w=want;if(t.some(x=>w.k.test(x)||like(x,w.p))){fails=0;if(!w.many){want=null;prompt()}heardUI('«'+a[0].trim()+'»','ok');audio.good();return w.f()}fails++;audio.miss();showHint();heardUI('Я услышала «'+a[0].trim()+'». Попробуй: '+want.p);return}
   if(t.some(x=>/jump/.test(x))){pl.vy=5.4;audio.whoosh()}else if(t.some(x=>/dance|dancing/.test(x)))pl.dance=6}
 function prompt(){const p=$('prompt');if(!want){p.className='';return}p.className='on';$('phrase').textContent=want.g&&!want.open?want.g:want.p;$('hint').textContent=want.r||'';$('bHint').hidden=!want.g||want.open}
 function ask(p,r,k,id,f,o={}){want={p,r,k,id,f,...o,t:T_};fails=0;prompt()}
@@ -115,10 +132,12 @@ function line(id,f,soft){const l=L[id];line.id=id;$('en').textContent=l[1];$('ru
 const goal=t=>{$('goal').textContent=t};
 function word(w,r){$('word').innerHTML='';const a=document.createElement('b'),b=document.createElement('span');a.textContent=w;b.textContent=r;$('word').append(a,b);$('word').className='on';clearTimeout(word.t);word.t=setTimeout(()=>$('word').className='',4000)}
 function note(w,ru,why,id){const b=document.createElement('button');b.innerHTML='<b></b> <span></span><i></i>';b.children[0].textContent=w;b.children[1].textContent=ru;b.children[2].textContent=why||'';b.onclick=()=>{b.blur();audio.say(id,L[id],null,true)};$('notes').append(b);$('book').classList.add('on')}
-function start(){if(started)return;started=true;setDay(day);$('title').classList.add('off');document.body.classList.add('play');audio.start();phase='dark';camYaw=0;goal('');later(1.2,()=>line('r1'));later(1.3,()=>ask('Light!','Свет!',/\bli(gh|k)?t|light|lite|\bright\b/,'s_light',()=>{lampOn=1;audio.click();note('light','свет','','s_light');phase='trail';goal('Иди по светящимся следам');clues.footprint.on=true;later(.8,()=>{if(!want)line('r2')})}))}
+function start(){if(started)return;started=true;if(own&&ears.supported)ears.load();setDay(day);$('title').classList.add('off');document.body.classList.add('play');audio.start();phase='dark';camYaw=0;goal('');later(1.2,()=>line('r1'));later(1.3,()=>ask('Light!','Свет!',/\bli(gh|k)?t|light|lite|\bright\b/,'s_light',()=>{lampOn=1;audio.click();note('light','свет','','s_light');phase='trail';goal('Иди по светящимся следам');clues.footprint.on=true;later(.8,()=>{if(!want)line('r2')})}))}
+for(const[id,k]of[['tBg','bg'],['tVoice','voice']]){const b=$(id),f=()=>b.setAttribute('aria-pressed',audio.on(k));f();b.onclick=()=>{audio.toggle(k);f();b.blur()}}
+{const b=$('tText');let on=true;try{on=localStorage.getItem('gorod-text')!=='0'}catch(e){}const f=()=>{b.setAttribute('aria-pressed',on);document.body.classList.toggle('notext',!on)};f();b.onclick=()=>{on=!on;try{localStorage.setItem('gorod-text',on?'1':'0')}catch(e){}f();b.blur()}}
 let lampOn=0;const toMap=()=>{$('title').classList.add('off');atlas.open(load())};const enter=()=>Object.keys(load().done).length&&location.hash!=='#play'?toMap():start();$('go').onclick=e=>{e.currentTarget.blur();enter()};
 const atlas=createMap({audio,lines:L,play(){atlas.close();start()}});
-const info={footprint:['footprint','след','Три пальца. Это не человек.',/foot|print/],feather:['feather','перо','Вор его потерял.',/feather|father|further|weather|fever|heather/],bullets:['bullets','пули','Армия стреляла, но вор вернулся.',/bullet|ballet|pallet|billet|bulet/],wheat:['wheat','пшеница','За ней вор и приходит.',/wheat|weed|wait|week|white|heat|sweet|\bwe\b|\bwit\b|what/]};
+const info={footprint:['footprint','след','Три пальца. Это не человек.',/foot|print/],feather:['feather','перо','Вор его потерял.',/feather|father|further|weather|fever|heather/],bullets:['bullets','пули','Армия стреляла, но вор вернулся.',/bullet|ballet|pallet|billet|bulet/],wheat:['wheat','пшеница','За ней вор и приходит.',/wheat|weed|wait|weigh|week|white|heat|sweet|\bwe\b|\bwit\b|what/]};
 let show3=null;
 function meet(id){line('q_'+id);ask(info[id][0],info[id][1],info[id][3],'s_'+id,()=>take(id),{clue:id})}
 function take(id){const c=clues[id];c.done=true;c.on=false;c.g.visible=false;found++;audio.pick();word(info[id][0],info[id][1]);note(info[id][0],info[id][1],info[id][2],'s_'+id);const last=found===4;line(id,last?()=>later(.8,()=>{if(phase==='tofarmer')line('r5')}):null);const m=id==='footprint'?new T.Mesh(fg,new T.MeshBasicMaterial({color:0xffa64a,side:T.DoubleSide})):c.o.clone();if(id!=='footprint')scene.remove(c.o);m.userData={t:0,s:id==='footprint'?1.5:id==='bullets'?.6:.7,tilt:id==='footprint'?1.2:0,dy:id==='wheat'||id==='feather'?-.35:-.15};scene.add(m);if(show3)scene.remove(show3);show3=m;
@@ -126,12 +145,12 @@ function take(id){const c=clues[id];c.done=true;c.on=false;c.g.visible=false;fou
 function talkFarmer(){$('word').className='';if(show3){scene.remove(show3);show3=null}phase='farmer';goal('Ответь фермеру');hero.position.set(-5.6,height(-5.6,-.6),-.6);pl.yaw=Math.atan2(-1.4,-2.4);cine=cam.aspect<1?{p:V(-1.6,2.5,2.6),l:V(-6.2,1.1,-1.6)}:{p:V(-3.4,2.0,-.2),l:V(-6.5,1.4,-2.2)};
   const Q=[['f1','I am a detective','','Я детектив',/detective|\bi am\b|\bi'?m\b/,'s_who'],['f2','It eats wheat','It eats …','Он ест пшеницу',info.wheat[3],'s_eat'],['f3','I found bullets','I found …','Я нашла пули',info.bullets[3],'s_army'],['f8','It lost a feather','It lost a …','Он потерял перо',info.feather[3],'s_lost'],['f9','It is a bird!','It is a b _ _ d','Три пальца, перья, ест зерно. Кто это?',/bird|emu|ostrich|beard|\bbed\b|\bbad\b|burd/,'s_bird']];
   const next=i=>{const q=Q[i];if(!q)return reveal();const put=()=>ask(q[1],q[3],q[4],q[5],()=>next(i+1),{g:q[2]});line(q[0],put)};next(0)}
-function reveal(){phase='reveal';want=null;prompt();line('f4');audio.rumble();later(1.8,()=>{cine={p:V(4,3.2,14),l:V(17,1.4,-4),drift:V(-.35,.12,0)};sunT=1;for(const e of emus)scene.remove(e.o);emus.length=0;for(let i=0;i<14;i++){const a=-.9+i*.17;const e=emu(20+Math.cos(a)*(30+R()*9),-2+Math.sin(a)*(30+R()*9),.92+R()*.2,i===4);const w=W[R()*W.length|0];e.tx=w.x;e.tz=w.z;e.st='come'}});later(8.5,()=>{cine=null;hero.position.set(8,height(8,8.4),8.4);pl.yaw=2.5;camYaw=-.62;camP=.24;phase='wave';camP=.24;goal('Прогони птиц: 0 из 12');line('f5');ask('Go away!','Уходите! Включи микрофон один раз и кричи',/go away|go a way|away|\bgo\b|get out|shoo/,'s_go',shout,{many:true});audio.drums(true)})}
+function reveal(){phase='reveal';want=null;prompt();line('f4');audio.rumble();later(1.8,()=>{cine={p:V(4,3.2,14),l:V(17,1.4,-4),drift:V(-.35,.12,0)};sunT=1;for(const e of emus)scene.remove(e.o);emus.length=0;for(let i=0;i<14;i++){const a=-.9+i*.17;const e=emu(20+Math.cos(a)*(30+R()*9),-2+Math.sin(a)*(30+R()*9),.92+R()*.2,i===4);const w=W[R()*W.length|0];e.tx=w.x;e.tz=w.z;e.st='come'}});later(8.5,()=>{cine=null;hero.position.set(8,height(8,8.4),8.4);pl.yaw=2.5;camYaw=-.62;camP=.24;phase='wave';camP=.24;goal('Прогони птиц: 0 из 12');line('f5');ask('Go away!','Уходите! Кричи каждый раз, когда птицы рядом',/go away|go a way|away|\bgo\b|get out|shoo/,'s_go',shout,{many:true});audio.drums(true)})}
 let ring=null,cool=0;function shout(){if(T_<cool)return;cool=T_+.7;pl.shout=.8;audio.shout();const p=hero.position;ring=new T.Mesh(new T.RingGeometry(.92,1,64),new T.MeshBasicMaterial({color:0xffe0a0,transparent:true,side:T.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.set(p.x,p.y+.5,p.z);ring.userData.t=0;scene.add(ring);
   let n=0;for(const e of emus.filter(e=>e.st==='come'||e.st==='eat').sort((a,b)=>a.o.position.distanceTo(p)-b.o.position.distanceTo(p))){const d=e.o.position.distanceTo(p);if(d<13&&n<3){n++;away++;e.st='flee';const a=Math.atan2(e.o.position.x-p.x,e.o.position.z-p.z)+(R()-.5)*.5;e.tx=p.x+Math.sin(a)*90;e.tz=p.z+Math.cos(a)*90;audio.boom()}}
   if(!n)heardUI('Подойди ближе и крикни');goal('Прогони птиц: '+Math.min(12,away)+' из 12');if(away>=12&&phase==='wave')win()}
 function win(){phase='won';want=null;prompt();keep=false;if(rec)rec.stop();audio.drums(false);goal('');for(const e of emus)if(e.st!=='flee'){e.st='flee';e.tx=e.o.position.x+80;e.tz=-60}later(1.5,()=>line('f6',()=>line('f10',()=>{phase='fuera';const p=hero.position,e=emu(p.x-11,p.z+9,1.12,true);const fx=-Math.sin(camYaw),fz=-Math.cos(camYaw);e.tx=p.x+fx*2.6-fz*-1.3;e.tz=p.z+fz*2.6-fx*1.3;e.st='boss';line('f7',()=>ask('¡Fuera!','прочь (по-испански)',/fuera|afuera|fuer|where/,'s_fuera',()=>{e.st='flee';e.tx=p.x-80;e.tz=p.z+50;audio.shout();audio.boom();later(3,end)}))})))}
-function end(){ended=true;phase='end';document.body.classList.remove('play');$('sub').className='';$('end').classList.add('on');if(audio.voiced())$('credit').textContent='Голоса: ElevenLabs (elevenlabs.io)';cine={p:hero.position.clone().add(V(-5,2.6,7)),l:hero.position.clone().add(V(0,1.3,0)),drift:V(.1,.05,0)};pl.dance=999;finish(1)}
+function end(){ended=true;if(ears.on)ears.stop();phase='end';document.body.classList.remove('play');$('sub').className='';$('end').classList.add('on');if(audio.voiced())$('credit').textContent='Голоса: Kokoro. Распознавание речи: Moonshine.';cine={p:hero.position.clone().add(V(-5,2.6,7)),l:hero.position.clone().add(V(0,1.3,0)),drift:V(.1,.05,0)};pl.dance=999;finish(1)}
 const go=h=>{location.hash=h;location.reload()};$('again').onclick=()=>go('play');$('endMap').onclick=$('toMap').onclick=()=>go('map');
 let sunT=0;setDay(0);
 // кадр
@@ -185,4 +204,4 @@ truck.rotation.y=Math.PI-.25;heads.forEach((l,i)=>{const a=truck.rotation.y,s=i?
 const rd=M.radio.clone();rd.scale.setScalar(.7);rd.position.set(4.2,1.27,33);rd.position.x+=-.1;rd.rotation.y=.4;rd.position.set(3.2,0,35.2);const cr=new T.Mesh(new T.BoxGeometry(.8,.6,.6),new T.MeshStandardMaterial({color:0x4a2a14}));cr.position.set(3.2,.3,35.2);cr.castShadow=true;rd.position.y=.6;scene.add(cr,rd);solid.push([3.2,35.2,.6]);
 if(Object.keys(load().done).length&&location.hash!=='#play')$('go').textContent='Открыть карту';$('title').classList.add('ready');if(location.hash==='#map')toMap();
 ren.setAnimationLoop(()=>{const raw=clock.getDelta(),dt=Math.min(.05,raw);let left=Math.min(.25,raw);if(raw<.2){slow=raw>.024?slow+1:Math.max(0,slow-1);if(slow>45&&quality>.5){quality*=.8;slow=0;size()}}if(atlas.on){ren.toneMappingExposure=1;atlas.step(dt);ren.render(atlas.scene,atlas.cam);return}/* при просадке кадров мир идёт с обычной скоростью, а не в замедлении */while(left>.0005){const d=Math.min(.05,left);step(d);left-=d}ren.render(scene,cam)});
-window.__g={atlas,talk,hero,pl,hear,talkFarmer,emus,clues,setWant:()=>want,listen,step:(n)=>{for(let i=0;i<n*30;i++)step(1/30);ren.render(scene,cam)},get s(){return{phase,found,away,want:want&&want.p,calls:ren.info.render.calls,tris:ren.info.render.triangles,day}},cam:(y,p)=>{camYaw=y;camP=p}};
+window.__g={atlas,talk,ears,like,hero,pl,hear,talkFarmer,emus,clues,setWant:()=>want,listen,step:(n)=>{for(let i=0;i<n*30;i++)step(1/30);ren.render(scene,cam)},get s(){return{phase,found,away,want:want&&want.p,calls:ren.info.render.calls,tris:ren.info.render.triangles,day}},cam:(y,p)=>{camYaw=y;camP=p}};

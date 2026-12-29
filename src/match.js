@@ -1,0 +1,6 @@
+// Насколько услышанное похоже на нужную фразу. Начинающему нужен добрый слушатель, а не строгий экзаменатор.
+export const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z' ]/g,' ').replace(/'/g,'').replace(/\s+/g,' ').trim();
+const key=t=>norm(t).replace(/wh/g,'w').replace(/ph/g,'f').replace(/th/g,'t').replace(/[iea]?igh|eigh/g,'a').replace(/ck|[cq]/g,'k').replace(/z/g,'s').replace(/d/g,'t').replace(/b/g,'p').replace(/v/g,'f').replace(/[aeiouy]+/g,'a').replace(/ /g,'').replace(/(.)\1+/g,'$1');
+function sim(a,b){if(!a||!b)return 0;const m=a.length,n=b.length;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return 1-p[n]/Math.max(m,n)}
+export function like(heard,phrase){const h=norm(heard),p=norm(phrase);if(!h)return false;if((' '+h+' ').includes(' '+p+' '))return true;const hw=h.split(' '),k=p.split(' ').length;
+ for(let i=0;i<hw.length;i++)for(const d of[k-1,k,k+1]){if(d<1)continue;const s=hw.slice(i,i+d).join(' ');if(sim(s.replace(/ /g,''),p.replace(/ /g,''))>=.72)return true;const a=key(s),b=key(p);if(b.length>=4&&sim(a,b)>=.8)return true}return false}
