@@ -8,7 +8,8 @@ const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
 ren.toneMapping=T.ACESFilmicToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene(), cam=new T.PerspectiveCamera(55,1,.1,600);
-function size(){ren.setPixelRatio(Math.min(devicePixelRatio,touch?1.5:2));ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?68:55;cam.updateProjectionMatrix()}
+let quality=1,slow=0;
+function size(){ren.setPixelRatio(Math.min(devicePixelRatio,touch?1.5:2)*quality);ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?68:55;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 // земля
 const height=(x,z)=>{const d=Math.hypot(x,z-8),k=clamp((d-34)/40,0,1);return k*(Math.sin(x*.09)*1.3+Math.cos(z*.075+x*.03)*1.6+1.2)+Math.sin(x*.7)*Math.cos(z*.6)*.035};
@@ -91,7 +92,7 @@ let phase='title',started=false,ended=false,T_=0,cine=null,found=0,away=0;const 
 function line(id,f,soft){const l=L[id];$('en').textContent=l[1];$('ru').textContent=l[2];$('sub').className='on '+l[0];const tok=line.n=(line.n||0)+1;audio.say(id,l,()=>{if(line.n!==tok)return;if(f)f();setTimeout(()=>{if(line.n===tok&&!soft)$('sub').className=''},2600)})}
 const goal=t=>{$('goal').textContent=t};
 function word(w,r){$('word').innerHTML='';const a=document.createElement('b'),b=document.createElement('span');a.textContent=w;b.textContent=r;$('word').append(a,b);$('word').className='on';setTimeout(()=>$('word').className='',4600)}
-function start(){if(started)return;started=true;$('title').classList.add('off');document.body.classList.add('play');audio.start();phase='dark';camYaw=0;goal('');later(1.2,()=>line('r1'));later(3.5,()=>ask('Light!','свет',/\bli(gh|k)?t|light|lite|\bright\b/,'s_light',()=>{lampOn=1;audio.click();phase='trail';goal('Иди по следам');clues.footprint.on=true;later(.8,()=>line('r2'))}))}
+function start(){if(started)return;started=true;$('title').classList.add('off');document.body.classList.add('play');audio.start();phase='dark';camYaw=0;goal('');later(1.2,()=>line('r1'));later(1.3,()=>ask('Light!','свет',/\bli(gh|k)?t|light|lite|\bright\b/,'s_light',()=>{lampOn=1;audio.click();phase='trail';goal('Иди по следам');clues.footprint.on=true;later(.8,()=>line('r2'))}))}
 let lampOn=0;$('go').onclick=start;
 const info={footprint:['footprint','след'],feather:['feather','перо'],bullets:['bullet','пуля'],wheat:['wheat','пшеница']};
 let show3=null;function take(id){const c=clues[id];c.done=true;c.on=false;c.g.visible=false;found++;audio.pick();word(...info[id]);line(id);const m=id==='footprint'?new T.Mesh(fg,new T.MeshBasicMaterial({color:0xffa64a,side:T.DoubleSide})):c.o.clone();if(id!=='footprint')scene.remove(c.o);m.userData={t:0,s:id==='footprint'?1.5:id==='bullets'?.6:.7,tilt:id==='footprint'?1.2:0,dy:id==='wheat'?-.35:id==='feather'?-.35:-.15};scene.add(m);if(show3)scene.remove(show3);show3=m;
@@ -150,5 +151,5 @@ let lampK=0;const heads=[-1,1].map(s=>{const l=new T.SpotLight(0xffd9a0,0,45,.42
 truck.rotation.y=Math.PI-.25;heads.forEach((l,i)=>{const a=truck.rotation.y,s=i?1:-1;l.position.set(4.2+Math.sin(a)*2.25+Math.cos(a)*.42*s,1.1,33+Math.cos(a)*2.25-Math.sin(a)*.42*s);l.target.position.set(l.position.x+Math.sin(a)*14,0,l.position.z+Math.cos(a)*14)});
 const rd=M.radio.clone();rd.scale.setScalar(.7);rd.position.set(4.2,1.27,33);rd.position.x+=-.1;rd.rotation.y=.4;rd.position.set(3.2,0,35.2);const cr=new T.Mesh(new T.BoxGeometry(.8,.6,.6),new T.MeshStandardMaterial({color:0x4a2a14}));cr.position.set(3.2,.3,35.2);cr.castShadow=true;rd.position.y=.6;scene.add(cr,rd);solid.push([3.2,35.2,.6]);
 $('title').classList.add('ready');
-ren.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());step(dt);ren.render(scene,cam)});
+ren.setAnimationLoop(()=>{const raw=clock.getDelta(),dt=Math.min(.05,raw);if(raw<.2){slow=raw>.024?slow+1:Math.max(0,slow-1);if(slow>45&&quality>.5){quality*=.8;slow=0;size()}}step(dt);ren.render(scene,cam)});
 window.__g={hero,pl,hear,talkFarmer,emus,clues,step:(n)=>{for(let i=0;i<n*30;i++)step(1/30);ren.render(scene,cam)},get s(){return{phase,found,away,want:want&&want.p,calls:ren.info.render.calls,tris:ren.info.render.triangles,day}},cam:(y,p)=>{camYaw=y;camP=p}};
