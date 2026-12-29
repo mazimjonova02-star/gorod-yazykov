@@ -21,7 +21,7 @@ let quality=1,slow=0;
 const comp=touch?null:new EffectComposer(ren,new T.WebGLRenderTarget(8,8,{type:T.HalfFloatType,samples:4})),rp=comp&&new RenderPass(scene,cam),bloom=comp&&new UnrealBloomPass(new T.Vector2(8,8),.42,.65,.9);
 if(comp){comp.addPass(rp);comp.addPass(bloom);comp.addPass(new OutputPass())}
 function draw(sc=scene,c=cam){if(!comp)return ren.render(sc,c);rp.scene=sc;rp.camera=c;comp.render()}
-function size(){ren.setPixelRatio(Math.min(devicePixelRatio,1.5)*quality);ren.setSize(innerWidth,innerHeight,false);if(comp){comp.setPixelRatio(ren.getPixelRatio());comp.setSize(innerWidth,innerHeight)}cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?68:55;cam.updateProjectionMatrix()}
+function size(){ren.setPixelRatio(Math.min(devicePixelRatio,1.25)*quality);ren.setSize(innerWidth,innerHeight,false);if(comp){comp.setPixelRatio(ren.getPixelRatio());comp.setSize(innerWidth,innerHeight)}cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?68:55;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 // земля
 // 0 = тропа и двор, 1 = трава
@@ -81,7 +81,7 @@ function ambience(){for(const m of smoke){const k=(m.userData.k+T_*.055)%1;m.pos
 // пшеница
 const W=[];for(let x=5;x<30;x+=.86)for(let z=-9;z<7;z+=.86){if(Math.hypot(x-15,z+1)<2.3)continue;W.push({x:x+R()*.6,z:z+R()*.6,r:R()*6,s:.85+R()*.4,a:1})}
 {const o=[];for(let x=8.5;x<34;x+=touch?1:.62)for(let z=12;z<31;z+=touch?1:.66)if(x>8.6+Math.max(0,z-25)*.5)o.push([x+R()*.5,z+R()*.5,R()*6,.95+R()*.4]);inst('wheat',o,wheatMat).castShadow=false}
-const wheat=inst('wheat',W.map(w=>[w.x,w.z,w.r,w.s]),wheatMat),wd=new T.Object3D();
+const wheat=inst('wheat',W.map(w=>[w.x,w.z,w.r,w.s]),wheatMat),wd=new T.Object3D();wheat.castShadow=false;
 function setW(i){const w=W[i];wd.position.set(w.x,height(w.x,w.z),w.z);wd.rotation.set(0,w.r,0);const s=w.s;wd.scale.set(s,s*Math.max(.12,w.a),s);wd.updateMatrix();wheat.setMatrixAt(i,wd.matrix);wheat.instanceMatrix.needsUpdate=true}
 // следы
 const fs=new T.Shape();[[0,.34],[-.6,.27],[.6,.27]].forEach(([a,l],i)=>{const p=(t,w)=>[Math.sin(a)*l*t+Math.cos(a)*w,Math.cos(a)*l*t-Math.sin(a)*w];const s=i?new T.Shape():fs;[[0,-.045],[.6,-.04],[1,0],[.6,.04],[0,.045]].forEach(([t,w],j)=>j?s.lineTo(...p(t,w)):s.moveTo(...p(t,w)));if(i)(fs.x=fs.x||[]).push(s)});
@@ -198,7 +198,7 @@ function step(dt){T_+=dt;wind.value=T_;for(let i=timers.length-1;i>=0;i--)if(T_>
   p.y=height(p.x,p.z)+pl.y+Math.abs(s)*.05*a+dn*Math.abs(Math.sin(b))*.12;hero.rotation.y=pl.yaw+dn*Math.sin(b*.5)*.6;
   bit(hero,'legL').rotation.x=s*a+dn*Math.sin(b)*.4;bit(hero,'legR').rotation.x=-s*a-dn*Math.sin(b)*.4;const sh=pl.shout>0?-2.5:0;bit(hero,'armL').rotation.x=-s*a+sh-dn*(2.2+Math.sin(b)*.6);bit(hero,'armR').rotation.x=s*a*.35-(lampOn?.35:0)+sh-dn*(2.2-Math.sin(b)*.6);bit(hero,'body').rotation.x=pl.sp*.018;bit(hero,'head').rotation.y=Math.sin(T_*.6)*.12*(1-a);bit(hero,'head').rotation.x=pl.shout>0?-.25:0;
   lampK=lerp(lampK,lampOn,1-Math.exp(-6*dt));tmp.set(Math.sin(pl.yaw)*1.15-Math.cos(pl.yaw)*.6,1.05,Math.cos(pl.yaw)*1.15+Math.sin(pl.yaw)*.6).add(p);lamp.position.copy(tmp);lamp.intensity=lampK*(13+Math.sin(T_*13)*1.2)*(1-day*.9);fm.emissiveIntensity=lampK*1.5*(1-day);
-  ambience();for(const h of heads)h.intensity=lampK*70*(1-day);
+  ambience();for(const h of heads)h.intensity=lampK*130*(1-day);
   if(phase==='farmer'||phase==='tofarmer'){const q=farmer.position;farmer.rotation.y=lerp(farmer.rotation.y,Math.atan2(p.x-q.x,p.z-q.z),.06);bit(farmer,'armR').rotation.x=-.5-Math.sin(T_*3)*.25*(phase==='farmer'?1:0)}bit(farmer,'head').rotation.y=Math.sin(T_*.8)*.15;
   bit(mill,'rotor').rotation.z+=dt*(1.1+day);
   if(gateOpen&&gateT<1){gateT=Math.min(1,gateT+dt*.9);gate.rotation.y=1.9*(1-(1-gateT)**3)}
@@ -227,8 +227,8 @@ function step(dt){T_+=dt;wind.value=T_;for(let i=timers.length-1;i>=0;i--)if(T_>
 const arrow=(()=>{const sh=new T.Shape();[[0,.42],[.3,-.2],[0,-.05],[-.3,-.2]].forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y));const g=new T.ShapeGeometry(sh);const m=new T.Mesh(g,new T.MeshBasicMaterial({color:0xffc05c,side:T.DoubleSide,toneMapped:false,fog:false}));m.visible=false;scene.add(m);return m})();
 function guide(p){let t=null;if(!want&&!cine&&!ended){if(phase==='trail')t=clues.footprint.done?[0,12]:[clues.footprint.x,clues.footprint.z];else if(phase==='farm'){let b=1e9;for(const k in clues){const c=clues[k],d=Math.hypot(c.x-p.x,c.z-p.z);if(c.on&&d<b){b=d;t=[c.x,c.z]}}if(t&&p.z>10&&Math.abs(p.x)>1)t=[0,9.5]}else if(phase==='tofarmer')t=[-7,-3]}
   arrow.visible=!!t;if(t){const a=Math.atan2(t[0]-p.x,t[1]-p.z),d=1.35+Math.sin(T_*4)*.12;const k=(d-1.23)*.8;arrow.position.set(p.x+Math.sin(a)*k,height(p.x,p.z)+2.3,p.z+Math.cos(a)*k);arrow.quaternion.copy(cam.quaternion);arrow.rotateZ(a-camYaw-Math.PI)}}
-let lampK=0;const heads=[-1,1].map(s=>{const l=new T.SpotLight(0xffd9a0,0,45,.42,.6,1.3);l.position.set(4.2+Math.sin(-.5)*2.2+Math.cos(-.5)*.42*s,1.1,33+Math.cos(-.5)*2.2-Math.sin(-.5)*.42*s);l.target.position.set(l.position.x+Math.sin(-.5)*12,.2,l.position.z+Math.cos(-.5)*12);scene.add(l,l.target);return l});
-truck.rotation.y=Math.PI-.25;heads.forEach((l,i)=>{const a=truck.rotation.y,s=i?1:-1;l.position.set(4.2+Math.sin(a)*2.25+Math.cos(a)*.42*s,1.1,33+Math.cos(a)*2.25-Math.sin(a)*.42*s);l.target.position.set(l.position.x+Math.sin(a)*14,0,l.position.z+Math.cos(a)*14)});
+let lampK=0;const heads=[1].map(s=>{const l=new T.SpotLight(0xffd9a0,0,45,.42,.6,1.3);l.position.set(4.2+Math.sin(-.5)*2.2+Math.cos(-.5)*.42*s,1.1,33+Math.cos(-.5)*2.2-Math.sin(-.5)*.42*s);l.target.position.set(l.position.x+Math.sin(-.5)*12,.2,l.position.z+Math.cos(-.5)*12);scene.add(l,l.target);return l});
+truck.rotation.y=Math.PI-.25;heads.forEach(l=>{const a=truck.rotation.y,s=0;l.position.set(4.2+Math.sin(a)*2.25+Math.cos(a)*.42*s,1.1,33+Math.cos(a)*2.25-Math.sin(a)*.42*s);l.target.position.set(l.position.x+Math.sin(a)*14,0,l.position.z+Math.cos(a)*14)});
 const rd=M.radio.clone();rd.scale.setScalar(.62);rd.position.set(4.2,1.27,33);rd.position.x+=-.1;rd.rotation.y=.4;rd.position.set(3.25,.65,35.25);scene.add(rd);solid.push([3.2,35.2,.6]);
 if(Object.keys(load().done).length&&location.hash!=='#play')$('go').textContent='Открыть карту';$('title').classList.add('ready');if(location.hash==='#map')toMap();
 ren.setAnimationLoop(()=>{const raw=clock.getDelta();if(window.__g&&__g.still)return;const dt=Math.min(.05,raw);let left=Math.min(.25,raw);if(raw<.2){slow=raw>.024?slow+1:Math.max(0,slow-1);if(slow>45&&quality>.5){quality*=.8;slow=0;size()}}if(atlas.on){ren.toneMappingExposure=1;atlas.step(dt);ren.render(atlas.scene,atlas.cam);return}/* при просадке кадров мир идёт с обычной скоростью, а не в замедлении */while(left>.0005){const d=Math.min(.05,left);step(d);left-=d}draw()});
