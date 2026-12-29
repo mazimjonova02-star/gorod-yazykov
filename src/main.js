@@ -5,12 +5,15 @@ import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.j
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
-import L from './lines.json';
+import L1 from './lines.json';
+import L2 from './lines2.json';
+import {createLevel2} from './level2.js';
 import {audio} from './audio.js';
 import {createMap} from './map.js';
 import {load,finish} from './save.js';
 import {createEars} from './ears.js';
 import {norm,like} from './match.js';
+const L={...L1,...L2};let game=null;
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -20,7 +23,7 @@ let quality=1,slow=0;
 // свечение фонарей и луны; на телефоне рисуем без него
 const comp=touch?null:new EffectComposer(ren,new T.WebGLRenderTarget(8,8,{type:T.HalfFloatType,samples:4})),rp=comp&&new RenderPass(scene,cam),bloom=comp&&new UnrealBloomPass(new T.Vector2(8,8),.42,.65,.9);
 if(comp){comp.addPass(rp);comp.addPass(bloom);comp.addPass(new OutputPass())}
-function draw(sc=scene,c=cam){if(!comp)return ren.render(sc,c);rp.scene=sc;rp.camera=c;comp.render()}
+function draw(sc=game?game.scene:scene,c=game?game.cam:cam){if(!comp)return ren.render(sc,c);rp.scene=sc;rp.camera=c;comp.render()}
 function size(){ren.setPixelRatio(Math.min(devicePixelRatio,1.25)*quality);ren.setSize(innerWidth,innerHeight,false);if(comp){comp.setPixelRatio(ren.getPixelRatio());comp.setSize(innerWidth,innerHeight)}cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?68:55;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 // земля
@@ -53,7 +56,8 @@ grassMat.onBeforeCompile=wheatMat.onBeforeCompile=s=>{s.uniforms.uT=wind;s.verte
 function bake(root){const out=new T.Group();root.updateMatrixWorld(true);for(const n of [...root.children]){const gs=[],inv=n.matrixWorld.clone().invert();n.traverse(m=>{if(!m.isMesh)return;const g=m.geometry.clone();for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal')g.deleteAttribute(k);g.applyMatrix4(new T.Matrix4().multiplyMatrices(inv,m.matrixWorld));const c=m.material.color,e=m.material.emissive,gl=e&&(e.r+e.g+e.b)>.01?1:0,k=g.attributes.position.count,a=new Float32Array(k*3),b=new Float32Array(k).fill(gl);for(let i=0;i<k;i++){a[i*3]=c.r;a[i*3+1]=c.g;a[i*3+2]=c.b}g.setAttribute('color',new T.BufferAttribute(a,3));g.setAttribute('glow',new T.BufferAttribute(b,1));gs.push(g)});if(!gs.length)continue;const m=new T.Mesh(mergeGeometries(gs),baked);m.name=n.name;m.position.copy(n.position);m.castShadow=m.receiveShadow=true;out.add(m)}return out}
 const M={},names=['hero','farmer','emu','truck','house','windmill','gate','fence','wheat','feather','bullets','radio','tree','rock','bigtree','grass','flowerw','flowery','flowerv','lantern','post','crate'];
 const ld=new GLTFLoader();let got=0;
-await Promise.all(names.map(async n=>{const g=await ld.loadAsync('models/'+n+'.glb');M[n]=bake(g.scene);$('load').style.width=(++got/names.length*100)+'%'}));
+const loadM=n=>M[n]?M[n]:ld.loadAsync('models/'+n+'.glb').then(g=>M[n]=bake(g.scene));
+await Promise.all(names.map(async n=>{await loadM(n);$('load').style.width=(++got/names.length*100)+'%'}));
 const put=(n,x,z,r=0,s=1)=>{const o=M[n].clone();o.position.set(x,height(x,z),z);o.rotation.y=r;o.scale.setScalar(s);scene.add(o);return o};
 const bit=(o,n)=>o.getObjectByName(n);
 function inst(n,list,mat){const g=M[n].children[0].geometry,m=new T.InstancedMesh(g,mat||baked,list.length),d=new T.Object3D();list.forEach(([x,z,r=0,s=1],i)=>{d.position.set(x,height(x,z),z);d.rotation.set(0,r,0);d.scale.setScalar(s);d.updateMatrix();m.setMatrixAt(i,d.matrix)});m.castShadow=m.receiveShadow=true;m.frustumCulled=false;scene.add(m);return m}
@@ -127,7 +131,7 @@ async function mics(open){const l=await ears.devices(),s=$('micSel'),c=ears.curr
 $('micSel').onchange=e=>{ears.use(e.target.value);e.target.blur()};
 function talk(){if(!started||ended)return;if(!own||earBad||!ears.supported)return talkSR();if(ears.on){audio.hush();say(ears.ready?'Говори, я слушаю':'Игра ещё учится слышать');return}audio.hush();ears.start()}
 function talkSR(){if(!started||ended)return;if(rec){keep=false;const r=rec;r.stop();return}if(!SR){$('type').classList.add('on');$('say').focus();return heardUI('Этот браузер не слышит речь. Напиши фразу или открой игру в Chrome.')}
-  audio.hush();keep=phase==='wave';const wave=keep,r=rec=new SR();r.lang=phase==='fuera'?'es-ES':'en-US';r.maxAlternatives=4;r.interimResults=true;r.continuous=wave;
+  audio.hush();keep=phase==='wave';const wave=keep,r=rec=new SR();r.lang=want&&want.lang||(phase==='fuera'?'es-ES':'en-US');r.maxAlternatives=4;r.interimResults=true;r.continuous=wave;
   let any=false,done=false,last='',pause=0,shots=[],fb=0;micUI('wait');say('Секунду, включаю микрофон');
   const wd=setTimeout(()=>{if(rec===r&&$('mic').className==='wait'){any=true;keep=false;heardUI('Микрофон не ответил. Нажми ещё раз или напиши фразу.');r.abort();close()}},6000);
   const ready=()=>{if(rec===r&&!done){clearTimeout(wd);micUI('rec');if(!any)say('Говори, я слушаю')}};
@@ -143,17 +147,17 @@ function talkSR(){if(!started||ended)return;if(rec){keep=false;const r=rec;r.sto
   r.onerror=e=>{if(done||rec!==r)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){keep=false;any=true;heardUI('Микрофон закрыт. Разреши его в браузере или нажми «Написать».')}else if(e.error==='network'){keep=false;any=true;heardUI('Браузер не достучался до распознавания речи. Проверь интернет или нажми «Написать».')}else if(e.error==='audio-capture'){keep=false;any=true;heardUI('Микрофон не найден или занят. Можно нажать «Написать».')}};
   r.onend=()=>{if(rec!==r)return;if(!done&&!wave&&last)return accept([last]);const k=keep&&phase==='wave';close();if(k)setTimeout(()=>{if(!rec&&phase==='wave'&&keep)talkSR()},120);else if(!any)heardUI('Не слышно. Нажми и скажи ещё раз.')};
   try{r.start()}catch(e){close();heardUI('Микрофон не включился. Нажми ещё раз.')}}
-function hear(a){const t=a.map(x=>x.toLowerCase().trim());heardUI('«'+a[0].trim()+'»');
+function hear(a,typed){if(want&&want.write&&!typed){$('type').classList.add('on');$('say').focus();return heardUI('А это нужно написать')}const t=a.map(x=>x.toLowerCase().trim());heardUI('«'+a[0].trim()+'»');
   if(want){const w=want;if(t.some(x=>w.k.test(x)||like(x,w.p))){fails=0;if(!w.many){want=null;prompt()}heardUI('«'+a[0].trim()+'»','ok');audio.good();return w.f()}fails++;audio.miss();showHint();heardUI('Я услышала «'+a[0].trim()+'». Попробуй: '+want.p);return}
   if(t.some(x=>/jump/.test(x))){pl.vy=5.4;audio.whoosh()}else if(t.some(x=>/dance|dancing/.test(x)))pl.dance=6}
-function prompt(){const p=$('prompt');if(!want){p.className='';return}p.className='on';$('phrase').textContent=want.g&&!want.open?want.g:want.p;$('hint').textContent=want.r||'';$('bHint').hidden=!want.g||want.open}
+function prompt(){const p=$('prompt');if(!want){p.className='';return}p.className='on';$('phrase').textContent=want.g&&!want.open?want.g:want.p;$('hint').textContent=want.r||'';if(want.write){$('type').classList.add('on');$('say').focus()}$('bHint').hidden=!want.g||want.open}
 function ask(p,r,k,id,f,o={}){want={p,r,k,id,f,...o,t:T_};fails=0;prompt()}
-function showHint(){if(want&&want.g&&!want.open){want.open=1;prompt()}}
+function showHint(){if(!want&&game)return game.hint();if(want&&want.g&&!want.open){want.open=1;prompt()}}
 function listen(){if(want)audio.say(want.id,L[want.id],null,true)}
 function repeat(){if(line.id)audio.say(line.id,L[line.id],null,true)}
 $('phrase').onclick=$('bListen').onclick=e=>{e.currentTarget.blur();listen()};$('bHint').onclick=e=>{e.currentTarget.blur();showHint()};$('bType').onclick=()=>{$('type').classList.add('on');$('say').focus()};$('sub').onclick=repeat;
 $('mic').onclick=e=>{talk();e.currentTarget.blur()};
-$('type').onsubmit=e=>{e.preventDefault();const v=$('say').value.trim();$('say').value='';if(phase!=='wave'){$('say').blur();$('type').classList.remove('on')}if(v)hear([v])};
+$('type').onsubmit=e=>{e.preventDefault();const v=$('say').value.trim();$('say').value='';if(phase!=='wave'){$('say').blur();$('type').classList.remove('on')}if(v)hear([v],true)};
 // сюжет
 let phase='title',started=false,ended=false,T_=0,cine=null,found=0,away=0;const timers=[];const later=(s,f)=>timers.push([T_+s,f]);
 function line(id,f,soft){const l=L[id];line.id=id;$('en').textContent=l[1];$('ru').textContent=l[2];$('sub').className='on '+l[0];const tok=line.n=(line.n||0)+1;audio.say(id,l,()=>{if(f)f();if(line.n!==tok)return;setTimeout(()=>{if(line.n===tok&&!soft)$('sub').className=''},7000)})}
@@ -163,8 +167,20 @@ function note(w,ru,why,id){const b=document.createElement('button');b.innerHTML=
 function start(){if(started)return;started=true;if(own&&ears.supported)ears.load();setDay(day);$('title').classList.add('off');document.body.classList.add('play');audio.start();phase='dark';camYaw=0;goal('');later(1.2,()=>line('r1'));later(1.3,()=>ask('Light!','Свет!',/\bli(gh|k)?t|light|lite|\bright\b/,'s_light',()=>{lampOn=1;audio.click();note('light','свет','','s_light');phase='trail';goal('Иди по светящимся следам');clues.footprint.on=true;later(.8,()=>{if(!want)line('r2')})}))}
 for(const[id,k]of[['tBg','bg'],['tVoice','voice']]){const b=$(id),f=()=>b.setAttribute('aria-pressed',audio.on(k));f();b.onclick=()=>{audio.toggle(k);f();b.blur()}}
 {const b=$('tText');let on=true;try{on=localStorage.getItem('gorod-text')!=='0'}catch(e){}const f=()=>{b.setAttribute('aria-pressed',on);document.body.classList.toggle('notext',!on)};f();b.onclick=()=>{on=!on;try{localStorage.setItem('gorod-text',on?'1':'0')}catch(e){}f();b.blur()}}
-let lampOn=0;const toMap=()=>{$('title').classList.add('off');atlas.open(load())};const enter=()=>Object.keys(load().done).length&&location.hash!=='#play'?toMap():start();$('go').onclick=e=>{e.currentTarget.blur();enter()};
-const atlas=createMap({audio,lines:L,play(){atlas.close();start()}});
+// Уровень 2: собирается только когда его открыли
+const tell=(id,soft)=>new Promise(ok=>line(id,ok,soft));
+const askP=(p,r,k,id,o={})=>new Promise(ok=>ask(p,r,k,id,ok,o));
+const fade=async f=>{$('fade').classList.add('on');await new Promise(r=>setTimeout(r,650));f();await new Promise(r=>setTimeout(r,120));$('fade').classList.remove('on')};
+function letter(){const b=$('letter');b.className='on';const T=[['Dear pilot!','Дорогой пилот!'],['I live in a red house.','Я живу в красном доме.'],['It is near the river.','Он рядом с рекой.'],['Please drop the candy in my garden.','Пожалуйста, сбрось конфеты в мой сад.'],['Thank you! Peter','Спасибо! Питер']];$('lText').innerHTML='';for(const[a,c]of T){const p=document.createElement('p'),i=document.createElement('span');p.textContent=a;i.textContent=c;p.append(i);$('lText').append(p)}
+ $('lHear').onclick=e=>{e.currentTarget.blur();audio.say('let',L.let)};$('lTr').onclick=e=>{e.currentTarget.blur();b.classList.toggle('tr')};b.onclick=e=>{if(b.classList.contains('mini')&&e.target.tagName!=='BUTTON')b.classList.remove('mini')};
+ return new Promise(ok=>{$('lGo').onclick=e=>{e.stopPropagation();e.currentTarget.blur();b.classList.add('mini');audio.hush();ok()}})}
+async function start2(){if(started)return;started=true;if(own&&ears.supported)ears.load();document.body.classList.add('day');$('title').classList.add('off');$('fade').classList.add('on');$('fade').textContent='Загружаю историю';audio.start(true);$('book').querySelector('h2').textContent='Блокнот';$('keys').innerHTML='WASD или стрелки лететь<br>Shift быстрее<br>Пробел говорить, Enter написать<br>H подсказка, R повторить';
+ const g=await createLevel2({load:async n=>{const o={};await Promise.all(n.map(async k=>{o[k]=await loadM(k)}));return o},tell,ask:askP,line,word,note,goal,audio,K,joy,touch,later,letter,hideLetter(){$('letter').className=''},baked,fade,heard:heardUI,
+  finish(){$('end').querySelector('h1').innerHTML='Город<br>улыбается';$('end').querySelector('p').textContent='Твои новые слова: ready, river, bridge, church, hungry, candy, wings, drop, letter. И одно испанское: ¡de nada!';ended=true;if(ears.on)ears.stop();document.body.classList.remove('play');$('sub').className='';$('end').classList.add('on');$('credit').textContent='Голоса: Kokoro. Распознавание речи: Moonshine.';finish(2)}});
+ game=g;phase='two';glowU.value=1;if(bloom)bloom.strength=.12;ren.toneMappingExposure=1.02;size();g.step(.03);document.body.classList.add('play');$('fade').classList.remove('on');setTimeout(()=>$('fade').textContent='',900);g.story()}
+let lampOn=0;const toMap=()=>{$('title').classList.add('off');atlas.open(load())};const enter=()=>Object.keys(load().done).length&&!location.hash.startsWith('#play')?toMap():play(+location.hash.slice(5)||1);$('go').onclick=e=>{e.currentTarget.blur();enter()};
+const atlas=createMap({audio,lines:L,play(n){atlas.close();play(n)}});
+function play(n){return n===2?start2():start()}
 const info={footprint:['footprint','след','Три пальца. Это не человек.',/foot|print/],feather:['feather','перо','Вор его потерял.',/feather|father|further|weather|fever|heather/],bullets:['bullets','пули','Армия стреляла, но вор вернулся.',/bullet|ballet|pallet|billet|bulet/],wheat:['wheat','пшеница','За ней вор и приходит.',/wheat|weed|wait|weigh|week|white|heat|sweet|\bwe\b|\bwit\b|what/]};
 let show3=null;
 function meet(id){line('q_'+id);ask(info[id][0],info[id][1],info[id][3],'s_'+id,()=>take(id),{clue:id})}
@@ -179,11 +195,11 @@ let ring=null,cool=0;function shout(){if(T_<cool)return;cool=T_+.7;pl.shout=.8;a
   if(!n)heardUI('Подойди ближе и крикни');goal('Прогони птиц: '+Math.min(12,away)+' из 12');if(away>=12&&phase==='wave')win()}
 function win(){phase='won';want=null;prompt();keep=false;if(rec)rec.stop();audio.drums(false);goal('');for(const e of emus)if(e.st!=='flee'){e.st='flee';e.tx=e.o.position.x+80;e.tz=-60}later(1.5,()=>line('f6',()=>line('f10',()=>{phase='fuera';const p=hero.position,e=emu(p.x-11,p.z+9,1.12,true);const fx=-Math.sin(camYaw),fz=-Math.cos(camYaw);e.tx=p.x+fx*2.6-fz*-1.3;e.tz=p.z+fz*2.6-fx*1.3;e.st='boss';line('f7',()=>ask('¡Fuera!','прочь (по-испански)',/fuera|afuera|fuer|where/,'s_fuera',()=>{e.st='flee';e.tx=p.x-80;e.tz=p.z+50;audio.shout();audio.boom();later(3,end)}))})))}
 function end(){ended=true;if(ears.on)ears.stop();phase='end';document.body.classList.remove('play');$('sub').className='';$('end').classList.add('on');if(audio.voiced())$('credit').textContent='Голоса: Kokoro. Распознавание речи: Moonshine.';cine={p:hero.position.clone().add(V(-5,2.6,7)),l:hero.position.clone().add(V(0,1.3,0)),drift:V(.1,.05,0)};pl.dance=999;finish(1)}
-const go=h=>{location.hash=h;location.reload()};$('again').onclick=()=>go('play');$('endMap').onclick=$('toMap').onclick=()=>go('map');
+const go=h=>{location.hash=h;location.reload()};$('again').onclick=()=>go(game?'play2':'play');$('endMap').onclick=$('toMap').onclick=()=>go('map');
 let sunT=0;setDay(0);
 // кадр
 const tmp=V(),clock=new T.Clock(),cl=V(0,1.4,38);cam.position.set(6,2.4,46);
-function step(dt){T_+=dt;wind.value=T_;for(let i=timers.length-1;i>=0;i--)if(T_>=timers[i][0]){const f=timers[i][1];timers.splice(i,1);f()}
+function step(dt){T_+=dt;wind.value=T_;if(game){for(let i=timers.length-1;i>=0;i--)if(T_>=timers[i][0]){const f=timers[i][1];timers.splice(i,1);f()}if(want&&want.g&&!want.open&&T_-want.t>10)showHint();game.step(dt);return}for(let i=timers.length-1;i>=0;i--)if(T_>=timers[i][0]){const f=timers[i][1];timers.splice(i,1);f()}
   if(sunT&&day<1)setDay(Math.min(1,day+dt/5));
   const p=hero.position,free=started&&!cine&&!ended;
   let ix=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,iz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0)+joy.y;const il=Math.min(1,Math.hypot(ix,iz));if(!free)ix=iz=0;
@@ -230,6 +246,6 @@ function guide(p){let t=null;if(!want&&!cine&&!ended){if(phase==='trail')t=clues
 let lampK=0;const heads=[1].map(s=>{const l=new T.SpotLight(0xffd9a0,0,45,.42,.6,1.3);l.position.set(4.2+Math.sin(-.5)*2.2+Math.cos(-.5)*.42*s,1.1,33+Math.cos(-.5)*2.2-Math.sin(-.5)*.42*s);l.target.position.set(l.position.x+Math.sin(-.5)*12,.2,l.position.z+Math.cos(-.5)*12);scene.add(l,l.target);return l});
 truck.rotation.y=Math.PI-.25;heads.forEach(l=>{const a=truck.rotation.y,s=0;l.position.set(4.2+Math.sin(a)*2.25+Math.cos(a)*.42*s,1.1,33+Math.cos(a)*2.25-Math.sin(a)*.42*s);l.target.position.set(l.position.x+Math.sin(a)*14,0,l.position.z+Math.cos(a)*14)});
 const rd=M.radio.clone();rd.scale.setScalar(.62);rd.position.set(4.2,1.27,33);rd.position.x+=-.1;rd.rotation.y=.4;rd.position.set(3.25,.65,35.25);scene.add(rd);solid.push([3.2,35.2,.6]);
-if(Object.keys(load().done).length&&location.hash!=='#play')$('go').textContent='Открыть карту';$('title').classList.add('ready');if(location.hash==='#map')toMap();
+if(Object.keys(load().done).length&&!location.hash.startsWith('#play'))$('go').textContent='Открыть карту';if(location.hash==='#play2')$('intro').textContent='Новая история ждёт. Включи звук и микрофон.';$('title').classList.add('ready');if(location.hash==='#map')toMap();
 ren.setAnimationLoop(()=>{const raw=clock.getDelta();if(window.__g&&__g.still)return;const dt=Math.min(.05,raw);let left=Math.min(.25,raw);if(raw<.2){slow=raw>.024?slow+1:Math.max(0,slow-1);if(slow>45&&quality>.5){quality*=.8;slow=0;size()}}if(atlas.on){ren.toneMappingExposure=1;atlas.step(dt);ren.render(atlas.scene,atlas.cam);return}/* при просадке кадров мир идёт с обычной скоростью, а не в замедлении */while(left>.0005){const d=Math.min(.05,left);step(d);left-=d}draw()});
-window.__g={atlas,talk,ears,like,hero,pl,hear,talkFarmer,emus,clues,setWant:()=>want,listen,step:(n)=>{for(let i=0;i<n*30;i++)step(1/30);if(!__g.still)draw()},get s(){return{phase,found,away,want:want&&want.p,calls:ren.info.render.calls,tris:ren.info.render.triangles,day}},cam:(y,p)=>{camYaw=y;camP=p}};
+window.__g={atlas,talk,ears,like,hero,pl,hear,talkFarmer,emus,clues,setWant:()=>want,listen,step:(n)=>{for(let i=0;i<n*30;i++)step(1/30);if(!__g.still)draw()},get game(){return game},play,get s(){return{phase,found,away,want:want&&want.p,calls:ren.info.render.calls,tris:ren.info.render.triangles,day}},cam:(y,p)=>{camYaw=y;camP=p}};
