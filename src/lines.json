@@ -1,0 +1,20 @@
+{
+"r1":["radio","Detective! Can you hear me? It is so dark here. Say: light!","Детектив! Ты меня слышишь? Здесь так темно. Скажи: light!"],
+"r2":["radio","Good! Now I can see you. Somebody attacked this farm. Follow the footprints.","Отлично! Теперь я тебя вижу. Кто-то напал на ферму. Иди по следам."],
+"r3":["radio","The gate is closed. Say: open the gate!","Ворота закрыты. Скажи: open the gate!"],
+"r4":["radio","Be careful. You are not alone. Find three more clues.","Осторожно. Ты здесь не одна. Найди ещё три улики."],
+"r5":["radio","Good work. Now talk to the farmer.","Хорошая работа. Теперь поговори с фермером."],
+"footprint":["hero","A footprint. It has three toes.","След. У него три пальца."],
+"feather":["hero","A feather. It is long and brown.","Перо. Оно длинное и коричневое."],
+"bullets":["hero","Bullets! The army was here.","Пули! Здесь была армия."],
+"wheat":["hero","Wheat. Somebody eats it every night.","Пшеница. Кто-то ест её каждую ночь."],
+"f1":["farmer","Stop! Who are you?","Стой! Ты кто?"],
+"f2":["farmer","A detective! Good. What did you find?","Детектив! Хорошо. Что ты нашла?"],
+"f3":["farmer","Hmm. A feather, and three toes. So, who is the thief?","Хм. Перо и три пальца. Так кто же вор?"],
+"f4":["farmer","A bird? Oh no. They are coming back. Look!","Птица? О нет. Они возвращаются. Смотри!"],
+"f5":["farmer","They are eating my wheat! Shout: go away!","Они едят мою пшеницу! Кричи: go away!"],
+"f6":["farmer","You did it! In 1932, soldiers fought these birds with machine guns. The birds won!","У тебя получилось! В 1932 году солдаты воевали с этими птицами с пулемётами. Победили птицы!"],
+"f7":["farmer","One more bird! It only understands Spanish. Say: fuera!","Ещё одна птица! Она понимает только испанский. Скажи: ¡fuera!"],
+"no":["farmer","Sorry? Say it again, please.","Что? Повтори, пожалуйста."],
+"s_light":["hero","Light!",""],"s_gate":["hero","Open the gate!",""],"s_who":["hero","I am a detective.","Я детектив."],"s_found":["hero","I found a feather.","Я нашла перо."],"s_bird":["hero","It is a bird!","Это птица!"],"s_go":["hero","Go away!",""],"s_fuera":["spanish","¡Fuera!",""]
+}
