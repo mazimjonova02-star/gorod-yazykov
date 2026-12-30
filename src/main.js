@@ -30,12 +30,14 @@ import L12 from './lines11.json';
 import {createLevel11} from './level11.js';
 import L13 from './lines12.json';
 import {createLevel12} from './level12.js';
+import L14 from './lines13.json';
+import {createLevel13} from './level13.js';
 import {audio} from './audio.js';
 import {createMap} from './map.js';
 import {load,finish,setMid,readLink} from './save.js';
 import {createEars} from './ears.js';
 import {norm,like} from './match.js';
-const L={...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L10,...L11,...L12,...L13,...L9};let game=null;
+const L={...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L10,...L11,...L12,...L13,...L14,...L9};let game=null;
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -207,6 +209,7 @@ const LV={
  5:{make:createLevel5,keys:'WASD или стрелки ходить<br>Shift бежать<br>',bloom:.24,expo:1.05,title:'Город<br>живёт',words:'Твои новые слова: fire, window, wake up, run, big, hole, cheese, under, behind, city, pull down и пять цветов. И одно испанское: ¡corre!'},
  6:{make:createLevel6,keys:'WASD или стрелки: ходить и рулить<br>Shift быстрее<br>',bloom:.1,expo:.92,title:'Все<br>дома',words:'Твои новые слова: we need, take, lost, sea, wave, left, right, sun, island, mountain, get up, down, friends, help. И одно испанское: ¡todos vivos!'},
  99:{make:api=>createRoad(L,load().done)(api),keys:'WASD или стрелки ходить<br>',bloom:.12,expo:1.2,title:'Дорога<br>светится',words:''},
+ 13:{make:createLevel13,keys:'WASD или стрелки: ходить и грести<br>Shift быстрее<br>',bloom:.22,expo:1.05,title:'Тебя<br>послушали',words:'Твои новые слова: I agree, I don\'t agree, you are right, but, I was wrong, persuade, safer, warm, life jacket, empty place, trust, look after, don\'t worry, dangerous, go back, believe, careful, alive, change. И одно испанское: ¡confía en mí!'},
  12:{make:createLevel12,keys:'WASD или стрелки ходить<br>Shift быстрее<br>',bloom:.14,expo:1,title:'Дело<br>раскрыто',words:'Твои новые слова: when, yesterday, did you, was, were, stole, hook, frame, handle, wear, moustache, throw away, behind, remember, letter, wrong. И одно испанское: ¡yo no fui!'},
  11:{make:createLevel11,keys:'WASD или стрелки: ходить и лететь<br>Shift быстрее<br>',bloom:.14,expo:1,title:'Небо<br>открыто',words:'Твои новые слова: why, because, late, reason, smile, sad, cold, window, loud, song, cage, free, wings, left hand, it fell, heavy, tail, hay. И одно испанское: ¿por qué no?'},
  10:{make:createLevel10,keys:'WASD или стрелки ходить<br>Shift быстрее<br>',bloom:.2,expo:1,title:'Война<br>окончена',words:'Твои новые слова: I will, they will, tomorrow, present, wood, horse, tail, wheels, inside, behind the island, burn, a trick, quiet, rope, together, come in. И одно испанское: ¡hasta mañana!'},
