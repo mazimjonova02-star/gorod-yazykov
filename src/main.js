@@ -28,12 +28,14 @@ import L11 from './lines10.json';
 import {createLevel10} from './level10.js';
 import L12 from './lines11.json';
 import {createLevel11} from './level11.js';
+import L13 from './lines12.json';
+import {createLevel12} from './level12.js';
 import {audio} from './audio.js';
 import {createMap} from './map.js';
 import {load,finish,setMid,readLink} from './save.js';
 import {createEars} from './ears.js';
 import {norm,like} from './match.js';
-const L={...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L10,...L11,...L12,...L9};let game=null;
+const L={...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L10,...L11,...L12,...L13,...L9};let game=null;
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -185,7 +187,7 @@ let phase='title',started=false,ended=false,T_=0,cine=null,found=0,away=0;const 
 function line(id,f,soft){const l=L[id];line.id=id;$('en').textContent=l[1];$('ru').textContent=l[2];$('sub').className='on '+l[0];const tok=line.n=(line.n||0)+1;audio.say(id,l,()=>{if(f)f();if(line.n!==tok)return;setTimeout(()=>{if(line.n===tok&&!soft)$('sub').className=''},7000)})}
 const goal=t=>{$('goal').textContent=t};
 function word(w,r){$('word').innerHTML='';const a=document.createElement('b'),b=document.createElement('span');a.textContent=w;b.textContent=r;$('word').append(a,b);$('word').className='on';clearTimeout(word.t);word.t=setTimeout(()=>$('word').className='',4000)}
-function note(w,ru,why,id){const b=document.createElement('button');b.innerHTML='<b></b> <span></span><i></i>';b.children[0].textContent=w;b.children[1].textContent=ru;b.children[2].textContent=why||'';b.onclick=()=>{b.blur();audio.say(id,L[id],null,true)};$('notes').append(b);$('book').classList.add('on')}
+function note(w,ru,why,id){const b=document.createElement('button');b.innerHTML='<b></b> <span></span><i></i>';b.children[0].textContent=w;b.children[1].textContent=ru;b.children[2].textContent=why||'';b.onclick=()=>{b.blur();audio.say(id,L[id],null,true)};$('notes').append(b);$('notes').scrollTop=1e6;$('book').classList.add('on')}
 function start(){if(started)return;started=true;if(own&&ears.supported)ears.load();setDay(day);$('title').classList.add('off');document.body.classList.add('play');audio.start();phase='dark';camYaw=0;goal('');later(1.2,()=>line('r1'));later(1.3,()=>ask('Light!','Свет!',/\bli(gh|k)?t|light|lite|\bright\b/,'s_light',()=>{lampOn=1;audio.click();note('light','свет','','s_light');phase='trail';goal('Иди по светящимся следам');clues.footprint.on=true;later(.8,()=>{if(!want)line('r2')})}))}
 for(const[id,k]of[['tBg','bg'],['tVoice','voice']]){const b=$(id),f=()=>b.setAttribute('aria-pressed',audio.on(k));f();b.onclick=()=>{audio.toggle(k);f();b.blur()}}
 {const b=$('tText');let on=true;try{on=localStorage.getItem('gorod-text')!=='0'}catch(e){}const f=()=>{b.setAttribute('aria-pressed',on);document.body.classList.toggle('notext',!on)};f();b.onclick=()=>{on=!on;try{localStorage.setItem('gorod-text',on?'1':'0')}catch(e){}f();b.blur()}}
@@ -205,6 +207,7 @@ const LV={
  5:{make:createLevel5,keys:'WASD или стрелки ходить<br>Shift бежать<br>',bloom:.24,expo:1.05,title:'Город<br>живёт',words:'Твои новые слова: fire, window, wake up, run, big, hole, cheese, under, behind, city, pull down и пять цветов. И одно испанское: ¡corre!'},
  6:{make:createLevel6,keys:'WASD или стрелки: ходить и рулить<br>Shift быстрее<br>',bloom:.1,expo:.92,title:'Все<br>дома',words:'Твои новые слова: we need, take, lost, sea, wave, left, right, sun, island, mountain, get up, down, friends, help. И одно испанское: ¡todos vivos!'},
  99:{make:api=>createRoad(L,load().done)(api),keys:'WASD или стрелки ходить<br>',bloom:.12,expo:1.2,title:'Дорога<br>светится',words:''},
+ 12:{make:createLevel12,keys:'WASD или стрелки ходить<br>Shift быстрее<br>',bloom:.14,expo:1,title:'Дело<br>раскрыто',words:'Твои новые слова: when, yesterday, did you, was, were, stole, hook, frame, handle, wear, moustache, throw away, behind, remember, letter, wrong. И одно испанское: ¡yo no fui!'},
  11:{make:createLevel11,keys:'WASD или стрелки: ходить и лететь<br>Shift быстрее<br>',bloom:.14,expo:1,title:'Небо<br>открыто',words:'Твои новые слова: why, because, late, reason, smile, sad, cold, window, loud, song, cage, free, wings, left hand, it fell, heavy, tail, hay. И одно испанское: ¿por qué no?'},
  10:{make:createLevel10,keys:'WASD или стрелки ходить<br>Shift быстрее<br>',bloom:.2,expo:1,title:'Война<br>окончена',words:'Твои новые слова: I will, they will, tomorrow, present, wood, horse, tail, wheels, inside, behind the island, burn, a trick, quiet, rope, together, come in. И одно испанское: ¡hasta mañana!'},
  9:{make:createLevel9,keys:'WASD или стрелки: лететь, ходить, целиться<br>Shift быстрее<br>',bloom:.14,expo:1,title:'Ручка<br>спасла всех',words:'Твои новые слова: I can, I can\'t, you must, you must not, land, rock, forty, one hundred, jump out, high, light, mirror, broken, without, metal, smell, still. И одно испанское: ¡lo logramos!'},

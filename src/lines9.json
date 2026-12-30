@@ -29,5 +29,7 @@
 "o_horse":["hero","I see a horse.","Я вижу коня."],
 "o_rope":["hero","I see a rope.","Я вижу верёвку."],
 "o_cage":["hero","I see a cage.","Я вижу клетку."],
-"o_hay":["hero","I see a lot of hay.","Я вижу много сена."]
+"o_hay":["hero","I see a lot of hay.","Я вижу много сена."],
+"o_frame":["hero","I see a gold frame.","Я вижу золотую раму."],
+"o_lamp":["hero","I see a street lamp.","Я вижу уличный фонарь."]
 }
