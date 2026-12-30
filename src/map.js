@@ -8,10 +8,11 @@ import {PARTS,CAN,TOTAL,ROAD,stats} from './course.js';
 // Карта мира: глобус тёмный, пройденные места на нём раскрашиваются.
 const $=i=>document.getElementById(i),rad=Math.PI/180;
 export const at=(lat,lon,r=1)=>new T.Vector3(r*Math.cos(lat*rad)*Math.cos(lon*rad),r*Math.sin(lat*rad),-r*Math.cos(lat*rad)*Math.sin(lon*rad));
+export function landPath(X,Y){const land=new Path2D();for(const f of feature(world,world.objects.land).features)for(const poly of f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)for(const ring of poly){let sh=0,pr=null;const u=ring.map(([a,b])=>{if(pr!==null&&b>-89&&Math.abs(a-pr)>180)sh+=a>pr?-360:360;pr=a;return[a+sh,b]});for(const o of u.some(q=>Math.abs(q[0])>180)?[-360,0,360]:[0]){u.forEach(([a,b],i)=>i?land.lineTo(X(a+o),Y(b)):land.moveTo(X(a+o),Y(b)));land.closePath()}}return land}
 export function createMap({audio,lines,play}){
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,50),globe=new T.Group();scene.background=new T.Color(0x07101c);scene.add(globe);
  const W=2048,H=1024,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),X=l=>(l+180)/360*W,Y=l=>(90-l)/180*H;
- const land=new Path2D();for(const f of feature(world,world.objects.land).features)for(const poly of f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)for(const ring of poly){let sh=0,pr=null;const u=ring.map(([a,b])=>{if(pr!==null&&b>-89&&Math.abs(a-pr)>180)sh+=a>pr?-360:360;pr=a;return[a+sh,b]});for(const o of u.some(q=>Math.abs(q[0])>180)?[-360,0,360]:[0]){u.forEach(([a,b],i)=>i?land.lineTo(X(a+o),Y(b)):land.moveTo(X(a+o),Y(b)));land.closePath()}}
+ const land=landPath(X,Y);
  const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
  globe.add(new T.Mesh(new T.SphereGeometry(1,96,64),new T.MeshStandardMaterial({map:tex,roughness:.75})));
  const rim=new T.Mesh(new T.SphereGeometry(1.045,64,40),new T.ShaderMaterial({side:T.BackSide,transparent:true,depthWrite:false,vertexShader:'varying vec3 n,v;void main(){n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec3 n,v;void main(){float k=pow(clamp(-dot(n,v)*3.2,0.,1.),1.6);gl_FragColor=vec4(.35,.62,.85,k*.5);}'}));scene.add(rim);
