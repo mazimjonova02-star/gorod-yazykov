@@ -31,13 +31,15 @@ import {createLevel11} from './level11.js';
 import L13 from './lines12.json';
 import {createLevel12} from './level12.js';
 import L14 from './lines13.json';
+import L15 from './lines14.json';
+import {createLevel14} from './level14.js';
 import {createLevel13} from './level13.js';
 import {audio} from './audio.js';
 import {createMap} from './map.js';
 import {load,finish,setMid,readLink} from './save.js';
 import {createEars} from './ears.js';
 import {norm,like} from './match.js';
-const L={...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L10,...L11,...L12,...L13,...L14,...L9};let game=null;
+const L={...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L10,...L11,...L12,...L13,...L14,...L15,...L9};let game=null;
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -174,7 +176,7 @@ function talkSR(){if(!started||ended)return;if(rec){keep=false;const r=rec;r.sto
 // какие слова фразы не прозвучали; один раз просим повторить целиком, потом пропускаем дальше
 function missed(t,w){if(w.many||w.write||w.lang||w.own||/…|_/.test(w.p)||t.some(x=>/\d/.test(x)))return[];const all=t.map(x=>norm(x).split(' '));return norm(w.p).split(' ').filter(q=>q&&!all.some(l=>l.some(x=>x===q||q.length>3&&like(x,q))))}
 function hear(a,typed){if(want&&want.write&&!typed){$('type').classList.add('on');$('say').focus();return heardUI('А это нужно написать')}const t=a.map(x=>x.toLowerCase().trim());heardUI('«'+a[0].trim()+'»');
-  if(want){const w=want;if(t.some(x=>w.k.test(x)||like(x,w.p))){if(w.own&&!w.near&&norm(t[0]).split(' ').length<(w.min||3)){w.near=true;audio.miss();return heardUI('Есть! А теперь целой фразой: '+(w.g||'I see …'))}const miss=typed?[]:missed(t,w);if(miss.length&&!w.near&&miss.length*2>=norm(w.p).split(' ').length){w.near=true;audio.miss();return heardUI('Почти! Не услышала: '+miss.join(' ')+'. Скажи всю фразу')}fails=0;if(!w.many){want=null;prompt()}heardUI('«'+a[0].trim()+'»'+(miss.length?' Засчитано. Чётче скажи: '+miss.join(' '):''),'ok');audio.good();return w.f(t.join(' '))}fails++;if(w.fail)w.fail();audio.miss();showHint();heardUI('Я услышала «'+a[0].trim()+'». Попробуй: '+want.p);return}
+  if(want){const w=want;if(t.some(x=>w.k.test(x)||like(x,w.p))){if(w.own&&!w.near&&norm(t[0]).split(' ').length<(w.min||3)){w.near=true;audio.miss();return heardUI('Есть! А теперь целой фразой: '+(w.g||'I see …'))}const miss=typed?[]:missed(t,w);if(miss.length&&!w.near&&miss.length*2>=norm(w.p).split(' ').length){w.near=true;audio.miss();return heardUI('Почти! Не услышала: '+miss.join(' ')+'. Скажи всю фразу')}fails=0;if(!w.many){want=null;prompt()}heardUI('«'+a[0].trim().replace(/^(.{80}\S*).+$/,'$1 …')+'»'+(miss.length?' Засчитано. Чётче скажи: '+miss.join(' '):''),'ok');audio.good();return w.f(t.join(' '))}fails++;if(w.fail)w.fail();audio.miss();showHint();heardUI('Я услышала «'+a[0].trim()+'». Попробуй: '+want.p);return}
   if(t.some(x=>/jump/.test(x))){pl.vy=5.4;audio.whoosh()}else if(t.some(x=>/dance|dancing/.test(x)))pl.dance=6}
 function prompt(){const p=$('prompt');if(!want){p.className='';return}p.className='on';$('phrase').textContent=want.g&&!want.open?want.g:want.p;$('hint').textContent=want.r||'';if(want.write){$('type').classList.add('on');$('say').focus()}$('bHint').hidden=!want.g||want.open}
 function ask(p,r,k,id,f,o={}){want={p,r,k,id,f,...o,t:T_};fails=0;prompt()}
@@ -209,6 +211,7 @@ const LV={
  5:{make:createLevel5,keys:'WASD или стрелки ходить<br>Shift бежать<br>',bloom:.24,expo:1.05,title:'Город<br>живёт',words:'Твои новые слова: fire, window, wake up, run, big, hole, cheese, under, behind, city, pull down и пять цветов. И одно испанское: ¡corre!'},
  6:{make:createLevel6,keys:'WASD или стрелки: ходить и рулить<br>Shift быстрее<br>',bloom:.1,expo:.92,title:'Все<br>дома',words:'Твои новые слова: we need, take, lost, sea, wave, left, right, sun, island, mountain, get up, down, friends, help. И одно испанское: ¡todos vivos!'},
  99:{make:api=>createRoad(L,load().done)(api),keys:'WASD или стрелки ходить<br>',bloom:.12,expo:1.2,title:'Дорога<br>светится',words:''},
+ 14:{make:createLevel14,keys:'WASD или стрелки ходить<br>Shift быстрее<br>',bloom:.26,expo:1.05,title:'История<br>рассказана',words:'Твои новые слова: once upon a time, there was, poor, his name was, uncle, lying, strange, under the ground, if I touch, first, then, after that, finally, found, dirty, clean, genie, build, palace, tower, stole, stronger than me, fell asleep, leave, happily ever after. И одно испанское: ¡había una vez!'},
  13:{make:createLevel13,keys:'WASD или стрелки: ходить и грести<br>Shift быстрее<br>',bloom:.22,expo:1.05,title:'Тебя<br>послушали',words:'Твои новые слова: I agree, I don\'t agree, you are right, but, I was wrong, persuade, safer, warm, life jacket, empty place, trust, look after, don\'t worry, dangerous, go back, believe, careful, alive, change. И одно испанское: ¡confía en mí!'},
  12:{make:createLevel12,keys:'WASD или стрелки ходить<br>Shift быстрее<br>',bloom:.14,expo:1,title:'Дело<br>раскрыто',words:'Твои новые слова: when, yesterday, did you, was, were, stole, hook, frame, handle, wear, moustache, throw away, behind, remember, letter, wrong. И одно испанское: ¡yo no fui!'},
  11:{make:createLevel11,keys:'WASD или стрелки: ходить и лететь<br>Shift быстрее<br>',bloom:.14,expo:1,title:'Небо<br>открыто',words:'Твои новые слова: why, because, late, reason, smile, sad, cold, window, loud, song, cage, free, wings, left hand, it fell, heavy, tail, hay. И одно испанское: ¿por qué no?'},
