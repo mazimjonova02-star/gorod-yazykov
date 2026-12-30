@@ -22,12 +22,14 @@ import L7 from './lines7.json';
 import {createLevel7} from './level7.js';
 import L8 from './lines8.json';
 import {createLevel8} from './level8.js';
+import L10 from './lines9b.json';
+import {createLevel9} from './level9.js';
 import {audio} from './audio.js';
 import {createMap} from './map.js';
 import {load,finish,setMid,readLink} from './save.js';
 import {createEars} from './ears.js';
 import {norm,like} from './match.js';
-const L={...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L9};let game=null;
+const L={...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L10,...L9};let game=null;
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -199,6 +201,7 @@ const LV={
  5:{make:createLevel5,keys:'WASD или стрелки ходить<br>Shift бежать<br>',bloom:.24,expo:1.05,title:'Город<br>живёт',words:'Твои новые слова: fire, window, wake up, run, big, hole, cheese, under, behind, city, pull down и пять цветов. И одно испанское: ¡corre!'},
  6:{make:createLevel6,keys:'WASD или стрелки: ходить и рулить<br>Shift быстрее<br>',bloom:.1,expo:.92,title:'Все<br>дома',words:'Твои новые слова: we need, take, lost, sea, wave, left, right, sun, island, mountain, get up, down, friends, help. И одно испанское: ¡todos vivos!'},
  99:{make:api=>createRoad(L,load().done)(api),keys:'WASD или стрелки ходить<br>',bloom:.12,expo:1.2,title:'Дорога<br>светится',words:''},
+ 9:{make:createLevel9,keys:'WASD или стрелки: лететь, ходить, целиться<br>Shift быстрее<br>',bloom:.14,expo:1,title:'Ручка<br>спасла всех',words:'Твои новые слова: I can, I can\'t, you must, you must not, land, rock, forty, one hundred, jump out, high, light, mirror, broken, without, metal, smell, still. И одно испанское: ¡lo logramos!'},
  8:{make:createLevel8,keys:'WASD или стрелки ходить<br>Shift быстрее<br>',bloom:.18,expo:1,title:'Хлеб<br>открыл путь',words:'Твои новые слова: how much, coin, price, cheap, too expensive, sell, buy, deal, pillow, mountain, on fire, wait, leave it, life, everybody, the best. И одно испанское: ¿cuánto cuesta?'},
  7:{make:createLevel7,keys:'WASD или стрелки ходить<br>Shift быстрее<br>',bloom:.2,expo:1,title:'Царь<br>найден',words:'Твои новые слова: step, twelve, closed, open, we found, wonderful, smaller than, older, bed, chair, wheel, cup, inside, again, young, knife. И одно испанское: ¡qué maravilla!'}};
 async function startN(n){if(started)return;started=true;const c=LV[n];if(own&&ears.supported)ears.load();document.body.classList.add('day');$('title').classList.add('off');$('fade').classList.add('on');$('fade').textContent='Загружаю историю';audio.start(true);$('book').querySelector('h2').textContent='Блокнот';$('keys').innerHTML=c.keys+'Пробел говорить, Enter написать<br>H подсказка, R повторить';
