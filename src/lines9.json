@@ -18,5 +18,9 @@
 "o_bed":["hero","I see a bed.","Я вижу кровать."],
 "o_wheels":["hero","I see two wheels.","Я вижу два колеса."],
 "o_cup":["hero","I see a white cup.","Я вижу белый кубок."],
-"o_knife":["hero","I see a knife.","Я вижу нож."]
+"o_knife":["hero","I see a knife.","Я вижу нож."],
+"o_coin":["hero","I see a coin.","Я вижу монету."],
+"o_fish":["hero","I see a fish.","Я вижу рыбу."],
+"o_pillow":["hero","I see a pillow.","Я вижу подушку."],
+"o_dog":["hero","I see a dog.","Я вижу собаку."]
 }
