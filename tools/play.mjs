@@ -1,7 +1,7 @@
 import {open,U} from './lib.mjs';
 const LV=+(process.env.LV||3),from=+process.argv[2]||0,ph=process.argv[3]==='m',shots=process.argv[4]!=='n',until=+(process.argv[5]||from+1),T='/tmp/shots/L'+LV+(ph?'m':'t')+from+'_';
 const{b,p}=await open(ph?{width:390,height:844}:{width:1280,height:760},null,ph?{hasTouch:true,isMobile:true}:{});
-await p.addInitScript(([f,LV])=>{localStorage.setItem('gorod-set','{"voice":false}');localStorage.setItem('gorod',JSON.stringify({done:{1:{}},mid:f?{n:LV,k:f,notes:[['bread','хлеб','','u_bread']]}:undefined}))},[from,LV]);
+await p.addInitScript(([f,LV])=>{localStorage.setItem('gorod-set','{"voice":false}');localStorage.setItem('gorod',JSON.stringify({done:LV===99?{1:{},2:{},4:{},5:{},6:{},7:{}}:{1:{}},mid:f?{n:LV,k:f,notes:[['bread','хлеб','','u_bread']]}:undefined}))},[from,LV]);
 p.on('console',m=>m.type()==='error'&&console.log(m.text().slice(0,300)));const t0=Date.now(),el=()=>((Date.now()-t0)/1000).toFixed(0);
 await p.goto(U+'#play'+LV+'');await p.waitForSelector('#title.ready');await p.evaluate(()=>{__g.still=true;document.getElementById('go').click()});
 for(let i=0;i<100&&!(await p.evaluate(()=>!!__g.game));i++)await p.waitForTimeout(200);

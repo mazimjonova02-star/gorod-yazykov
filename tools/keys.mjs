@@ -4,7 +4,7 @@ await p.goto(U+'#play'+LV);await p.waitForSelector('#title.ready');await p.evalu
 const t0=Date.now();let down={},st=0,last='',walk=0;const key=async(k,on)=>{if(!!down[k]!==on){down[k]=on;await p.keyboard[on?'down':'up'](k)}};
 while(Date.now()-t0<105000){const s=await p.evaluate(()=>({w:__g.s.want&&(__g.s.want.p||__g.s.want),g:__g.game.dbg,k:(JSON.parse(localStorage.gorod).mid||{}).k||0,end:/on/.test(document.getElementById('end').className)}));
  if(s.end||s.k>from){console.log(LV,from,'OK',((Date.now()-t0)/1000).toFixed(0),'walk',walk.toFixed(0),'stuck',st);break}
- const at=s.g.dig&&!s.w?[Math.max(-.9,Math.min(.9,s.g.dig.l[1])),s.g.dig.l[2]]:s.g.at&&!s.w&&!s.g.left?s.g.at:null;const nr=at&&s.g.zone==='C'&&Math.hypot(at[0]-s.g.x,at[1]-s.g.z)<1.25,dx=at&&!nr?at[0]-s.g.x:0,dz=at&&!nr?(s.g.zone==='C'&&Math.abs(dx)>1?-599.3:at[1])-s.g.z:0;
+ const at=s.g.dig&&!s.w?[Math.max(-.9,Math.min(.9,s.g.dig.l[1])),s.g.dig.l[2]]:s.g.at&&!s.w&&!s.g.left?s.g.at:null;const nr=at&&s.g.zone==='C'&&Math.hypot(at[0]-s.g.x,at[1]-s.g.z)<(at[0]===3.7?1.75:1.25),dx=at&&!nr?at[0]-s.g.x:0,dz=at&&!nr?(s.g.zone==='C'&&Math.abs(dx)>1?-599.3:at[1])-s.g.z:0;
  await key('ArrowRight',dx>.15);await key('ArrowLeft',dx<-.15);await key('ArrowDown',dz>.15);await key('ArrowUp',dz<-.15);
  if(s.w)await p.evaluate(a=>{const w=/^(bear|bird|lion|fire|under|door|help)$/.test(a);__g.hear([a],w);__g.step(.3)},/…/.test(s.w)&&LV===5&&s.g.wave?'pull down the '+s.g.wave.c[3]+' house':s.w);
  else if(s.g.left){await key('ArrowUp',false);await p.evaluate(a=>{__g.game.aim(a[0],a[1]);__g.step(.75)},s.g.left[0])}

@@ -1,0 +1,22 @@
+{
+"o0":["hero","It is dark. Say the word, and the light comes back.","Темно. Назови вещь, и свет вернётся."],
+"o1":["hero","The road is light again!","Дорога снова светлая!"],
+"o_feather":["hero","I see a feather.","Я вижу перо."],
+"o_gate":["hero","I see a gate.","Я вижу ворота."],
+"o_wheat":["hero","I see wheat.","Я вижу пшеницу."],
+"o_bridge":["hero","I see a bridge.","Я вижу мост."],
+"o_church":["hero","I see a church.","Я вижу церковь."],
+"o_bird":["hero","I see a bird.","Я вижу птицу."],
+"o_cheese":["hero","I see cheese.","Я вижу сыр."],
+"o_hole":["hero","I see a hole.","Я вижу яму."],
+"o_red":["hero","I see a red house.","Я вижу красный дом."],
+"o_blue":["hero","I see a blue house.","Я вижу синий дом."],
+"o_ship":["hero","I see a ship.","Я вижу корабль."],
+"o_map":["hero","I see a map.","Я вижу карту."],
+"o_food":["hero","I see food.","Я вижу еду."],
+"o_chair":["hero","I see a chair.","Я вижу стул."],
+"o_bed":["hero","I see a bed.","Я вижу кровать."],
+"o_wheels":["hero","I see two wheels.","Я вижу два колеса."],
+"o_cup":["hero","I see a white cup.","Я вижу белый кубок."],
+"o_knife":["hero","I see a knife.","Я вижу нож."]
+}

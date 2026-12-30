@@ -16,14 +16,16 @@ import L5 from './lines5.json';
 import {createLevel5} from './level5.js';
 import L6 from './lines6.json';
 import {createLevel6} from './level6.js';
+import L9 from './lines9.json';
+import {createRoad} from './road.js';
 import L7 from './lines7.json';
 import {createLevel7} from './level7.js';
 import {audio} from './audio.js';
 import {createMap} from './map.js';
-import {load,finish,setMid} from './save.js';
+import {load,finish,setMid,readLink} from './save.js';
 import {createEars} from './ears.js';
 import {norm,like} from './match.js';
-const L={...L1,...L2,...L3,...L4,...L5,...L6,...L7};let game=null;
+const L={...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L9};let game=null;
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -160,7 +162,7 @@ function talkSR(){if(!started||ended)return;if(rec){keep=false;const r=rec;r.sto
 // какие слова фразы не прозвучали; один раз просим повторить целиком, потом пропускаем дальше
 function missed(t,w){if(w.many||w.write||w.lang||w.own||/…|_/.test(w.p)||t.some(x=>/\d/.test(x)))return[];const all=t.map(x=>norm(x).split(' '));return norm(w.p).split(' ').filter(q=>q&&!all.some(l=>l.some(x=>x===q||q.length>3&&like(x,q))))}
 function hear(a,typed){if(want&&want.write&&!typed){$('type').classList.add('on');$('say').focus();return heardUI('А это нужно написать')}const t=a.map(x=>x.toLowerCase().trim());heardUI('«'+a[0].trim()+'»');
-  if(want){const w=want;if(t.some(x=>w.k.test(x)||like(x,w.p))){if(w.own&&!w.near&&norm(t[0]).split(' ').length<3){w.near=true;audio.miss();return heardUI('Есть! А теперь целой фразой: I see …')}const miss=typed?[]:missed(t,w);if(miss.length&&!w.near&&miss.length*2>=norm(w.p).split(' ').length){w.near=true;audio.miss();return heardUI('Почти! Не услышала: '+miss.join(' ')+'. Скажи всю фразу')}fails=0;if(!w.many){want=null;prompt()}heardUI('«'+a[0].trim()+'»'+(miss.length?' Засчитано. Чётче скажи: '+miss.join(' '):''),'ok');audio.good();return w.f(t.join(' '))}fails++;audio.miss();showHint();heardUI('Я услышала «'+a[0].trim()+'». Попробуй: '+want.p);return}
+  if(want){const w=want;if(t.some(x=>w.k.test(x)||like(x,w.p))){if(w.own&&!w.near&&norm(t[0]).split(' ').length<3){w.near=true;audio.miss();return heardUI('Есть! А теперь целой фразой: I see …')}const miss=typed?[]:missed(t,w);if(miss.length&&!w.near&&miss.length*2>=norm(w.p).split(' ').length){w.near=true;audio.miss();return heardUI('Почти! Не услышала: '+miss.join(' ')+'. Скажи всю фразу')}fails=0;if(!w.many){want=null;prompt()}heardUI('«'+a[0].trim()+'»'+(miss.length?' Засчитано. Чётче скажи: '+miss.join(' '):''),'ok');audio.good();return w.f(t.join(' '))}fails++;if(w.fail)w.fail();audio.miss();showHint();heardUI('Я услышала «'+a[0].trim()+'». Попробуй: '+want.p);return}
   if(t.some(x=>/jump/.test(x))){pl.vy=5.4;audio.whoosh()}else if(t.some(x=>/dance|dancing/.test(x)))pl.dance=6}
 function prompt(){const p=$('prompt');if(!want){p.className='';return}p.className='on';$('phrase').textContent=want.g&&!want.open?want.g:want.p;$('hint').textContent=want.r||'';if(want.write){$('type').classList.add('on');$('say').focus()}$('bHint').hidden=!want.g||want.open}
 function ask(p,r,k,id,f,o={}){want={p,r,k,id,f,...o,t:T_};fails=0;prompt()}
@@ -194,14 +196,15 @@ const LV={
  4:{make:createLevel4,keys:'WASD или стрелки ходить и смотреть<br>На небе можно вести мышью<br>Shift быстрее<br>',bloom:.3,expo:1.12,title:'Звёзды<br>целы',words:'Твои новые слова: sky, star, seven, five, nine, bear, bird, lion, hide, book, bag, north. И одно испанское: ¡mira!'},
  5:{make:createLevel5,keys:'WASD или стрелки ходить<br>Shift бежать<br>',bloom:.24,expo:1.05,title:'Город<br>живёт',words:'Твои новые слова: fire, window, wake up, run, big, hole, cheese, under, behind, city, pull down и пять цветов. И одно испанское: ¡corre!'},
  6:{make:createLevel6,keys:'WASD или стрелки: ходить и рулить<br>Shift быстрее<br>',bloom:.1,expo:.92,title:'Все<br>дома',words:'Твои новые слова: we need, take, lost, sea, wave, left, right, sun, island, mountain, get up, down, friends, help. И одно испанское: ¡todos vivos!'},
+ 99:{make:api=>createRoad(L,load().done)(api),keys:'WASD или стрелки ходить<br>',bloom:.12,expo:1.2,title:'Дорога<br>светится',words:''},
  7:{make:createLevel7,keys:'WASD или стрелки ходить<br>Shift быстрее<br>',bloom:.2,expo:1,title:'Царь<br>найден',words:'Твои новые слова: step, twelve, closed, open, we found, wonderful, smaller than, older, bed, chair, wheel, cup, inside, again, young, knife. И одно испанское: ¡qué maravilla!'}};
 async function startN(n){if(started)return;started=true;const c=LV[n];if(own&&ears.supported)ears.load();document.body.classList.add('day');$('title').classList.add('off');$('fade').classList.add('on');$('fade').textContent='Загружаю историю';audio.start(true);$('book').querySelector('h2').textContent='Блокнот';$('keys').innerHTML=c.keys+'Пробел говорить, Enter написать<br>H подсказка, R повторить';
  const mid=load().mid,from=mid&&mid.n===n?mid.k:0,noted=[];const note2=(...a)=>{if(noted.some(q=>q[0]===a[0]))return;noted.push(a);note(...a)};if(from)for(const a of mid.notes)note2(...a);
  try{game=await c.make({load:async l=>{const o={};let got=0;await Promise.all(l.map(async k=>{o[k]=await loadM(k);$('fade').textContent='Загружаю историю: '+Math.round(++got/l.length*100)+'%'}));return o},tell,ask:askP,line:(id,soft)=>line(id,null,soft),word,note:note2,goal,audio,K,joy,touch,later,letter,hideLetter(){$('letter').className=''},paper,book,hidePaper(){$('letter').className=''},baked,fade,heard:heardUI,expo:v=>{ren.toneMappingExposure=v},from,mark:k=>setMid({n,k,notes:noted}),
-  finish(){$('end').querySelector('h1').innerHTML=c.title;$('end').querySelector('p').textContent=c.words;ended=true;if(ears.on)ears.stop();document.body.classList.remove('play');$('sub').className='';$('end').classList.add('on');$('credit').textContent='Голоса: Kokoro. Распознавание речи: Moonshine.';finish(n)}})}catch(e){console.error(e);$('fade').textContent='Не загрузилось. Проверь интернет и обнови страницу.';return}
+  sum:t=>{c.words=t},finish(){$('end').querySelector('h1').innerHTML=c.title;$('end').querySelector('p').textContent=c.words;ended=true;if(ears.on)ears.stop();document.body.classList.remove('play');$('sub').className='';$('end').classList.add('on');$('credit').textContent='Голоса: Kokoro. Распознавание речи: Moonshine.';if(n!==99)finish(n)}})}catch(e){console.error(e);$('fade').textContent='Не загрузилось. Проверь интернет и обнови страницу.';return}
  game.n=n;phase='game';glowU.value=1;if(bloom)bloom.strength=c.bloom;ren.toneMappingExposure=c.expo;size();game.step(.03);document.body.classList.add('play');$('fade').classList.remove('on');setTimeout(()=>$('fade').textContent='',900);game.story()}
-let lampOn=0;const toMap=()=>{$('title').classList.add('off');atlas.open(load())};const enter=()=>Object.keys(load().done).length&&!location.hash.startsWith('#play')?toMap():play(+location.hash.slice(5)||1);$('go').onclick=e=>{e.currentTarget.blur();enter()};
-const atlas=createMap({audio,lines:L,play(n,fresh){atlas.close();if(fresh)setMid(null);play(n)}});
+readLink();let lampOn=0;const toMap=()=>{$('title').classList.add('off');atlas.open(load());if(own&&ears.supported&&!(navigator.connection&&navigator.connection.saveData))ears.load()};const enter=()=>Object.keys(load().done).length&&!location.hash.startsWith('#play')?toMap():play(+location.hash.slice(5)||1);$('go').onclick=e=>{e.currentTarget.blur();enter()};
+const atlas=createMap({audio,lines:L,play(n,fresh){atlas.close();if(fresh===true)setMid(null);play(n)}});
 function play(n){return n>1?startN(n):start()}
 const info={footprint:['footprint','след','Три пальца. Это не человек.',/foot|print/],feather:['feather','перо','Вор его потерял.',/feather|father|further|weather|fever|heather/],bullets:['bullets','пули','Армия стреляла, но вор вернулся.',/bullet|ballet|pallet|billet|bulet/],wheat:['wheat','пшеница','За ней вор и приходит.',/wheat|weed|wait|weigh|week|white|heat|sweet|\bwe\b|\bwit\b|what/]};
 let show3=null;
