@@ -25,5 +25,7 @@
 "o_dog":["hero","I see a dog.","Я вижу собаку."],
 "o_pen":["hero","I see a pen.","Я вижу ручку."],
 "o_flag":["hero","I see a flag.","Я вижу флаг."],
-"o_mirror":["hero","I see a mirror.","Я вижу зеркало."]
+"o_mirror":["hero","I see a mirror.","Я вижу зеркало."],
+"o_horse":["hero","I see a horse.","Я вижу коня."],
+"o_rope":["hero","I see a rope.","Я вижу верёвку."]
 }
