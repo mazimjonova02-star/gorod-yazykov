@@ -1,0 +1,287 @@
+{
+"24_1": [
+"voice",
+"Good morning, and welcome to the last day of your journey. Candidate number twenty-four, please go to room thirteen. That is one, three, not three, zero. Your interview begins at a quarter to eleven.",
+"Доброе утро и добро пожаловать в последний день твоего путешествия. Кандидат номер двадцать четыре, пройдите в комнату тринадцать. Это один, три, а не три, ноль. Ваше собеседование начнётся без четверти одиннадцать."
+],
+"24_d1": [
+"mons",
+"Not here, my friend. But I believe in you. Good luck!",
+"Не сюда, мой друг. Но я в тебя верю. Удачи!"
+],
+"24_d2": [
+"angus",
+"Wrong door! There is a monster in here. Good luck!",
+"Не та дверь! Тут чудовище. Удачи!"
+],
+"24_d3": [
+"tesla",
+"Careful, it is electric in here! Listen to the number again.",
+"Осторожно, тут электричество! Послушай номер ещё раз."
+],
+"24_2": [
+"exam",
+"Come in, please. My name is Mr Gray, and I am your examiner. Don't worry, just talk to me. First, let's get to know each other. Where do you come from?",
+"Входите, пожалуйста. Меня зовут мистер Грей, я ваш экзаменатор. Не волнуйтесь, просто разговаривайте со мной. Для начала познакомимся. Откуда вы?"
+],
+"24_q1": [
+"hero",
+"I come from a warm country, and I live in a big city.",
+"Я из тёплой страны и живу в большом городе."
+],
+"24_2h": [
+"exam",
+"Take your time. Tell me about your country or your city.",
+"Не торопитесь. Расскажите про свою страну или город."
+],
+"24_3": [
+"exam",
+"Nice. And what do you do? Do you work, or are you a student?",
+"Славно. А чем вы занимаетесь? Работаете или учитесь?"
+],
+"24_q2": [
+"hero",
+"I work on my own projects, and I study in the evening.",
+"Я работаю над своими проектами, а вечером учусь."
+],
+"24_3h": [
+"exam",
+"I would like to know more. Do you work or study? What exactly do you do?",
+"Хочу узнать больше. Вы работаете или учитесь? Чем именно занимаетесь?"
+],
+"24_4": [
+"exam",
+"What do you enjoy doing in your free time, and why?",
+"Чем вы любите заниматься в свободное время и почему?"
+],
+"24_q3": [
+"hero",
+"I enjoy watching films with my friends, because it helps me relax.",
+"Я люблю смотреть фильмы с друзьями, потому что это помогает мне расслабиться."
+],
+"24_4h": [
+"exam",
+"Give me one example and one reason, please.",
+"Приведите один пример и одну причину, пожалуйста."
+],
+"24_5": [
+"exam",
+"How long have you been learning English, and what is the hardest part?",
+"Как давно вы учите английский и что в нём самое трудное?"
+],
+"24_q4": [
+"hero",
+"I have been learning it for several months, and the hardest part is speaking without fear.",
+"Я учу его несколько месяцев, и самое трудное это говорить без страха."
+],
+"24_5h": [
+"exam",
+"I have been teaching for thirty years. And you? How long have you been learning?",
+"Я преподаю тридцать лет. А вы? Как давно вы учитесь?"
+],
+"24_6": [
+"exam",
+"Very good. That was part one. Here is your card for part two. You have one minute to think.",
+"Очень хорошо. Это была первая часть. Вот ваша карточка для второй части. У вас одна минута подумать."
+],
+"24_7": [
+"exam",
+"Now look down. Every word that you say builds the bridge. So don't stop at one short sentence. Who would you like to talk about?",
+"А теперь посмотрите вниз. Каждое ваше слово строит мост. Поэтому не останавливайтесь на одной короткой фразе. О ком вы хотите рассказать?"
+],
+"24_q5": [
+"hero",
+"I would like to talk about Cleopatra, the last queen of Egypt.",
+"Я хотела бы рассказать о Клеопатре, последней царице Египта."
+],
+"24_7h": [
+"exam",
+"Think about all your adventures. Whose story do you remember best?",
+"Вспомните все свои приключения. Чью историю вы помните лучше всего?"
+],
+"24_8": [
+"exam",
+"Oh, look who is here! Where were you, and when did it happen?",
+"О, посмотрите, кто пришёл! Где вы были и когда это случилось?"
+],
+"24_q6": [
+"hero",
+"We met in Egypt, on a dark and dangerous night, more than two thousand years ago.",
+"Мы встретились в Египте, тёмной и опасной ночью, больше двух тысяч лет назад."
+],
+"24_8h": [
+"exam",
+"Describe the place and the time. Was it hot, dark, dangerous?",
+"Опишите место и время. Было жарко, темно, опасно?"
+],
+"24_9": [
+"exam",
+"I can almost see it. And what did you do together?",
+"Я почти вижу это. А что вы делали вместе?"
+],
+"24_q7": [
+"hero",
+"We crossed the harbour in a small boat, and then we got into the palace in a big bag.",
+"Мы пересекли гавань в маленькой лодке, а потом попали во дворец в большом мешке."
+],
+"24_9h": [
+"exam",
+"What happened first, and what happened after that?",
+"Что случилось сначала, а что потом?"
+],
+"24_10": [
+"exam",
+"And finally, why will you always remember this person?",
+"И наконец, почему вы всегда будете помнить этого человека?"
+],
+"24_q8": [
+"hero",
+"I will always remember her, because she was brave, and she never stopped learning.",
+"Я всегда буду её помнить, потому что она была смелой и никогда не переставала учиться."
+],
+"24_10h": [
+"exam",
+"Tell me how you felt. What was special about this person?",
+"Расскажите, что вы чувствовали. Что в этом человеке особенного?"
+],
+"24_10m": [
+"exam",
+"The bridge is almost ready. Add a few more words. What else can you say about this person?",
+"Мост почти готов. Добавьте ещё немного слов. Что ещё вы можете сказать об этом человеке?"
+],
+"24_q9": [
+"hero",
+"If I could meet her again, I would ask her about her childhood and her dreams.",
+"Если бы я могла встретить её снова, я бы спросила о её детстве и мечтах."
+],
+"24_11": [
+"exam",
+"Well done. Part three. Let's discuss something bigger. Why is it important to know history?",
+"Отлично. Часть третья. Обсудим что-нибудь посерьёзнее. Почему важно знать историю?"
+],
+"24_q10": [
+"hero",
+"It is important, because we can learn from the mistakes of other people.",
+"Это важно, потому что мы можем учиться на ошибках других людей."
+],
+"24_11h": [
+"exam",
+"Think about people in general. What can history give us?",
+"Подумайте о людях вообще. Что может дать нам история?"
+],
+"24_12": [
+"exam",
+"However, some people say that old stories are useless in the modern world. Do you agree or disagree?",
+"Однако некоторые говорят, что старые истории бесполезны в современном мире. Вы согласны или не согласны?"
+],
+"24_q11": [
+"hero",
+"I disagree, because people haven't changed much. We still have the same dreams and the same fears.",
+"Я не согласна, потому что люди не сильно изменились. У нас всё те же мечты и те же страхи."
+],
+"24_12h": [
+"exam",
+"There is no wrong answer here. Do you agree or disagree, and why?",
+"Здесь нет неправильного ответа. Вы согласны или нет, и почему?"
+],
+"24_13": [
+"exam",
+"And the last question. How might people learn languages in fifty years?",
+"И последний вопрос. Как люди, возможно, будут учить языки через пятьдесят лет?"
+],
+"24_q12": [
+"hero",
+"They might practise with computers, but I think they will still need real conversations.",
+"Возможно, они будут практиковаться с компьютерами, но думаю, живые разговоры им всё равно будут нужны."
+],
+"24_13h": [
+"exam",
+"Use your imagination. In fifty years, people might…",
+"Включите воображение. Через пятьдесят лет люди, возможно…"
+],
+"24_14": [
+"exam",
+"Thank you. That is the end of the speaking test. Only one thing is left: the essay. Read the question and write your answer.",
+"Спасибо. Разговорная часть окончена. Осталось только одно: сочинение. Прочитайте вопрос и напишите ответ."
+],
+"24_q13": [
+"hero",
+"Some people think that games are a waste of time, because players sit at home all day. However, I believe that a good game can teach you a lot. For example, I have learned many new words and stories. In my opinion, games are useful if you also talk to real people.",
+"Некоторые думают, что игры это пустая трата времени, потому что игроки целыми днями сидят дома. Однако я считаю, что хорошая игра может многому научить. Например, я узнала много новых слов и историй. По-моему, игры полезны, если ты говоришь и с живыми людьми."
+],
+"24_14h": [
+"exam",
+"I need both sides and your own opinion. Some people think… However, I believe… For example… In my opinion…",
+"Мне нужны обе стороны и ваше мнение. Некоторые думают… Однако я считаю… Например… По-моему…"
+],
+"24_15": [
+"exam",
+"Thank you. I can't give you a real score, because I live in a game. But I can tell you what I saw. In your first story, you only had to say one word: light. Today you told a story, defended your opinion and wrote an essay.",
+"Спасибо. Настоящий балл я поставить не могу, ведь я живу в игре. Но могу сказать, что я видел. В первой истории тебе нужно было сказать всего одно слово: свет. Сегодня ты рассказала историю, защитила своё мнение и написала сочинение."
+],
+"24_16": [
+"exam",
+"And now, turn around. Some old friends have come to see you.",
+"А теперь обернись. К тебе пришли старые друзья."
+],
+"24_17": [
+"mons",
+"We have waited for you! Twenty-four stories, and you didn't give up once!",
+"Мы ждали тебя! Двадцать четыре истории, и ты ни разу не сдалась!"
+],
+"24_18": [
+"cleo",
+"Say it loudly, in Spanish, so the whole world can hear you: ¡Lo logré! I did it!",
+"Скажи это громко, по-испански, чтобы услышал весь мир: ¡Lo logré! Я это сделала!"
+],
+"24_q14": [
+"spanish",
+"¡Lo logré!",
+"Я это сделала!"
+],
+"24_19": [
+"exam",
+"Every finish is a new start. Now go and talk to the real world. It is waiting for you.",
+"Каждый финиш это новый старт. А теперь иди и поговори с настоящим миром. Он тебя ждёт."
+],
+"24_w1": [
+"word",
+"a candidate",
+"кандидат"
+],
+"24_w2": [
+"word",
+"an examiner",
+"экзаменатор"
+],
+"24_w3": [
+"word",
+"to discuss",
+"обсуждать"
+],
+"24_w4": [
+"word",
+"to disagree",
+"не соглашаться"
+],
+"24_w5": [
+"word",
+"for example",
+"например"
+],
+"24_w6": [
+"word",
+"a waste of time",
+"трата времени"
+],
+"24_w7": [
+"word",
+"an essay",
+"сочинение"
+],
+"24_w8": [
+"word",
+"a mistake",
+"ошибка"
+]
+}
