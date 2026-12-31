@@ -36,12 +36,19 @@ import L16 from './lines15.json';
 import {createLevel15} from './level15.js';
 import {createLevel14} from './level14.js';
 import {createLevel13} from './level13.js';
+//NEWIMPORTS
+import J18 from './lines18.json';
+import {createLevel18} from './level18.js';
+import J17 from './lines17.json';
+import {createLevel17} from './level17.js';
+import J16 from './lines16.json';
+import {createLevel16} from './level16.js';
 import {audio} from './audio.js';
 import {createMap} from './map.js';
 import {load,finish,setMid,readLink} from './save.js';
 import {createEars} from './ears.js';
 import {norm,like} from './match.js';
-const L={...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L10,...L11,...L12,...L13,...L14,...L15,...L16,...L9};let game=null;
+const L={/*NEWL*/...J18,...J17,...J16,...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L10,...L11,...L12,...L13,...L14,...L15,...L16,...L9};let game=null;
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -203,10 +210,16 @@ const askP=(p,r,k,id,o={})=>new Promise(ok=>ask(p,r,k,id,ok,o));
 const fade=async f=>{$('fade').classList.add('on');await new Promise(r=>setTimeout(r,650));f();await new Promise(r=>setTimeout(r,120));$('fade').classList.remove('on')};
 function paper(){const b=$('letter');b.className='on note';$('lText').innerHTML='';for(const[a,c]of[['To the king.','Царю.'],['The workers are hungry.','Работники голодные.'],['We want bread!','Мы хотим хлеба!']]){const p=document.createElement('p'),i=document.createElement('span');p.textContent=a;i.textContent=c;p.append(i);$('lText').append(p)}}
 function book(rows,gap){const b=$('letter');b.className='on note book';$('word').className='';$('lText').innerHTML='';for(const[a,c]of rows){const p=document.createElement('p'),i=document.createElement('span');p.textContent=gap&&a.endsWith(gap)?'The '+gap[0]+' _'.repeat(gap.length-1):a;i.textContent=c;p.append(i);$('lText').append(p)}}
+function page(rows){const b=$('letter');b.className='on page';$('lText').innerHTML='';for(const[a,c]of rows){const p=document.createElement('p'),i=document.createElement('span');p.textContent=a;i.textContent=c;p.append(i);$('lText').append(p)}
+ $('lGo').textContent='Прочитала';$('lTr').onclick=e=>{e.currentTarget.blur();b.classList.toggle('tr')};b.onclick=e=>{if(b.classList.contains('mini')&&e.target.tagName!=='BUTTON')b.classList.remove('mini')};
+ return new Promise(ok=>{$('lGo').onclick=e=>{e.stopPropagation();e.currentTarget.blur();b.classList.add('mini');ok()}})}
 function letter(){const b=$('letter');b.className='on';const T=[['Dear pilot!','Дорогой пилот!'],['I live in a red house.','Я живу в красном доме.'],['It is near the river.','Он рядом с рекой.'],['Please drop the candy in my garden.','Пожалуйста, сбрось конфеты в мой сад.'],['Thank you! Peter','Спасибо! Питер']];$('lText').innerHTML='';for(const[a,c]of T){const p=document.createElement('p'),i=document.createElement('span');p.textContent=a;i.textContent=c;p.append(i);$('lText').append(p)}
  $('lHear').onclick=e=>{e.currentTarget.blur();audio.say('let',L.let)};$('lTr').onclick=e=>{e.currentTarget.blur();b.classList.toggle('tr')};b.onclick=e=>{if(b.classList.contains('mini')&&e.target.tagName!=='BUTTON')b.classList.remove('mini')};
  return new Promise(ok=>{$('lGo').onclick=e=>{e.stopPropagation();e.currentTarget.blur();b.classList.add('mini');audio.hush();ok()}})}
-const LV={
+const LV={/*NEWLV*/
+ 18:{make:createLevel18,keys:"WASD или стрелки: грести, красться, ходить<br>Shift быстрее<br>",bloom:0.22,expo:1.03,title:"Да здравствует<br>царица",words:"Твои новые слова: harbour, are you sure, could you, I'm afraid you can't, present, surprise, tell him that, throne, favour, offer, if you help me I will, advice, calm down, together, rule, it says that, he told me that, adviser, promise. И одно испанское: ¡viva la reina!"},
+ 17:{make:createLevel17,keys:"WASD или стрелки: ходить, водить лупу и фонарь<br>Shift быстрее<br>",bloom:0.2,expo:1.03,title:"Дело<br>закрыто",words:"Твои новые слова: must be, might be, can't be, ink, sleeve, chain, assistant, cellar, tunnel, knees, dig, on the right, on the left, empty, neighbour, bank, we should, hide, steal, polite. И одно испанское: ¡caso cerrado!"},
+ 16:{make:createLevel16,keys:"WASD или стрелки: ходить, грузить, рулить<br>Shift быстрее<br>",bloom:0.14,expo:1.03,title:"Каменная<br>гора",words:"Твои новые слова: diary, explain, carefully, weigh, broken, level, watch out, almost there, it is getting dark, I have ever seen, we had to, count, truth, remember, I would like, spend the night. И одно испанское: ¡manos a la obra!"},
  2:{make:createLevel2,keys:'WASD или стрелки лететь<br>Shift быстрее<br>',bloom:.12,expo:1.02,title:'Город<br>улыбается',words:'Твои новые слова: ready, river, bridge, church, hungry, candy, wings, drop, letter. И одно испанское: ¡de nada!'},
  3:{make:createLevel3,keys:'WASD или стрелки ходить<br>Shift бежать<br>',bloom:.16,expo:1,title:'Хлеб<br>для всех',words:'Твои новые слова: bread, empty, follow me, work, water, king, pull, heavy, sand, sit down, want. И одно испанское: ¡vamos!'},
  4:{make:createLevel4,keys:'WASD или стрелки ходить и смотреть<br>На небе можно вести мышью<br>Shift быстрее<br>',bloom:.3,expo:1.12,title:'Звёзды<br>целы',words:'Твои новые слова: sky, star, seven, five, nine, bear, bird, lion, hide, book, bag, north. И одно испанское: ¡mira!'},
@@ -224,7 +237,7 @@ const LV={
  7:{make:createLevel7,keys:'WASD или стрелки ходить<br>Shift быстрее<br>',bloom:.2,expo:1,title:'Царь<br>найден',words:'Твои новые слова: step, twelve, closed, open, we found, wonderful, smaller than, older, bed, chair, wheel, cup, inside, again, young, knife. И одно испанское: ¡qué maravilla!'}};
 async function startN(n){if(started)return;started=true;const c=LV[n];if(own&&ears.supported)ears.load();document.body.classList.add('day');$('title').classList.add('off');$('fade').classList.add('on');$('fade').textContent='Загружаю историю';audio.start(true);$('book').querySelector('h2').textContent='Блокнот';$('keys').innerHTML=c.keys+'Пробел говорить, Enter написать<br>H подсказка, R повторить';
  const mid=load().mid,from=mid&&mid.n===n?mid.k:0,noted=[];const note2=(...a)=>{if(noted.some(q=>q[0]===a[0]))return;noted.push(a);note(...a)};if(from)for(const a of mid.notes)note2(...a);
- try{game=await c.make({load:async l=>{const o={};let got=0;await Promise.all(l.map(async k=>{o[k]=await loadM(k);$('fade').textContent='Загружаю историю: '+Math.round(++got/l.length*100)+'%'}));return o},tell,ask:askP,line:(id,soft)=>line(id,null,soft),word,note:note2,goal,audio,K,joy,touch,later,letter,hideLetter(){$('letter').className=''},paper,book,hidePaper(){$('letter').className=''},baked,fade,heard:heardUI,expo:v=>{ren.toneMappingExposure=v},from,mark:k=>setMid({n,k,notes:noted}),
+ try{game=await c.make({load:async l=>{const o={};let got=0;await Promise.all(l.map(async k=>{o[k]=await loadM(k);$('fade').textContent='Загружаю историю: '+Math.round(++got/l.length*100)+'%'}));return o},tell,ask:askP,line:(id,soft)=>line(id,null,soft),word,note:note2,L,page,goal,audio,K,joy,touch,later,letter,hideLetter(){$('letter').className=''},paper,book,hidePaper(){$('letter').className=''},baked,fade,heard:heardUI,expo:v=>{ren.toneMappingExposure=v},from,mark:k=>setMid({n,k,notes:noted}),
   sum:t=>{c.words=t},finish(){$('end').querySelector('h1').innerHTML=c.title;$('end').querySelector('p').textContent=c.words;ended=true;if(ears.on)ears.stop();document.body.classList.remove('play');$('sub').className='';$('end').classList.add('on');$('credit').textContent='Голоса: Kokoro. Распознавание речи: Moonshine.';if(n!==99)finish(n)}})}catch(e){console.error(e);$('fade').textContent='Не загрузилось. Проверь интернет и обнови страницу.';return}
  game.n=n;phase='game';glowU.value=1;if(bloom)bloom.strength=c.bloom;ren.toneMappingExposure=c.expo;size();game.step(.03);document.body.classList.add('play');$('fade').classList.remove('on');setTimeout(()=>$('fade').textContent='',900);game.story()}
 readLink();let lampOn=0;const toMap=()=>{$('title').classList.add('off');atlas.open(load());if(own&&ears.supported&&!(navigator.connection&&navigator.connection.saveData))ears.load()};const enter=()=>Object.keys(load().done).length&&!location.hash.startsWith('#play')?toMap():play(+location.hash.slice(5)||1);$('go').onclick=e=>{e.currentTarget.blur();enter()};
@@ -297,4 +310,4 @@ truck.rotation.y=Math.PI-.25;heads.forEach(l=>{const a=truck.rotation.y,s=0;l.po
 const rd=M.radio.clone();rd.scale.setScalar(.62);rd.position.set(4.2,1.27,33);rd.position.x+=-.1;rd.rotation.y=.4;rd.position.set(3.25,.65,35.25);scene.add(rd);solid.push([3.2,35.2,.6]);
 if(Object.keys(load().done).length&&!location.hash.startsWith('#play'))$('go').textContent='Открыть карту';if(location.hash.length>5&&location.hash.startsWith('#play'))$('intro').textContent='Новая история ждёт. Включи звук и микрофон.';$('title').classList.add('ready');if(location.hash==='#map')toMap();
 ren.setAnimationLoop(()=>{const raw=clock.getDelta();if(window.__g&&__g.still)return;const dt=Math.min(.05,raw);let left=Math.min(.25,raw);if(raw<.2){slow=raw>.024?slow+1:Math.max(0,slow-1);if(slow>45&&quality>.5){quality*=.8;slow=0;size()}}if(atlas.on){ren.toneMappingExposure=1;atlas.step(dt);ren.render(atlas.scene,atlas.cam);return}/* при просадке кадров мир идёт с обычной скоростью, а не в замедлении */while(left>.0005){const d=Math.min(.05,left);step(d);left-=d}draw()});
-window.__g={atlas,talk,ears,like,hero,pl,hear,talkFarmer,emus,clues,setWant:()=>want,listen,step:(n)=>{for(let i=0;i<n*30;i++)step(1/30);if(!__g.still)draw()},get game(){return game},play,get s(){return{phase,found,away,want:want&&want.p,calls:ren.info.render.calls,tris:ren.info.render.triangles,day}},cam:(y,p)=>{camYaw=y;camP=p}};
+window.__g={atlas,talk,ears,like,hero,pl,hear,talkFarmer,emus,clues,setWant:()=>want,listen,step:(n)=>{for(let i=0;i<n*30;i++)step(1/30);if(!__g.still)draw()},get game(){return game},play,get s(){return{phase,found,away,want:want&&want.p,write:!!(want&&want.write),calls:ren.info.render.calls,tris:ren.info.render.triangles,day}},cam:(y,p)=>{camYaw=y;camP=p}};

@@ -1,0 +1,287 @@
+{
+"18_1": [
+"apollo",
+"My queen, the harbour is full of Roman ships, and your brother's soldiers are at every gate. Are you sure you want to go back to the palace tonight?",
+"Моя царица, гавань полна римских кораблей, и солдаты вашего брата у каждых ворот. Вы уверены, что хотите вернуться во дворец сегодня?"
+],
+"18_q1": [
+"hero",
+"Yes, I am sure. I have to speak to Caesar tonight, before my brother does.",
+"Да, уверена. Я должна поговорить с Цезарем сегодня, раньше брата."
+],
+"18_1h": [
+"apollo",
+"It is very dangerous. Tell me, why do you have to go tonight?",
+"Это очень опасно. Скажите, почему вы должны идти именно сегодня?"
+],
+"18_2": [
+"apollo",
+"Then we need a plan. You can't just knock on the door. Look, all I have in this boat is food, water and this big bag for blankets.",
+"Тогда нужен план. Нельзя просто постучать в дверь. Смотрите, в этой лодке у меня только еда, вода и этот большой мешок для одеял."
+],
+"18_q2": [
+"hero",
+"Could you carry me into the palace in this bag, please?",
+"Не мог бы ты внести меня во дворец в этом мешке, пожалуйста?"
+],
+"18_2h": [
+"apollo",
+"I will do anything for you, my queen. But I don't understand. What could I do with this bag?",
+"Я сделаю для вас всё, моя царица. Но я не понимаю. Что я мог бы сделать с этим мешком?"
+],
+"18_3": [
+"apollo",
+"In the bag? Like an old blanket? Ha! Nobody will ever believe this story. All right, first we have to reach the palace. Stay away from the lights on the ships!",
+"В мешке? Как старое одеяло? Ха! В эту историю никто никогда не поверит. Ладно, сначала надо доплыть до дворца. Держитесь подальше от света с кораблей!"
+],
+"18_4": [
+"apollo",
+"We are here. Get in, my queen. Don't move, and please, don't sneeze.",
+"Приплыли. Залезайте, моя царица. Не шевелитесь и, пожалуйста, не чихайте."
+],
+"18_5": [
+"guard",
+"Stop! It is late. What have you got in that bag?",
+"Стой! Уже поздно. Что у тебя в мешке?"
+],
+"18_6": [
+"apollo",
+"My queen, he is asking about the bag! What shall I tell him?",
+"Моя царица, он спрашивает про мешок! Что мне ему сказать?"
+],
+"18_q3": [
+"hero",
+"Tell him that it is a present for Caesar.",
+"Скажи ему, что это подарок для Цезаря."
+],
+"18_6h": [
+"apollo",
+"Quickly, please! Is it clothes? A present? For whom?",
+"Быстрее, пожалуйста! Это одежда? Подарок? Для кого?"
+],
+"18_7": [
+"guard",
+"For Caesar? Hmm. It looks heavy. Would you mind if I looked inside?",
+"Для Цезаря? Хм. На вид тяжёлый. Вы не против, если я загляну внутрь?"
+],
+"18_8": [
+"apollo",
+"He wants to look inside! Help me! What do I say now?",
+"Он хочет заглянуть внутрь! Помогите! Что теперь сказать?"
+],
+"18_q4": [
+"hero",
+"I'm afraid you can't, because it is a surprise.",
+"Боюсь, нельзя, потому что это сюрприз."
+],
+"18_8h": [
+"apollo",
+"I can't just say no to a soldier! Say it politely and give a reason.",
+"Я не могу просто сказать солдату «нет»! Скажите вежливо и назовите причину."
+],
+"18_9": [
+"guard",
+"A surprise? Oh, I love surprises. Go in, but be quiet. The others are not as nice as me.",
+"Сюрприз? О, обожаю сюрпризы. Проходи, только тихо. Остальные не такие добрые, как я."
+],
+"18_10": [
+"caesar",
+"What is this? I didn't ask for blankets. Wait. It is moving!",
+"Что это? Я не просил одеял. Постойте. Оно шевелится!"
+],
+"18_11": [
+"caesar",
+"By all the gods! Who are you, and how did you get past my guards?",
+"Клянусь богами! Кто ты и как прошла мимо моей стражи?"
+],
+"18_q5": [
+"hero",
+"I am Cleopatra, the queen of Egypt. I came in a bag, because my brother wants to stop me.",
+"Я Клеопатра, царица Египта. Я прибыла в мешке, потому что брат хочет меня остановить."
+],
+"18_11h": [
+"caesar",
+"A woman in a bag! Speak! What is your name, and why did you come like this?",
+"Женщина в мешке! Говори! Как тебя зовут и почему ты пришла вот так?"
+],
+"18_12": [
+"caesar",
+"I have crossed rivers and won wars, but nobody has ever visited me in a bag! You are very brave. What do you want from me?",
+"Я переходил реки и выигрывал войны, но никто ещё не приходил ко мне в мешке! Ты очень смелая. Чего ты от меня хочешь?"
+],
+"18_q6": [
+"hero",
+"I would like you to help me get my throne back.",
+"Я бы хотела, чтобы вы помогли мне вернуть трон."
+],
+"18_12h": [
+"caesar",
+"Be clear. What would you like me to do for you?",
+"Говори ясно. Что ты хочешь, чтобы я для тебя сделал?"
+],
+"18_13": [
+"caesar",
+"That is a big favour. Why should I help you, and not your brother? What will Rome get?",
+"Это большая услуга. Почему я должен помочь тебе, а не твоему брату? Что получит Рим?"
+],
+"18_q7": [
+"hero",
+"If you help me, I will give Rome bread, gold and ships. My brother only listens to his advisers.",
+"Если вы мне поможете, я дам Риму хлеб, золото и корабли. Мой брат слушает только советников."
+],
+"18_13h": [
+"caesar",
+"I like offers with \"if\". If I help you, what will you do for me?",
+"Люблю предложения с «если». Если я тебе помогу, что ты сделаешь для меня?"
+],
+"18_14": [
+"caesar",
+"You know how to make a deal. They say that you speak many languages. And how did you learn them?",
+"Ты умеешь договариваться. Говорят, ты знаешь много языков. А как ты их выучила?"
+],
+"18_q8": [
+"hero",
+"I learned them by listening to people and speaking every day.",
+"Я выучила их, слушая людей и говоря каждый день."
+],
+"18_14h": [
+"caesar",
+"I want to learn too! Give me some advice. What do you do every day?",
+"Я тоже хочу учиться! Дай совет. Что ты делаешь каждый день?"
+],
+"18_15": [
+"ptolemy",
+"What is SHE doing here? This is not fair! I am the king! I closed all the gates!",
+"Что ОНА здесь делает? Это нечестно! Я царь! Я закрыл все ворота!"
+],
+"18_16": [
+"caesar",
+"He is only thirteen. Calm him down, Cleopatra, but be kind. What could you do together?",
+"Ему всего тринадцать. Успокой его, Клеопатра, но по-доброму. Что вы могли бы делать вместе?"
+],
+"18_q9": [
+"hero",
+"Calm down, brother. Let's talk. We could rule Egypt together.",
+"Успокойся, брат. Давай поговорим. Мы могли бы править Египтом вместе."
+],
+"18_16h": [
+"ptolemy",
+"Go away! You always want everything for yourself!",
+"Уходи! Ты всегда хочешь всё себе!"
+],
+"18_17": [
+"caesar",
+"Enough! Your father left a letter for Rome. Read it, Cleopatra.",
+"Хватит! Ваш отец оставил письмо для Рима. Прочти его, Клеопатра."
+],
+"18_18": [
+"ptolemy",
+"I don't want to read it! What does it say?",
+"Не хочу я это читать! Что там написано?"
+],
+"18_q10": [
+"hero",
+"It says that we have to rule together, and that Rome should help us.",
+"Там написано, что мы должны править вместе и что Рим должен нам помогать."
+],
+"18_18h": [
+"ptolemy",
+"You are not telling me everything! What did father want us to do?",
+"Ты говоришь не всё! Чего отец хотел от нас?"
+],
+"18_19": [
+"caesar",
+"Then it is decided. Tonight there will be a big party for peace.",
+"Тогда решено. Сегодня вечером будет большой праздник в честь мира."
+],
+"18_20": [
+"barber",
+"Excuse me, my queen. I am only Caesar's barber, but I hear everything. I heard a man say that Caesar must not leave this party alive!",
+"Простите, моя царица. Я всего лишь цирюльник Цезаря, но слышу всё. Я слышал, как один человек сказал, что Цезарь не должен уйти с праздника живым!"
+],
+"18_21": [
+"barber",
+"I didn't see his face. But he was wearing a green robe, he has no hair, and he is not eating anything. Please, find him!",
+"Я не видел его лица. Но на нём было зелёное платье, у него нет волос, и он ничего не ест. Пожалуйста, найдите его!"
+],
+"18_22": [
+"guest",
+"Me? No, I have been eating since the morning! Try the fish, it is wonderful.",
+"Я? Нет, я ем с самого утра! Попробуйте рыбу, она чудесная."
+],
+"18_23": [
+"poth",
+"Good evening, my queen. No, thank you, I am not hungry. Why are you looking at me like that?",
+"Добрый вечер, моя царица. Нет, спасибо, я не голоден. Почему вы так на меня смотрите?"
+],
+"18_24": [
+"caesar",
+"You look worried, Cleopatra. What did the barber tell you?",
+"Ты встревожена, Клеопатра. Что тебе сказал цирюльник?"
+],
+"18_q11": [
+"hero",
+"He told me that somebody wants to kill you. It is the man in the green robe.",
+"Он сказал мне, что кто-то хочет вас убить. Это человек в зелёном платье."
+],
+"18_24h": [
+"caesar",
+"Speak slowly. What did he tell you, and who is it?",
+"Говори медленно. Что он тебе сказал и кто это?"
+],
+"18_25": [
+"caesar",
+"Guards! Take him away! You saved my life. I came to Egypt to find a king, and I found a real queen.",
+"Стража! Уведите его! Ты спасла мне жизнь. Я приехал в Египет искать царя, а нашёл настоящую царицу."
+],
+"18_26": [
+"caesar",
+"Now write a letter to your people. What will you do for them?",
+"А теперь напиши письмо своему народу. Что ты для них сделаешь?"
+],
+"18_q12": [
+"hero",
+"People of Egypt! I will give you bread and peace. I promise that I will listen to you.",
+"Народ Египта! Я дам вам хлеб и мир. Обещаю, что буду вас слушать."
+],
+"18_26h": [
+"caesar",
+"That is not enough for a queen. Promise them something! What will you do?",
+"Для царицы этого мало. Пообещай им что-нибудь! Что ты сделаешь?"
+],
+"18_27": [
+"apollo",
+"They are all here for you! And there is a sailor from Spain. He is shouting: ¡Viva la reina!",
+"Они все пришли к вам! А тот моряк из Испании кричит: ¡Viva la reina!"
+],
+"18_q13": [
+"spanish",
+"¡Viva la reina!",
+"Да здравствует царица!"
+],
+"18_w1": [
+"hero",
+"a favour",
+"услуга"
+],
+"18_w2": [
+"hero",
+"an adviser",
+"советник"
+],
+"18_w3": [
+"hero",
+"to rule",
+"править"
+],
+"18_w4": [
+"hero",
+"a harbour",
+"гавань"
+],
+"18_w5": [
+"hero",
+"a throne",
+"трон"
+]
+}

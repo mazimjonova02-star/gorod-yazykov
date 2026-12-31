@@ -1,0 +1,292 @@
+{
+"16_1": [
+"merer",
+"Good morning! My scribe is ill, and the boat leaves in an hour. I need somebody who can write. Why should I take you?",
+"Доброе утро! Мой писец болен, а лодка уходит через час. Мне нужен кто-то, кто умеет писать. Почему я должен взять тебя?"
+],
+"16_q1": [
+"hero",
+"Because I can read and write, and I learn very fast.",
+"Потому что я умею читать и писать и очень быстро учусь."
+],
+"16_1h": [
+"merer",
+"Hmm. Many people want this job. What can you do?",
+"Хм. Многие хотят эту работу. Что ты умеешь?"
+],
+"16_2": [
+"merer",
+"Good, I like people who believe in themselves! You will write my diary. Do you know what a diary is? Explain it to me.",
+"Хорошо, люблю людей, которые в себя верят! Ты будешь вести мой дневник. Знаешь, что такое дневник? Объясни мне."
+],
+"16_q2": [
+"hero",
+"A diary is a book where you write what you did every day.",
+"Дневник это книга, куда ты пишешь, что делал каждый день."
+],
+"16_2h": [
+"merer",
+"I don't understand. What do people write in a diary, and when?",
+"Не понимаю. Что люди пишут в дневнике и когда?"
+],
+"16_3": [
+"merer",
+"Exactly! Write down everything: the day, the place and the number of stones. The stone cutter will tell you the number.",
+"Точно! Записывай всё: день, место и число камней. Число тебе скажет каменотёс."
+],
+"16_4": [
+"mason",
+"Listen carefully, I am very busy. We cut thirty stones for you. Each stone weighs more than two tonnes. But this morning one of them was broken.",
+"Слушай внимательно, я очень занят. Мы вырубили для вас тридцать камней. Каждый весит больше двух тонн. Но сегодня утром один раскололся."
+],
+"16_5": [
+"mason",
+"So, how many good stones can you take?",
+"Итак, сколько целых камней вы можете взять?"
+],
+"16_q3": [
+"hero",
+"We can take twenty-nine stones, because one is broken.",
+"Мы можем взять двадцать девять камней, потому что один раскололся."
+],
+"16_5h": [
+"mason",
+"Are you sure? Thirty stones were cut, but one was broken!",
+"Ты уверена? Вырубили тридцать, но один раскололся!"
+],
+"16_6": [
+"mason",
+"You are good with numbers! Now watch the boat. It must stay level. If it leans to the left, put the next stone on the right.",
+"Ты дружишь с числами! Теперь следи за лодкой. Она должна стоять ровно. Если её кренит влево, клади следующий камень вправо."
+],
+"16_7": [
+"merer",
+"Perfect! It is heavy, but it is level. Everybody on board!",
+"Отлично! Лодка тяжёлая, но стоит ровно. Все на борт!"
+],
+"16_8": [
+"merer",
+"The river is high now, so we can sail right to the pyramid. But watch out for the hippos. They hate boats!",
+"Сейчас вода высокая, и мы доплывём прямо до пирамиды. Но берегись бегемотов. Они ненавидят лодки!"
+],
+"16_9": [
+"rower",
+"Stop! I am tired, my back hurts, and the beer is warm. I am going home!",
+"Стоп! Я устал, у меня болит спина, и пиво тёплое. Я иду домой!"
+],
+"16_q4": [
+"hero",
+"I know you are tired, but we are almost there. If we finish today, you will rest tomorrow.",
+"Я знаю, что ты устал, но мы почти на месте. Если закончим сегодня, завтра отдохнёшь."
+],
+"16_9h": [
+"rower",
+"Nice words. But why should I stay? What will happen if I help you?",
+"Красивые слова. Но зачем мне оставаться? Что будет, если я помогу?"
+],
+"16_10": [
+"rower",
+"All right, all right! I will stay. But only because you asked nicely.",
+"Ладно, ладно! Останусь. Но только потому, что ты хорошо попросила."
+],
+"16_11": [
+"rower2",
+"I have never seen the pyramid. How do they move such heavy stones? My wife says that the gods do it at night!",
+"Я никогда не видел пирамиду. Как они двигают такие тяжёлые камни? Жена говорит, это делают боги по ночам!"
+],
+"16_q5": [
+"hero",
+"The stones are put on a sledge, and then they are pulled up with ropes.",
+"Камни кладут на сани, а потом тянут наверх верёвками."
+],
+"16_11h": [
+"rower2",
+"So it is not the gods? Who pulls the stones, and how?",
+"Значит, не боги? А кто тянет камни и как?"
+],
+"16_12": [
+"rower2",
+"People do it? With ropes? I will not tell my wife. She loves her story.",
+"Это делают люди? Верёвками? Жене не скажу. Она любит свою версию."
+],
+"16_13": [
+"merer",
+"It is getting dark. Now write the diary for today. Where did we start, and what happened on the river?",
+"Темнеет. Теперь запиши сегодняшний день. Откуда мы вышли и что было на реке?"
+],
+"16_q6": [
+"hero",
+"In the morning we left the quarry. Then we sailed down the river, and we saw hippos.",
+"Утром мы вышли из каменоломни. Потом плыли вниз по реке и видели бегемотов."
+],
+"16_13h": [
+"merer",
+"That is too short. Write what we did today, in the past.",
+"Слишком коротко. Напиши, что мы сегодня сделали, в прошедшем времени."
+],
+"16_14": [
+"merer",
+"I can see everything in my head when I read this. Well done. Now sleep.",
+"Читаю, и всё стоит перед глазами. Молодец. Теперь спать."
+],
+"16_15": [
+"merer",
+"Wake up and look! It is not finished yet, but nobody in the world has ever built anything so big. What do you think of it?",
+"Проснись и смотри! Она ещё не достроена, но никто в мире никогда не строил ничего такого большого. Что скажешь?"
+],
+"16_q7": [
+"hero",
+"It is the biggest building I have ever seen!",
+"Это самое большое здание, которое я когда-либо видела!"
+],
+"16_15h": [
+"merer",
+"Don't be shy! Tell me what you feel when you see it.",
+"Не стесняйся! Скажи, что ты чувствуешь, когда видишь её."
+],
+"16_16": [
+"prince",
+"I am Ankhhaf, the brother of the king. You are one day late. Why?",
+"Я Анххаф, брат царя. Вы опоздали на один день. Почему?"
+],
+"16_q8": [
+"hero",
+"We are sorry we are late. We had to stop, because the men were tired.",
+"Простите, что мы опоздали. Нам пришлось остановиться, потому что люди устали."
+],
+"16_16h": [
+"prince",
+"That is not a reason. What did you have to do on the way?",
+"Это не причина. Что вам пришлось делать в пути?"
+],
+"16_17": [
+"prince",
+"An honest answer. I respect that. And how many stones have you brought me?",
+"Честный ответ. Уважаю. И сколько камней вы мне привезли?"
+],
+"16_q9": [
+"hero",
+"We have brought twenty-nine stones.",
+"Мы привезли двадцать девять камней."
+],
+"16_17h": [
+"prince",
+"Look in your diary. The number is there!",
+"Посмотри в дневник. Число там!"
+],
+"16_18": [
+"prince",
+"Correct. Every stone is counted here. Now take the first one up. Pull when you hear the drum, and rest when it stops!",
+"Верно. Здесь считают каждый камень. Теперь поднимите первый. Тяните, когда слышите барабан, и отдыхайте, когда он молчит!"
+],
+"16_19": [
+"khufu",
+"So you are the girl who writes everything down. Tell me the truth. Will people remember me?",
+"Значит, ты та девушка, которая всё записывает. Скажи мне правду. Люди будут меня помнить?"
+],
+"16_q10": [
+"hero",
+"Yes, people will remember you, because your pyramid will stand for thousands of years.",
+"Да, люди будут вас помнить, потому что ваша пирамида простоит тысячи лет."
+],
+"16_19h": [
+"khufu",
+"Do not be afraid. Say what you think about the future, and tell me why.",
+"Не бойся. Скажи, что думаешь о будущем, и почему."
+],
+"16_20": [
+"khufu",
+"And you? I can give you gold, a house, or a new boat. What would you like to have?",
+"А ты? Я могу дать тебе золото, дом или новую лодку. Чего бы ты хотела?"
+],
+"16_q11": [
+"hero",
+"I would like a new boat, because our boat is old and slow.",
+"Я бы хотела новую лодку, потому что наша старая и медленная."
+],
+"16_20h": [
+"khufu",
+"Interesting. But why would you like that?",
+"Интересно. Но почему ты этого хочешь?"
+],
+"16_21": [
+"khufu",
+"You will have it. And keep writing. Kings are easy to forget. Good stories are not.",
+"Ты это получишь. И продолжай писать. Царей легко забыть. Хорошие истории нет."
+],
+"16_22": [
+"pierre",
+"Lucia, come here, quickly! It is papyrus! It has been under the sand for four and a half thousand years!",
+"Лусия, сюда, быстрее! Это папирус! Он пролежал под песком четыре с половиной тысячи лет!"
+],
+"16_23": [
+"lucia",
+"It is not about gods or battles. It is somebody's diary! Can you read it to us?",
+"Это не про богов и не про битвы. Это чей-то дневник! Прочитаешь нам?"
+],
+"16_24": [
+"pierre",
+"Incredible! And where did they sleep before they came to the pyramid?",
+"Невероятно! А где они ночевали перед тем, как пришли к пирамиде?"
+],
+"16_q12": [
+"hero",
+"They spent the night at the lake of Khufu.",
+"Они провели ночь у озера Хуфу."
+],
+"16_24h": [
+"lucia",
+"Look at the second day in the text. Where did they spend the night?",
+"Посмотри в тексте на второй день. Где они провели ночь?"
+],
+"16_25": [
+"lucia",
+"The king left a mountain of stone. But only this diary tells us how it was built. And what will you write about today? Maybe somebody will find it in four thousand years!",
+"Царь оставил каменную гору. Но только этот дневник рассказывает, как её строили. А что ты напишешь про сегодня? Вдруг это найдут через четыре тысячи лет!"
+],
+"16_q13": [
+"hero",
+"Today I learned new words and helped to build a pyramid.",
+"Сегодня я выучила новые слова и помогла строить пирамиду."
+],
+"16_25h": [
+"lucia",
+"Write a little more. What did you do today?",
+"Напиши чуть больше. Что ты сегодня делала?"
+],
+"16_26": [
+"lucia",
+"I love it! We have a lot of work now. In Spanish we say: ¡Manos a la obra!",
+"Мне нравится! Теперь у нас много работы. По-испански говорят: ¡Manos a la obra!"
+],
+"16_q14": [
+"spanish",
+"¡Manos a la obra!",
+"За дело!"
+],
+"16_w1": [
+"hero",
+"a diary",
+"дневник"
+],
+"16_w2": [
+"hero",
+"to weigh",
+"весить"
+],
+"16_w3": [
+"hero",
+"level",
+"ровный"
+],
+"16_w4": [
+"hero",
+"it is getting dark",
+"темнеет"
+],
+"16_w5": [
+"hero",
+"the biggest I have ever seen",
+"самое большое, что я видела"
+]
+}

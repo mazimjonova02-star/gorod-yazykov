@@ -1,0 +1,302 @@
+{
+"17_1": [
+"holmes",
+"Come in, Kit. I have a client, and he is hiding something from me, or perhaps from himself. Look at him carefully. Do not ask him anything yet.",
+"Входи, Кит. У меня клиент, и он что-то скрывает от меня, а может, и от себя. Посмотри на него внимательно. Пока ни о чём не спрашивай."
+],
+"17_2": [
+"holmes",
+"Very good. You see, but do you understand? There is ink on his right sleeve. So what has he been doing?",
+"Очень хорошо. Ты видишь, но понимаешь ли? На правом рукаве чернила. Значит, что он делал?"
+],
+"17_q1": [
+"hero",
+"He must write a lot, because there is ink on his sleeve.",
+"Он, должно быть, много пишет, потому что на рукаве чернила."
+],
+"17_2h": [
+"holmes",
+"Use your head! There is ink on his sleeve. What do people do with ink?",
+"Думай головой! На рукаве чернила. Что люди делают с чернилами?"
+],
+"17_3": [
+"holmes",
+"Exactly. We say \"he must\", because we are almost sure. And that coin on his chain comes from China. What does it tell us?",
+"Именно. Мы говорим «he must», потому что почти уверены. А монета на цепочке из Китая. О чём это говорит?"
+],
+"17_q2": [
+"hero",
+"He must have been to China, or somebody gave him the coin.",
+"Он, должно быть, был в Китае, или кто-то подарил ему монету."
+],
+"17_3h": [
+"holmes",
+"It is a Chinese coin. Where did he get it? Give me your best idea.",
+"Это китайская монета. Где он её взял? Скажи лучшую догадку."
+],
+"17_4": [
+"wilson",
+"That is amazing! Yes, I was in China. And yes, I write all day! But I will tell you a strange story.",
+"Поразительно! Да, я был в Китае. И да, я пишу весь день! Но я расскажу вам странную историю."
+],
+"17_5": [
+"wilson",
+"I have a small shop. Two months ago my new assistant, Vincent, showed me a newspaper. There was a club for men with red hair! They paid me four pounds a week.",
+"У меня маленькая лавка. Два месяца назад мой новый помощник Винсент показал мне газету. Там был клуб для рыжих мужчин! Мне платили четыре фунта в неделю."
+],
+"17_6": [
+"wilson",
+"I only had to sit in their office from ten to two and copy a big book, word by word. But this morning the door was locked, and the club was gone!",
+"Я должен был только сидеть у них в конторе с десяти до двух и переписывать толстую книгу, слово за словом. А сегодня утром дверь заперта, и клуба нет!"
+],
+"17_7": [
+"watson",
+"Ha, ha! Good money for red hair! Holmes, this must be a joke.",
+"Ха-ха! Хорошие деньги за рыжие волосы! Холмс, это, должно быть, шутка."
+],
+"17_8": [
+"holmes",
+"It is not a joke, Watson. Kit, ask him about his assistant. What do you want to know?",
+"Это не шутка, Ватсон. Кит, спроси его про помощника. Что ты хочешь узнать?"
+],
+"17_q3": [
+"hero",
+"What does your assistant do when you are not at home?",
+"Что делает ваш помощник, когда вас нет дома?"
+],
+"17_8h": [
+"wilson",
+"I'm sorry, what do you want to know about Vincent?",
+"Простите, что вы хотите узнать про Винсента?"
+],
+"17_9": [
+"wilson",
+"Vincent? He is a good boy, and he works for half the money. But he is always in the cellar. He says he makes photographs there.",
+"Винсент? Хороший парень и работает за полцены. Но он вечно в подвале. Говорит, делает там фотографии."
+],
+"17_10": [
+"holmes",
+"In the cellar! For two months! Now think. Why would anybody pay a man to copy a book from ten to two?",
+"В подвале! Два месяца! Теперь думай. Зачем кому-то платить человеку, чтобы он переписывал книгу с десяти до двух?"
+],
+"17_q4": [
+"hero",
+"Maybe they wanted him to be out of his shop, because they needed the cellar.",
+"Может быть, они хотели, чтобы его не было в лавке, потому что им был нужен подвал."
+],
+"17_10h": [
+"holmes",
+"Where was Mr Wilson from ten to two? And where was he not?",
+"Где был мистер Уилсон с десяти до двух? А где его не было?"
+],
+"17_11": [
+"holmes",
+"Brilliant! Take your hat. We are going to look at that shop, and at Vincent's knees.",
+"Блестяще! Бери шляпу. Мы идём смотреть на эту лавку и на колени Винсента."
+],
+"17_12": [
+"holmes",
+"This is the place. Go and ask him the way to the river. While he is talking, look at his trousers.",
+"Вот это место. Подойди и спроси у него дорогу к реке. Пока он говорит, смотри на его брюки."
+],
+"17_q5": [
+"hero",
+"Excuse me, could you tell me how to get to the river, please?",
+"Извините, не могли бы вы сказать, как пройти к реке?"
+],
+"17_12h": [
+"clay",
+"What? I'm busy. What are you looking for?",
+"Что? Я занят. Что вы ищете?"
+],
+"17_13": [
+"clay",
+"The river? Take the third street on the right, and then the fourth street on the left. It is not far. Now go, I have work to do.",
+"К реке? Третья улица направо, потом четвёртая налево. Это недалеко. А теперь идите, у меня работа."
+],
+"17_14": [
+"holmes",
+"Well? A detective listens and looks at the same time. What did he say about the way?",
+"Ну? Сыщик слушает и смотрит одновременно. Что он сказал про дорогу?"
+],
+"17_q6": [
+"hero",
+"He said, take the third street on the right and then the fourth on the left.",
+"Он сказал: третья улица направо, а потом четвёртая налево."
+],
+"17_14h": [
+"holmes",
+"Not quite. Which street on the right? And which one on the left?",
+"Не совсем. Какая улица направо? А какая налево?"
+],
+"17_15": [
+"holmes",
+"Good memory! And his knees? What could that mean?",
+"Хорошая память! А его колени? Что это может значить?"
+],
+"17_q7": [
+"hero",
+"His knees are dirty, so he must be digging something in the cellar.",
+"У него грязные колени, значит, он, должно быть, что-то копает в подвале."
+],
+"17_15h": [
+"holmes",
+"His knees are dirty and wet. What can you do on your knees in a cellar?",
+"Колени грязные и мокрые. Что можно делать на коленях в подвале?"
+],
+"17_16": [
+"holmes",
+"Yes, a tunnel! But where does it go? Knock on the stones with my stick, and listen. Under a tunnel the sound is empty.",
+"Да, туннель! Но куда он ведёт? Постучи по камням моей тростью и слушай. Над туннелем звук пустой."
+],
+"17_17": [
+"holmes",
+"There are four neighbours here: a hat shop, a bakery, a school and a bank. Where is the tunnel going, and why are you sure?",
+"Здесь четыре соседа: шляпный магазин, пекарня, школа и банк. Куда идёт туннель и почему ты уверена?"
+],
+"17_q8": [
+"hero",
+"It can't be the school or the bakery. It must be the bank, because the sound is empty there.",
+"Это не может быть школа или пекарня. Это, должно быть, банк, потому что звук там пустой."
+],
+"17_17h": [
+"holmes",
+"Nobody digs for two months to steal bread. Which building is it, and why?",
+"Никто не копает два месяца ради хлеба. Какое это здание и почему?"
+],
+"17_18": [
+"holmes",
+"Today is Saturday. The bank is closed tomorrow. So they will come tonight.",
+"Сегодня суббота. Завтра банк закрыт. Значит, они придут сегодня ночью."
+],
+"17_19": [
+"merry",
+"This is the cellar of our bank. We have thirty thousand gold coins from France here. Nobody knows about them!",
+"Это подвал нашего банка. Здесь тридцать тысяч золотых монет из Франции. Никто о них не знает!"
+],
+"17_20": [
+"holmes",
+"Somebody does. We don't have much time. Kit, what should we do? Tell us your plan.",
+"Кто-то знает. Времени мало. Кит, что нам делать? Расскажи свой план."
+],
+"17_q9": [
+"hero",
+"We should turn off the light, hide behind the boxes and wait quietly.",
+"Нам нужно погасить свет, спрятаться за ящиками и тихо ждать."
+],
+"17_20h": [
+"holmes",
+"They must not see us or hear us. So what should we do?",
+"Они не должны нас увидеть или услышать. Так что нам делать?"
+],
+"17_21": [
+"watson",
+"It is so dark. I can only hear my heart. Wait! There is a light in the floor!",
+"Как темно. Слышу только своё сердце. Постойте! В полу свет!"
+],
+"17_22": [
+"clay",
+"It's all clear, Archie. Give me the bag. In one hour we will be rich!",
+"Всё чисто, Арчи. Давай мешок. Через час мы будем богаты!"
+],
+"17_23": [
+"holmes",
+"Now, Kit!",
+"Сейчас, Кит!"
+],
+"17_q10": [
+"hero",
+"Stop! Don't move! The police are here!",
+"Стоять! Не двигаться! Полиция здесь!"
+],
+"17_24": [
+"jones",
+"He is running! Keep the light on him!",
+"Он бежит! Держите на нём свет!"
+],
+"17_25": [
+"clay",
+"Take your hands off me! There is royal blood in my family. When you speak to me, always say \"sir\" and \"please\"!",
+"Уберите руки! В моей семье королевская кровь. Когда говорите со мной, всегда говорите «сэр» и «пожалуйста»!"
+],
+"17_q11": [
+"hero",
+"Would you please come with us to the police station, sir?",
+"Не могли бы вы, пожалуйста, пройти с нами в полицию, сэр?"
+],
+"17_25h": [
+"jones",
+"Ha! Let's be very polite. Ask him to come with us. Say \"sir\" and \"please\"!",
+"Ха! Будем очень вежливы. Попросите его пройти с нами. Скажите «сэр» и «пожалуйста»!"
+],
+"17_26": [
+"clay",
+"That is better. Thank you, miss.",
+"Вот так лучше. Благодарю, мисс."
+],
+"17_27": [
+"watson",
+"I am going to write this story, but I didn't understand everything. Write it down for me, Kit. Who did it, how, and why?",
+"Я собираюсь написать эту историю, но не всё понял. Запиши мне, Кит. Кто это сделал, как и зачем?"
+],
+"17_q12": [
+"hero",
+"Vincent paid Mr Wilson to stay in the office, because he was digging a tunnel to the bank.",
+"Винсент платил мистеру Уилсону, чтобы тот сидел в конторе, потому что копал туннель к банку."
+],
+"17_27h": [
+"watson",
+"I am still confused. What was he doing in the cellar, and what did he want to steal?",
+"Я всё ещё не понимаю. Что он делал в подвале и что хотел украсть?"
+],
+"17_28": [
+"holmes",
+"You have two good eyes, and you use them, Kit. That is very rare. Watson, how did your Spanish friend say it?",
+"У тебя два хороших глаза, Кит, и ты ими пользуешься. Это большая редкость. Ватсон, как говорил твой испанский друг?"
+],
+"17_29": [
+"watson",
+"He always said: ¡Caso cerrado!",
+"Он всегда говорил: ¡Caso cerrado!"
+],
+"17_q13": [
+"spanish",
+"¡Caso cerrado!",
+"Дело закрыто!"
+],
+"17_30": [
+"holmes",
+"Case closed! And I still have no idea who took my slippers.",
+"Дело закрыто! А кто взял мои тапки, я так и не знаю."
+],
+"17_w1": [
+"hero",
+"he must be tired",
+"он, должно быть, устал"
+],
+"17_w2": [
+"hero",
+"it can't be true",
+"это не может быть правдой"
+],
+"17_w3": [
+"hero",
+"a cellar",
+"подвал"
+],
+"17_w4": [
+"hero",
+"an assistant",
+"помощник"
+],
+"17_w5": [
+"hero",
+"a tunnel",
+"туннель"
+],
+"17_w6": [
+"hero",
+"ink",
+"чернила"
+]
+}
