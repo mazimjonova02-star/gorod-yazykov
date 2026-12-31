@@ -1,0 +1,282 @@
+{
+"20_1": [
+"cmdr",
+"Sit down, please, Miss Ellie. Last week you finished our newspaper crossword in ten minutes. We are looking for people like you. Tell me, what are you good at?",
+"Садитесь, мисс Элли. На прошлой неделе вы решили кроссворд в нашей газете за десять минут. Мы ищем таких, как вы. Скажите, в чём вы сильны?"
+],
+"20_q1": [
+"hero",
+"I am good at languages and puzzles, and I never give up.",
+"Я сильна в языках и головоломках, и я никогда не сдаюсь."
+],
+"20_1h": [
+"cmdr",
+"Don't be shy. What are you good at? I need a full answer.",
+"Не стесняйтесь. Что у вас хорошо получается? Мне нужен полный ответ."
+],
+"20_2": [
+"cmdr",
+"Good. This work is very secret. You will not be allowed to talk about it, even to your family. Imagine that your mother asks about your job. What would you tell her?",
+"Хорошо. Эта работа очень секретная. О ней нельзя говорить даже семье. Представьте, что мама спрашивает про вашу работу. Что бы вы ей сказали?"
+],
+"20_q2": [
+"hero",
+"I would tell her that I work in a boring office.",
+"Я бы сказала ей, что работаю в скучном офисе."
+],
+"20_2h": [
+"cmdr",
+"No, no. Your mother is asking you right now! What would you tell her?",
+"Нет-нет. Мама спрашивает вас прямо сейчас! Что бы вы ей сказали?"
+],
+"20_3": [
+"cmdr",
+"Very good. Sign here. If anybody asks, you know nothing.",
+"Отлично. Подпишите здесь. Если кто-то спросит, вы ничего не знаете."
+],
+"20_4": [
+"rose",
+"You must be Ellie! I'm Rose. Welcome to the strangest place in England. The house is full of professors, and one of them rides his bicycle in a gas mask!",
+"Ты, наверное, Элли! Я Роуз. Добро пожаловать в самое странное место Англии. В доме полно профессоров, и один из них ездит на велосипеде в противогазе!"
+],
+"20_5": [
+"rose",
+"My Spanish friend always asks what we do here. I just smile and say: es un secreto. It's a secret! Your turn.",
+"Моя испанская подруга вечно спрашивает, что мы тут делаем. А я улыбаюсь и говорю: es un secreto. Это секрет! Теперь ты."
+],
+"20_q3": [
+"spanish",
+"Es un secreto.",
+"Это секрет."
+],
+"20_6": [
+"turing",
+"Hello. I'm Alan. This is Enigma, the enemy's machine. When you press a key, a different letter lights up. And every midnight, all the settings are changed.",
+"Здравствуйте. Я Алан. Это «Энигма», машина врага. Когда нажимаешь клавишу, загорается другая буква. И каждую полночь все настройки меняют."
+],
+"20_7": [
+"joan",
+"I'm Joan. Before we begin, I must be sure that you understood. How does the machine work?",
+"Я Джоан. Прежде чем начать, я должна убедиться, что вы поняли. Как работает машина?"
+],
+"20_q4": [
+"hero",
+"When you press a key, a different letter lights up, and the settings are changed every night.",
+"Когда нажимаешь клавишу, загорается другая буква, а настройки меняют каждую ночь."
+],
+"20_7h": [
+"joan",
+"Try to explain it step by step. What happens when you press a key? And what happens at midnight?",
+"Попробуйте объяснить по шагам. Что происходит, когда нажимаешь клавишу? А что в полночь?"
+],
+"20_8": [
+"joan",
+"Exactly. We found yesterday's settings. Listen, and turn the wheels. K for king, T for tea, R for rain.",
+"Именно. Мы нашли вчерашние настройки. Слушайте и поворачивайте колёса. K, как king, T, как tea, R, как rain."
+],
+"20_9": [
+"joan",
+"Good. Now the next one. B for bridge, E for egg, W for water.",
+"Хорошо. Теперь следующая. B, как bridge, E, как egg, W, как water."
+],
+"20_10": [
+"turing",
+"It works, but only for yesterday. The number of possible settings has twenty-one digits. If we checked one every second, how long would it take?",
+"Работает, но только для вчерашнего дня. Число возможных настроек состоит из двадцати одной цифры. Если бы мы проверяли по одной в секунду, сколько бы это заняло?"
+],
+"20_q5": [
+"hero",
+"If we checked them one by one, it would take millions of years.",
+"Если бы мы проверяли их по одной, это заняло бы миллионы лет."
+],
+"20_10h": [
+"turing",
+"Just guess. If we checked them one by one, it would take…",
+"Просто предположите. Если бы мы проверяли их по одной, это заняло бы…"
+],
+"20_11": [
+"joan",
+"Look at these messages. They come every morning at six o'clock, and they always have the same shape. What could they be about?",
+"Посмотрите на эти сообщения. Они приходят каждое утро в шесть часов, и у них всегда одинаковая форма. О чём они могут быть?"
+],
+"20_q6": [
+"hero",
+"They might be about the weather, because they come every morning.",
+"Они могут быть о погоде, потому что приходят каждое утро."
+],
+"20_11h": [
+"joan",
+"Think. What do people talk about every morning at the same time? They might be about…",
+"Подумайте. О чём говорят каждое утро в одно и то же время? Они могут быть о…"
+],
+"20_12": [
+"turing",
+"The weather! Of course! And here is their mistake. In Enigma, a letter can never become itself. So slide the word along the message, and find the place where no letter matches.",
+"Погода! Конечно! И вот их ошибка. В «Энигме» буква никогда не превращается сама в себя. Так что двигайте слово вдоль сообщения и найдите место, где ни одна буква не совпадает."
+],
+"20_13": [
+"turing",
+"Brilliant! Now my big machine can do the rest. But it needs people, and we haven't got enough. The commander has said no three times.",
+"Блестяще! Теперь остальное сделает моя большая машина. Но ей нужны люди, а их не хватает. Начальник отказал уже три раза."
+],
+"20_14": [
+"joan",
+"Then let's write to the Prime Minister himself! Ellie, you are good with words. Explain what we need, and why it is urgent.",
+"Тогда напишем самому премьер-министру! Элли, ты умеешь обращаться со словами. Объясни, что нам нужно и почему это срочно."
+],
+"20_q7": [
+"hero",
+"Dear Prime Minister, we need more people for our machines, because ships are being lost every week. Please help us.",
+"Уважаемый премьер-министр, нам нужно больше людей для наших машин, потому что каждую неделю гибнут корабли. Пожалуйста, помогите нам."
+],
+"20_14h": [
+"joan",
+"Say a little more. What do we need? And why can't we wait?",
+"Скажи чуть больше. Что нам нужно? И почему мы не можем ждать?"
+],
+"20_15": [
+"cmdr",
+"I have a note from the Prime Minister. It says: Action this day! Make sure they have all they want. Who wrote to him? Well, never mind. You are getting your people.",
+"У меня записка от премьер-министра. В ней сказано: сделать сегодня же! Дать им всё, что они хотят. Кто ему написал? Впрочем, неважно. Вы получите своих людей."
+],
+"20_16": [
+"joan",
+"The machine has stopped! That means it has found the settings! Listen. Thirty ships are carrying food to England, and submarines are waiting for them.",
+"Машина остановилась! Значит, она нашла настройки! Слушайте. Тридцать кораблей везут еду в Англию, и их поджидают подводные лодки."
+],
+"20_17": [
+"joan",
+"First message. Three submarines are waiting south of the ice. Go north!",
+"Первое сообщение. Три подводные лодки ждут южнее льдов. Идите на север!"
+],
+"20_18": [
+"joan",
+"Second message. They have moved north during the night. The south is free.",
+"Второе сообщение. За ночь они перешли на север. Юг свободен."
+],
+"20_19": [
+"joan",
+"Third message. One group is in the north, and the other one is in the south. Stay in the middle!",
+"Третье сообщение. Одна группа на севере, другая на юге. Держитесь посередине!"
+],
+"20_20": [
+"turing",
+"All thirty ships are safe. Two thousand sailors are going home, and they will never know why. What would have happened if we hadn't read those messages?",
+"Все тридцать кораблей целы. Две тысячи моряков возвращаются домой и никогда не узнают почему. Что было бы, если бы мы не прочитали те сообщения?"
+],
+"20_q8": [
+"hero",
+"If we hadn't read them, the ships would have been lost.",
+"Если бы мы их не прочитали, корабли погибли бы."
+],
+"20_20h": [
+"turing",
+"Imagine it. If we hadn't read the messages, the ships would have…",
+"Представьте. Если бы мы не прочитали сообщения, корабли бы…"
+],
+"20_21": [
+"turing",
+"They'll never thank you, Ellie. Is there anything you wish you could do?",
+"Они никогда не скажут вам спасибо, Элли. Есть что-то, о чём вы жалеете?"
+],
+"20_q9": [
+"hero",
+"I wish I could tell my family, but I promised to keep the secret.",
+"Жаль, что я не могу рассказать семье, но я обещала хранить тайну."
+],
+"20_21h": [
+"turing",
+"I have a list too. Finish the sentence. I wish I could…",
+"У меня тоже есть список. Закончите фразу. Жаль, что я не могу…"
+],
+"20_22": [
+"kid",
+"Grandma, they say on television that there was a secret house in the war, and it was full of codebreakers! What did you do in the war?",
+"Бабушка, по телевизору говорят, что в войну был секретный дом, и в нём было полно взломщиков кодов! А ты что делала в войну?"
+],
+"20_23": [
+"old",
+"Oh, I worked in a boring office, darling. Well. Thirty years have passed. I think I am allowed to tell you now.",
+"О, я работала в скучном офисе, солнышко. Хотя… Тридцать лет прошло. Думаю, теперь мне можно рассказать."
+],
+"20_q10": [
+"hero",
+"I was a codebreaker. We used to read the enemy's secret messages, and we saved many ships.",
+"Я была взломщицей кодов. Мы читали секретные сообщения врага и спасли много кораблей."
+],
+"20_23h": [
+"kid",
+"Really? Tell me more! What was your job, and what did you do there?",
+"Правда? Расскажи ещё! Кем ты работала и что там делала?"
+],
+"20_24": [
+"kid",
+"You? My grandma? Wow! But I don't understand one thing. Why did you keep the secret for so long?",
+"Ты? Моя бабушка? Вот это да! Но я одного не понимаю. Почему ты так долго хранила тайну?"
+],
+"20_q11": [
+"hero",
+"Because I had made a promise, and a secret can save lives.",
+"Потому что я дала обещание, а тайна может спасать жизни."
+],
+"20_24h": [
+"kid",
+"But why? I can't keep a secret for one hour! What was the reason?",
+"Но почему? Я и часа не могу хранить секрет! В чём была причина?"
+],
+"20_25": [
+"kid",
+"Is it always right to keep a secret? What do you think, Grandma?",
+"А хранить тайну всегда правильно? Как ты думаешь, бабушка?"
+],
+"20_q12": [
+"hero",
+"Not always. If somebody is in danger, you should tell the truth.",
+"Не всегда. Если кто-то в опасности, нужно сказать правду."
+],
+"20_25h": [
+"kid",
+"Yes or no? And why? I want to hear what you really think.",
+"Да или нет? И почему? Я хочу услышать, что ты правда думаешь."
+],
+"20_26": [
+"kid",
+"You are the best spy in the world, Grandma! Can I tell everybody at school? Please!",
+"Ты лучший шпион на свете, бабушка! Можно я расскажу всем в школе? Пожалуйста!"
+],
+"20_w1": [
+"word",
+"the settings",
+"настройки"
+],
+"20_w2": [
+"word",
+"a crossword",
+"кроссворд"
+],
+"20_w3": [
+"word",
+"the enemy",
+"враг"
+],
+"20_w4": [
+"word",
+"a submarine",
+"подводная лодка"
+],
+"20_w5": [
+"word",
+"urgent",
+"срочно"
+],
+"20_w6": [
+"word",
+"a codebreaker",
+"взломщик кодов"
+],
+"20_w7": [
+"word",
+"to be allowed to",
+"иметь разрешение"
+]
+}

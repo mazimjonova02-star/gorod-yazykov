@@ -37,6 +37,10 @@ import {createLevel15} from './level15.js';
 import {createLevel14} from './level14.js';
 import {createLevel13} from './level13.js';
 //NEWIMPORTS
+import J20 from './lines20.json';
+import {createLevel20} from './level20.js';
+import J19 from './lines19.json';
+import {createLevel19} from './level19.js';
 import J18 from './lines18.json';
 import {createLevel18} from './level18.js';
 import J17 from './lines17.json';
@@ -48,7 +52,7 @@ import {createMap} from './map.js';
 import {load,finish,setMid,readLink} from './save.js';
 import {createEars} from './ears.js';
 import {norm,like} from './match.js';
-const L={/*NEWL*/...J18,...J17,...J16,...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L10,...L11,...L12,...L13,...L14,...L15,...L16,...L9};let game=null;
+const L={/*NEWL*/...J20,...J19,...J18,...J17,...J16,...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L10,...L11,...L12,...L13,...L14,...L15,...L16,...L9};let game=null;
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -217,6 +221,8 @@ function letter(){const b=$('letter');b.className='on';const T=[['Dear pilot!','
  $('lHear').onclick=e=>{e.currentTarget.blur();audio.say('let',L.let)};$('lTr').onclick=e=>{e.currentTarget.blur();b.classList.toggle('tr')};b.onclick=e=>{if(b.classList.contains('mini')&&e.target.tagName!=='BUTTON')b.classList.remove('mini')};
  return new Promise(ok=>{$('lGo').onclick=e=>{e.stopPropagation();e.currentTarget.blur();b.classList.add('mini');audio.hush();ok()}})}
 const LV={/*NEWLV*/
+ 20:{make:createLevel20,keys:"Стрелки или WASD: ходить, крутить, рулить<br>Shift быстрее<br>",bloom:0.2,expo:1.03,title:"Тайна<br>раскрыта",words:"Твои новые слова: I'm good at, a crossword, to be allowed to, the settings, the enemy, step by step, it would take, they might be, urgent, a submarine, if we hadn't read them, I wish I could, a codebreaker, to keep a secret, a promise. И одно испанское: es un secreto."},
+ 19:{make:createLevel19,keys:"WASD или стрелки: ходить, двигать<br>Shift быстрее<br>",bloom:0.3,expo:1.03,title:"Он<br>живой!",words:"Твои новые слова: if it weren't raining, a challenge, he used to, frightened, I have been trying, lightning, to create, a creature, lonely, if they had been kind, the real monster, the author, I wrote it myself, it makes you think. И одно испанское: ¡qué miedo!"},
  18:{make:createLevel18,keys:"WASD или стрелки: грести, красться, ходить<br>Shift быстрее<br>",bloom:0.22,expo:1.03,title:"Да здравствует<br>царица",words:"Твои новые слова: harbour, are you sure, could you, I'm afraid you can't, present, surprise, tell him that, throne, favour, offer, if you help me I will, advice, calm down, together, rule, it says that, he told me that, adviser, promise. И одно испанское: ¡viva la reina!"},
  17:{make:createLevel17,keys:"WASD или стрелки: ходить, водить лупу и фонарь<br>Shift быстрее<br>",bloom:0.2,expo:1.03,title:"Дело<br>закрыто",words:"Твои новые слова: must be, might be, can't be, ink, sleeve, chain, assistant, cellar, tunnel, knees, dig, on the right, on the left, empty, neighbour, bank, we should, hide, steal, polite. И одно испанское: ¡caso cerrado!"},
  16:{make:createLevel16,keys:"WASD или стрелки: ходить, грузить, рулить<br>Shift быстрее<br>",bloom:0.14,expo:1.03,title:"Каменная<br>гора",words:"Твои новые слова: diary, explain, carefully, weigh, broken, level, watch out, almost there, it is getting dark, I have ever seen, we had to, count, truth, remember, I would like, spend the night. И одно испанское: ¡manos a la obra!"},
