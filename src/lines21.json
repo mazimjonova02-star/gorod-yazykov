@@ -1,0 +1,287 @@
+{
+"21_1": [
+"boss",
+"Clara! The biggest fair in the world opens tonight, and two geniuses are fighting about electricity. You are my best reporter. First, read this leaflet. It came from Mr Edison's company.",
+"Клара! Сегодня вечером открывается самая большая выставка в мире, а два гения воюют из-за электричества. Ты мой лучший репортёр. Сначала прочти эту листовку. Она от компании мистера Эдисона."
+],
+"21_2": [
+"boss",
+"Clever, isn't it? Now think like a reporter. What does this leaflet want people to believe?",
+"Хитро, правда? А теперь думай как репортёр. В чём эта листовка хочет убедить людей?"
+],
+"21_q1": [
+"hero",
+"It wants people to believe that alternating current is dangerous.",
+"Она хочет убедить людей, что переменный ток опасен."
+],
+"21_2h": [
+"boss",
+"Read it again. It wants people to believe that…",
+"Прочти ещё раз. Она хочет убедить людей, что…"
+],
+"21_3": [
+"boss",
+"Exactly. Never trust only one side! Go and talk to both of them, and be polite.",
+"Именно. Никогда не верь только одной стороне! Иди и поговори с обоими, и будь вежливой."
+],
+"21_4": [
+"edison",
+"A reporter? You have three minutes. I invented this lamp after a thousand mistakes, so I have no time. What do you want to know?",
+"Репортёр? У вас три минуты. Я сделал эту лампу после тысячи ошибок, так что времени у меня нет. Что вы хотите знать?"
+],
+"21_q2": [
+"hero",
+"Could you explain why you are against alternating current?",
+"Не могли бы вы объяснить, почему вы против переменного тока?"
+],
+"21_4h": [
+"edison",
+"Speak up! Ask me politely, please. Could you explain why…",
+"Громче! Спросите меня вежливо, пожалуйста. Не могли бы вы объяснить, почему…"
+],
+"21_5": [
+"edison",
+"Because it kills! My direct current is calm, like a river. The only problem is that it can't travel more than a mile. So we need a power station in every part of the city.",
+"Потому что он убивает! Мой постоянный ток спокойный, как река. Единственная проблема в том, что он не проходит больше мили. Поэтому нам нужна электростанция в каждом районе города."
+],
+"21_6": [
+"edison",
+"What is wrong with that? Come on, tell me honestly.",
+"И что в этом плохого? Ну же, скажите честно."
+],
+"21_q3": [
+"hero",
+"The problem is that it would be very expensive to build so many stations.",
+"Проблема в том, что строить столько станций было бы очень дорого."
+],
+"21_6h": [
+"edison",
+"I am a businessman, too. Would it be cheap or expensive? Tell me the problem.",
+"Я ведь ещё и бизнесмен. Это было бы дёшево или дорого? Назовите проблему."
+],
+"21_7": [
+"tesla",
+"Come in, but don't touch anything! I worked for Mr Edison when I came to America. We couldn't agree, so I left. Now, watch!",
+"Входите, но ничего не трогайте! Я работал у мистера Эдисона, когда приехал в Америку. Мы не смогли договориться, и я ушёл. А теперь смотрите!"
+],
+"21_8": [
+"tesla",
+"My alternating current can travel hundreds of miles along a thin wire. You have heard both sides now. Compare them for me. What is the main difference?",
+"Мой переменный ток может пройти сотни миль по тонкому проводу. Теперь вы выслушали обе стороны. Сравните их. В чём главное отличие?"
+],
+"21_q4": [
+"hero",
+"Direct current is calmer, but alternating current can travel much further.",
+"Постоянный ток спокойнее, зато переменный может пройти гораздо дальше."
+],
+"21_8h": [
+"tesla",
+"Take your time. One of them is calmer, but the other one can…",
+"Не спешите. Один из них спокойнее, зато другой может…"
+],
+"21_9": [
+"tesla",
+"A fair answer. Now hold this lamp. There are no wires. Do you trust me?",
+"Честный ответ. Теперь возьмите эту лампу. Проводов нет. Вы мне доверяете?"
+],
+"21_10": [
+"west",
+"Miss Clara! I'm George Westinghouse. We offered a lower price than Mr Edison's friends, so the fair is ours. But four lines are not connected, and we open in one hour! Can you help?",
+"Мисс Клара! Я Джордж Вестингауз. Мы предложили цену ниже, чем друзья мистера Эдисона, так что выставка наша. Но четыре линии не подключены, а мы открываемся через час! Поможете?"
+],
+"21_q5": [
+"hero",
+"Of course. Could you tell me where I should start?",
+"Конечно. Не подскажете, с чего мне начать?"
+],
+"21_10h": [
+"west",
+"I can't hear you! Do you want to help? Ask me where to start.",
+"Не слышу! Вы хотите помочь? Спросите меня, откуда начать."
+],
+"21_11": [
+"west",
+"Take this cable. Start at the pole right next to the fountain.",
+"Возьмите этот кабель. Начните со столба прямо рядом с фонтаном."
+],
+"21_12": [
+"west",
+"Good! Now go to the pole in front of the palace, on the left-hand side of the stairs.",
+"Хорошо! Теперь идите к столбу перед дворцом, слева от лестницы."
+],
+"21_13": [
+"west",
+"Next, the pole behind the bridge, between the two trees.",
+"Дальше столб за мостом, между двумя деревьями."
+],
+"21_14": [
+"west",
+"And the last one is on the other side, opposite the big wheel.",
+"А последний на другой стороне, напротив большого колеса."
+],
+"21_15": [
+"west",
+"You did it! The boss of the electricians was away, and he will ask me what happened here. How did you do it? Explain it step by step.",
+"У вас получилось! Главного электрика не было, и он меня спросит, что тут произошло. Как вы это сделали? Объясните по шагам."
+],
+"21_q6": [
+"hero",
+"First, I started next to the fountain. Then I went to the palace, and finally I connected the pole opposite the wheel.",
+"Сначала я начала рядом с фонтаном. Потом пошла к дворцу и наконец подключила столб напротив колеса."
+],
+"21_15h": [
+"west",
+"Slowly, please. What did you do first, then, and finally?",
+"Помедленнее, пожалуйста. Что вы сделали сначала, потом и под конец?"
+],
+"21_16": [
+"edison",
+"Stop! Ladies and gentlemen, if they switch it on, this whole place will burn!",
+"Стойте! Дамы и господа, если они это включат, здесь всё сгорит!"
+],
+"21_17": [
+"vis",
+"Oh dear! Is he right? I have brought my children with me. Why should I stay?",
+"О боже! Он прав? Я ведь пришла с детьми. Почему я должна остаться?"
+],
+"21_q7": [
+"hero",
+"I understand why you are worried, but it is safe if people use it carefully.",
+"Я понимаю, почему вы волнуетесь, но это безопасно, если пользоваться осторожно."
+],
+"21_17h": [
+"vis",
+"I am still afraid! Please, calm me down. Is it safe?",
+"Мне всё ещё страшно! Пожалуйста, успокойте меня. Это безопасно?"
+],
+"21_18": [
+"edison",
+"Nice words! But fire is also useful, and it still burns houses. What do you say to that?",
+"Красивые слова! Но огонь тоже полезен и всё равно сжигает дома. Что вы на это скажете?"
+],
+"21_q8": [
+"hero",
+"That's a good point. However, we didn't stop using fire, we learned to control it.",
+"Это верное замечание. Однако мы не перестали пользоваться огнём, а научились им управлять."
+],
+"21_18h": [
+"edison",
+"You haven't answered me! Do you agree or not? Start with: that's a good point, however…",
+"Вы мне не ответили! Вы согласны или нет? Начните так: верное замечание, однако…"
+],
+"21_19": [
+"vis",
+"She is right! We are staying! Turn on the lights!",
+"Она права! Мы остаёмся! Включайте свет!"
+],
+"21_20": [
+"pres",
+"Then let us begin. Miss Clara, keep the power steady while I press the button. Not too low, and not too high!",
+"Тогда начнём. Мисс Клара, держите ровную мощность, пока я нажимаю кнопку. Не слишком мало и не слишком много!"
+],
+"21_21": [
+"vis",
+"Look down there! It is brighter than the stars! My husband is Spanish, and he would say: ¡Qué maravilla! What a wonder!",
+"Посмотрите вниз! Это ярче звёзд! Мой муж испанец, он сказал бы: ¡Qué maravilla! Какое чудо!"
+],
+"21_q9": [
+"spanish",
+"¡Qué maravilla!",
+"Какое чудо!"
+],
+"21_22": [
+"edison",
+"All right. I admit it is beautiful. But be honest with me, Miss Clara. In your opinion, who did more for the world, Tesla or me?",
+"Ладно. Признаю, это красиво. Но скажите честно, мисс Клара. По вашему мнению, кто сделал для мира больше, Тесла или я?"
+],
+"21_q10": [
+"hero",
+"In my opinion, you both did. You gave people the lamp, and he helped to bring light to every home.",
+"По-моему, вы оба. Вы дали людям лампу, а он помог принести свет в каждый дом."
+],
+"21_22h": [
+"edison",
+"Don't be afraid of me! In your opinion, who did more? And why?",
+"Не бойтесь меня! По вашему мнению, кто сделал больше? И почему?"
+],
+"21_23": [
+"boss",
+"What a night! The newspaper is waiting for your last lines. New technology: what are the advantages, and what are the disadvantages? Write what you think.",
+"Вот это ночь! Газета ждёт твоих последних строк. Новые технологии: какие у них плюсы и какие минусы? Напиши, что думаешь."
+],
+"21_q11": [
+"hero",
+"New technology has many advantages, because it makes life easier. On the other hand, it can be dangerous. In my opinion, we should use it carefully.",
+"У новых технологий много плюсов, потому что они делают жизнь легче. С другой стороны, они бывают опасны. По-моему, пользоваться ими нужно осторожно."
+],
+"21_23h": [
+"boss",
+"Too short for the front page! Give me one advantage, one disadvantage and your opinion.",
+"Для первой полосы коротковато! Дай один плюс, один минус и своё мнение."
+],
+"21_24": [
+"boss",
+"Perfect. One last question, just for me. Will people still read newspapers in a hundred years?",
+"Идеально. Последний вопрос, только для меня. Через сто лет люди ещё будут читать газеты?"
+],
+"21_q12": [
+"hero",
+"I think people will read the news in a different way, but they will always need the truth.",
+"Думаю, люди будут читать новости по-другому, но правда им будет нужна всегда."
+],
+"21_24h": [
+"boss",
+"Imagine the future! In a hundred years, people will…",
+"Представь будущее! Через сто лет люди будут…"
+],
+"21_25": [
+"boss",
+"The truth. I like that. Front page, Clara! Front page!",
+"Правда. Мне нравится. На первую полосу, Клара! На первую!"
+],
+"21_w1": [
+"word",
+"alternating current",
+"переменный ток"
+],
+"21_w2": [
+"word",
+"direct current",
+"постоянный ток"
+],
+"21_w3": [
+"word",
+"a power station",
+"электростанция"
+],
+"21_w4": [
+"word",
+"an advantage",
+"преимущество"
+],
+"21_w5": [
+"word",
+"a disadvantage",
+"недостаток"
+],
+"21_w6": [
+"word",
+"however",
+"однако"
+],
+"21_w7": [
+"word",
+"on the other hand",
+"с другой стороны"
+],
+"21_w8": [
+"word",
+"a wire",
+"провод"
+],
+"21_w9": [
+"word",
+"opposite",
+"напротив"
+]
+}
