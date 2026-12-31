@@ -1,0 +1,252 @@
+{
+"22_1": [
+"ward",
+"Thank you for coming so quickly, detective. Three men have disappeared from the safest prison in America. The lights went out at half past nine, and this morning their beds were not empty. That is the strange part. Start with cell number one hundred and thirty-eight.",
+"Спасибо, что так быстро приехали, детектив. Из самой надёжной тюрьмы Америки исчезли трое. Свет погасили в половине десятого, а утром их кровати не были пустыми. Вот что странно. Начните с камеры номер сто тридцать восемь."
+],
+"22_2": [
+"grd",
+"I check these beds every night! This morning I touched his shoulder, and his head fell on the floor! I almost died.",
+"Я проверяю эти кровати каждую ночь! Сегодня утром я тронул его за плечо, и его голова упала на пол! Я чуть не умер."
+],
+"22_3": [
+"grd",
+"Please, look at it yourself. What is it made of?",
+"Пожалуйста, посмотрите сами. Из чего она сделана?"
+],
+"22_q1": [
+"hero",
+"It is made of soap and paper, but the hair is real.",
+"Она сделана из мыла и бумаги, а волосы настоящие."
+],
+"22_3h": [
+"grd",
+"I can't touch it again! Tell me what you see. It is made of…",
+"Я её больше не трону! Скажите, что видите. Она сделана из…"
+],
+"22_4": [
+"ward",
+"A fake head! And they dug through a concrete wall with spoons. But a guard walks here all night. Why didn't he hear anything?",
+"Фальшивая голова! И они прокопали бетонную стену ложками. Но здесь всю ночь ходит охранник. Почему он ничего не услышал?"
+],
+"22_5": [
+"grd",
+"Well, every evening there is one hour of music. One of them used to play the accordion. Very badly, and very loudly.",
+"Ну, каждый вечер есть час музыки. Один из них играл на аккордеоне. Очень плохо и очень громко."
+],
+"22_6": [
+"ward",
+"Interesting. So, detective, when did they do the work?",
+"Интересно. Итак, детектив, когда же они работали?"
+],
+"22_q2": [
+"hero",
+"They must have worked during the music hour, because it was very noisy.",
+"Они, должно быть, работали во время часа музыки, потому что было очень шумно."
+],
+"22_6h": [
+"ward",
+"Put the facts together. They must have worked during…",
+"Сложите факты вместе. Они, должно быть, работали во время…"
+],
+"22_7": [
+"allen",
+"All right, I will talk. I'm Allen. I was in the next cell, and I helped them. But that night my hole was too small, and they left without me. Ask me anything.",
+"Ладно, я расскажу. Я Аллен. Я сидел в соседней камере и помогал им. Но в ту ночь моя дыра оказалась слишком мала, и они ушли без меня. Спрашивайте что угодно."
+],
+"22_q3": [
+"hero",
+"How long did it take you to prepare everything?",
+"Сколько времени у вас ушло, чтобы всё подготовить?"
+],
+"22_7h": [
+"allen",
+"I'm waiting for your question. Do you want to know how long it took?",
+"Я жду вашего вопроса. Хотите знать, сколько это заняло?"
+],
+"22_8": [
+"allen",
+"About six months. Then, at night, Frank and the two brothers climbed thirty feet up the pipes and came out on the roof. Then they had to run, because the light never stops moving.",
+"Около полугода. А потом, ночью, Фрэнк и два брата поднялись на тридцать футов по трубам и вышли на крышу. Дальше надо было бежать, ведь прожектор не останавливается ни на секунду."
+],
+"22_9": [
+"frank",
+"Stay low. Hide behind the boxes, and wait for the light to pass.",
+"Пригнитесь. Прячьтесь за коробами и ждите, пока луч пройдёт."
+],
+"22_10": [
+"allen",
+"They slid down the bakery chimney, climbed the fence, and reached the water. I only had time to whisper: ¡Buena suerte! That is good luck in Spanish. My grandmother always said it.",
+"Они съехали по трубе пекарни, перелезли через забор и добрались до воды. Я успел только прошептать: ¡Buena suerte! Это «удачи» по-испански. Так всегда говорила моя бабушка."
+],
+"22_q4": [
+"spanish",
+"¡Buena suerte!",
+"Удачи!"
+],
+"22_11": [
+"allen",
+"You want to know where they were going? Look at the map. It wasn't the city in the south, and it wasn't the big bridge in the west. They chose the largest island, north of here.",
+"Хотите знать, куда они плыли? Смотрите на карту. Не город на юге и не большой мост на западе. Они выбрали самый большой остров, к северу отсюда."
+],
+"22_12": [
+"ward",
+"A boat? In my prison? How was it made? I need it step by step for my report.",
+"Лодка? В моей тюрьме? Как её сделали? Мне для отчёта нужно по шагам."
+],
+"22_q5": [
+"hero",
+"First, more than fifty raincoats were stolen. Then they were sewn together, and finally the raft was filled with air.",
+"Сначала украли больше пятидесяти плащей. Потом их сшили вместе и наконец плот наполнили воздухом."
+],
+"22_12h": [
+"ward",
+"Slower, please, I am writing. First, the raincoats were stolen. Then…",
+"Помедленнее, я записываю. Сначала украли плащи. Потом…"
+],
+"22_13": [
+"frank",
+"One left, one right. Don't stop, and keep looking at the lights on the island. The water is freezing.",
+"Раз слева, раз справа. Не останавливайтесь и смотрите на огни острова. Вода ледяная."
+],
+"22_14": [
+"ward",
+"We have found a paddle near that island, and a small packet of family letters in the water. No boat, and no bodies. In your view, what happened to them?",
+"Мы нашли весло у того острова и маленький пакет с семейными письмами в воде. Ни лодки, ни тел. Что, по-вашему, с ними случилось?"
+],
+"22_q6": [
+"hero",
+"They might have drowned, because the water was freezing and the current was strong.",
+"Они могли утонуть, потому что вода была ледяная, а течение сильное."
+],
+"22_14h": [
+"ward",
+"I know that nobody can be sure. Use your imagination. They might have…",
+"Я знаю, что никто не может быть уверен. Включите воображение. Они могли…"
+],
+"22_15a": [
+"ward",
+"Drowned? Maybe. But then why did the sea give us their letters, and never their bodies?",
+"Утонули? Может быть. Но почему тогда море вернуло нам письма, а тела так и не вернуло?"
+],
+"22_15b": [
+"ward",
+"Survived? Hmm. But their plan was to steal a car and clothes, and nobody reported a stolen car that night.",
+"Выжили? Хм. Но по плану они собирались украсть машину и одежду, а в ту ночь никто не заявлял об угоне."
+],
+"22_q7": [
+"hero",
+"You may be right, but there is not enough evidence to be sure.",
+"Возможно, вы правы, но доказательств недостаточно, чтобы быть уверенными."
+],
+"22_15h": [
+"ward",
+"Do you agree with me or not? Is there enough evidence?",
+"Вы со мной согласны или нет? Доказательств достаточно?"
+],
+"22_16": [
+"call",
+"Hello, is that the police? My name is Perry. That's P, E, double R, Y. I live by the bay. I saw a small light on the water at a quarter past eleven.",
+"Алло, это полиция? Моя фамилия Перри. П, Е, две Р, И. Я живу у залива. Я видела маленький огонёк на воде в четверть двенадцатого."
+],
+"22_q8": [
+"hero",
+"Name: Perry. Time: a quarter past eleven.",
+"Имя: Перри. Время: четверть двенадцатого."
+],
+"22_16h": [
+"call",
+"Did you write it down? P, E, double R, Y. A quarter past eleven.",
+"Вы записали? П, Е, две Р, И. Четверть двенадцатого."
+],
+"22_17": [
+"ward",
+"Now finish the report, please. What do we know, what don't we know, and what do you think?",
+"А теперь закончите отчёт, пожалуйста. Что мы знаем, чего не знаем и что вы думаете?"
+],
+"22_q9": [
+"hero",
+"We know that three men left the island on a raft. However, we don't know if they reached the land. In my opinion, they had a small chance.",
+"Мы знаем, что трое покинули остров на плоту. Однако мы не знаем, добрались ли они до берега. По-моему, у них был маленький шанс."
+],
+"22_17h": [
+"ward",
+"I need three things. We know that… We don't know if… In my opinion…",
+"Мне нужны три вещи. Мы знаем, что… Мы не знаем… По-моему…"
+],
+"22_18": [
+"offic",
+"Madam? You worked on this case fifty years ago, didn't you? We have received a letter. You have to see this.",
+"Мэм? Вы ведь работали над этим делом пятьдесят лет назад? Мы получили письмо. Вы должны это увидеть."
+],
+"22_19": [
+"offic",
+"Our experts have studied the handwriting, but the result was not clear. Do you believe it?",
+"Наши эксперты изучили почерк, но результат неясный. Вы этому верите?"
+],
+"22_q10": [
+"hero",
+"I am not sure. It might be true, but anybody could have written it.",
+"Я не уверена. Это может быть правдой, но написать такое мог кто угодно."
+],
+"22_19h": [
+"offic",
+"Fifty years, and still no answer! What do you feel? Could it be real?",
+"Пятьдесят лет, и всё ещё нет ответа! Что вы чувствуете? Может ли оно быть настоящим?"
+],
+"22_20": [
+"offic",
+"So the case is still open. Do you know what I like about it? Everybody has a theory, and nobody has the truth.",
+"Значит, дело всё ещё открыто. Знаете, что мне в нём нравится? У каждого есть теория, и ни у кого нет правды."
+],
+"22_w1": [
+"word",
+"to disappear",
+"исчезнуть"
+],
+"22_w2": [
+"word",
+"a fake head",
+"фальшивая голова"
+],
+"22_w3": [
+"word",
+"a spoon",
+"ложка"
+],
+"22_w4": [
+"word",
+"an air vent",
+"вентиляция"
+],
+"22_w5": [
+"word",
+"an accordion",
+"аккордеон"
+],
+"22_w6": [
+"word",
+"a raft",
+"плот"
+],
+"22_w7": [
+"word",
+"freezing",
+"ледяной"
+],
+"22_w8": [
+"word",
+"evidence",
+"доказательства"
+],
+"22_w9": [
+"word",
+"to drown",
+"утонуть"
+],
+"22_w10": [
+"word",
+"to survive",
+"выжить"
+]
+}

@@ -37,6 +37,8 @@ import {createLevel15} from './level15.js';
 import {createLevel14} from './level14.js';
 import {createLevel13} from './level13.js';
 //NEWIMPORTS
+import J22 from './lines22.json';
+import {createLevel22} from './level22.js';
 import J21 from './lines21.json';
 import {createLevel21} from './level21.js';
 import J20 from './lines20.json';
@@ -54,7 +56,7 @@ import {createMap} from './map.js';
 import {load,finish,setMid,readLink} from './save.js';
 import {createEars} from './ears.js';
 import {norm,like} from './match.js';
-const L={/*NEWL*/...J21,...J20,...J19,...J18,...J17,...J16,...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L10,...L11,...L12,...L13,...L14,...L15,...L16,...L9};let game=null;
+const L={/*NEWL*/...J22,...J21,...J20,...J19,...J18,...J17,...J16,...L1,...L2,...L3,...L4,...L5,...L6,...L7,...L8,...L10,...L11,...L12,...L13,...L14,...L15,...L16,...L9};let game=null;
 const $=i=>document.getElementById(i), R=Math.random, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=T.MathUtils.clamp, lerp=T.MathUtils.lerp;
 const touch=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -223,6 +225,7 @@ function letter(){const b=$('letter');b.className='on';const T=[['Dear pilot!','
  $('lHear').onclick=e=>{e.currentTarget.blur();audio.say('let',L.let)};$('lTr').onclick=e=>{e.currentTarget.blur();b.classList.toggle('tr')};b.onclick=e=>{if(b.classList.contains('mini')&&e.target.tagName!=='BUTTON')b.classList.remove('mini')};
  return new Promise(ok=>{$('lGo').onclick=e=>{e.stopPropagation();e.currentTarget.blur();b.classList.add('mini');audio.hush();ok()}})}
 const LV={/*NEWLV*/
+ 22:{make:createLevel22,keys:"WASD или стрелки: ходить, искать, грести<br>Shift быстрее<br>",bloom:0.24,expo:1.03,title:"Дело<br>не закрыто",words:"Твои новые слова: to disappear, it is made of, a spoon, an air vent, they must have worked, how long did it take, were stolen, were sewn together, a raft, freezing, they might have drowned, to survive, evidence, a quarter past eleven, we don't know if. И одно испанское: ¡buena suerte!"},
  21:{make:createLevel21,keys:"WASD или стрелки: ходить, держать стрелку<br>Shift быстрее<br>",bloom:0.32,expo:1.03,title:"Город<br>из света",words:"Твои новые слова: it wants people to believe, could you explain why, alternating current, direct current, the problem is that, a power station, much further, a wire, next to, in front of, behind, between, opposite, that's a good point, however, in my opinion, an advantage, a disadvantage, on the other hand. И одно испанское: ¡qué maravilla!"},
  20:{make:createLevel20,keys:"Стрелки или WASD: ходить, крутить, рулить<br>Shift быстрее<br>",bloom:0.2,expo:1.03,title:"Тайна<br>раскрыта",words:"Твои новые слова: I'm good at, a crossword, to be allowed to, the settings, the enemy, step by step, it would take, they might be, urgent, a submarine, if we hadn't read them, I wish I could, a codebreaker, to keep a secret, a promise. И одно испанское: es un secreto."},
  19:{make:createLevel19,keys:"WASD или стрелки: ходить, двигать<br>Shift быстрее<br>",bloom:0.3,expo:1.03,title:"Он<br>живой!",words:"Твои новые слова: if it weren't raining, a challenge, he used to, frightened, I have been trying, lightning, to create, a creature, lonely, if they had been kind, the real monster, the author, I wrote it myself, it makes you think. И одно испанское: ¡qué miedo!"},
