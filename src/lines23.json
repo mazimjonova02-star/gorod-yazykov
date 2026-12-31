@@ -1,0 +1,282 @@
+{
+"23_1": [
+"angus",
+"Good morning, Ailsa! So the newspaper has sent you to our lake again. Tourists come here from all over the world, and they all ask me the same question. Do you believe in her?",
+"Доброе утро, Эйлса! Значит, газета снова послала тебя на наше озеро. Туристы едут сюда со всего мира, и все задают мне один вопрос. Ты в неё веришь?"
+],
+"23_q1": [
+"hero",
+"I am not sure, but I would like to find out the truth.",
+"Я не уверена, но хотела бы узнать правду."
+],
+"23_1h": [
+"angus",
+"Yes, no, maybe? Tell me what you think, and what you want to find out.",
+"Да, нет, может быть? Скажи, что ты думаешь и что хочешь узнать."
+],
+"23_2": [
+"angus",
+"Then start with this. My father kept this old article. Read it carefully, because half of the people who talk about it have never read it.",
+"Тогда начни с этого. Мой отец сохранил эту старую статью. Читай внимательно, ведь половина тех, кто о ней говорит, никогда её не читали."
+],
+"23_3": [
+"angus",
+"Now, jump into my boat. I will say something, and you choose the gate. True, if the article says so. False, if it says the opposite. Not given, if it says nothing about it.",
+"А теперь прыгай в лодку. Я буду что-то говорить, а ты выбирай ворота. True, если в статье так и сказано. False, если сказано обратное. Not given, если об этом ни слова."
+],
+"23_s1": [
+"angus",
+"A husband and wife saw the animal in nineteen thirty-three.",
+"Муж и жена увидели животное в тысяча девятьсот тридцать третьем году."
+],
+"23_s2": [
+"angus",
+"The couple took a photograph of the animal.",
+"Пара сфотографировала животное."
+],
+"23_s3": [
+"angus",
+"The footprints belonged to an unknown animal.",
+"Следы принадлежали неизвестному животному."
+],
+"23_s4": [
+"angus",
+"The hunter was paid a lot of money.",
+"Охотнику заплатили много денег."
+],
+"23_s5": [
+"angus",
+"The new road was finished before the couple saw the animal.",
+"Новую дорогу закончили до того, как пара увидела животное."
+],
+"23_4": [
+"angus",
+"Well done! But tell me, why did you choose \"not given\" for the photograph?",
+"Молодец! Но скажи, почему ты выбрала «not given» про фотографию?"
+],
+"23_q2": [
+"hero",
+"Because the article doesn't say anything about a photograph.",
+"Потому что в статье ничего не сказано о фотографии."
+],
+"23_4h": [
+"angus",
+"Look at the article again. Does it say anything about a photograph of the couple?",
+"Посмотри в статью ещё раз. Там есть хоть что-то про фотографию этой пары?"
+],
+"23_5": [
+"angus",
+"That is how a good reporter reads. Now close your eyes, and imagine. It is nineteen thirty-three.",
+"Вот так и читает хороший репортёр. А теперь закрой глаза и представь. На дворе тысяча девятьсот тридцать третий."
+],
+"23_6": [
+"aldie",
+"You are from the newspaper? I saw it with my own eyes! Please ask me anything, but don't laugh.",
+"Вы из газеты? Я видела это своими глазами! Спрашивайте что угодно, только не смейтесь."
+],
+"23_q3": [
+"hero",
+"Could you describe exactly what you saw?",
+"Не могли бы вы подробно описать, что вы видели?"
+],
+"23_6h": [
+"aldie",
+"I am ready. Ask me to describe it.",
+"Я готова. Попросите меня описать это."
+],
+"23_7": [
+"aldie",
+"It was enormous, like a whale! It was rolling in the water for a whole minute, and then it disappeared. The water was boiling behind it.",
+"Оно было огромное, как кит! Целую минуту оно кувыркалось в воде, а потом исчезло. Вода за ним так и кипела."
+],
+"23_8": [
+"hunt",
+"Step aside, ladies! I am the greatest hunter in Britain, and I have found its footprints! Follow them, if you are brave enough.",
+"Расступитесь, дамы! Я величайший охотник Британии, и я нашёл его следы! Идите по ним, если хватит смелости."
+],
+"23_9": [
+"hunt",
+"Well? Four toes, and more than twenty centimetres wide! What do you notice?",
+"Ну что? Четыре пальца и больше двадцати сантиметров в ширину! Что вы заметили?"
+],
+"23_q4": [
+"hero",
+"I noticed that all the footprints are exactly the same, as if they were made by one foot.",
+"Я заметила, что все следы совершенно одинаковые, будто их оставила одна нога."
+],
+"23_9h": [
+"hunt",
+"Look closer! Are the footprints different, or are they all the same?",
+"Присмотритесь! Следы разные или все одинаковые?"
+],
+"23_10": [
+"hunt",
+"One foot? What a silly idea! Don't touch that. It is just my umbrella stand!",
+"Одна нога? Что за глупости! Не трогайте это. Это просто моя подставка для зонтов!"
+],
+"23_q5": [
+"hero",
+"I'm afraid the footprints were made with this umbrella stand. It is a hippo's foot!",
+"Боюсь, следы сделали вот этой подставкой для зонтов. Это нога бегемота!"
+],
+"23_10h": [
+"hunt",
+"What are you looking at? What does my umbrella stand have to do with it?",
+"На что вы смотрите? При чём тут моя подставка для зонтов?"
+],
+"23_11": [
+"hunt",
+"The whole country is laughing at me! Fine. They want a monster? They will get one.",
+"Надо мной смеётся вся страна! Прекрасно. Им нужен монстр? Они его получат."
+],
+"23_12": [
+"doc",
+"Good morning. I am a doctor from London, so you can trust me. I was driving along the lake in April when I saw something in the water. I had only a minute to take this picture.",
+"Доброе утро. Я врач из Лондона, так что мне можно верить. В апреле я ехал вдоль озера и увидел что-то в воде. У меня была всего минута, чтобы сделать этот снимок."
+],
+"23_q6": [
+"hero",
+"It looks real, but how can we be sure about its size?",
+"Выглядит как настоящее, но как нам убедиться в его размере?"
+],
+"23_12h": [
+"doc",
+"You don't look happy. Is there a problem with my picture? What would you like to know?",
+"Вы, кажется, не рады. Что-то не так с моим снимком? Что вы хотите узнать?"
+],
+"23_13": [
+"doc",
+"Its size? Well, it was big. Very big. I have to go now. Good day!",
+"В размере? Ну, оно было большое. Очень большое. Мне пора. Всего доброго!"
+],
+"23_14": [
+"angus",
+"For sixty years, the whole world believed that picture. Then one old man decided to talk.",
+"Шестьдесят лет весь мир верил этому снимку. А потом один старик решил заговорить."
+],
+"23_15": [
+"spur",
+"Come in, my dear. I am ninety, and I don't want to take this secret with me. Look at the picture again. But this time, look at all of it.",
+"Входите, дорогая. Мне девяносто, и я не хочу унести эту тайну с собой. Посмотрите на снимок ещё раз. Но теперь посмотрите на него целиком."
+],
+"23_16": [
+"spur",
+"You see? The newspapers had cut the edges. It was only as long as my arm. I built it from a toy submarine, because my stepfather, the hunter, asked me to.",
+"Видите? Газеты обрезали края. Оно было длиной всего с мою руку. Я сделал его из игрушечной подводной лодки, потому что меня попросил отчим, тот самый охотник."
+],
+"23_q7": [
+"hero",
+"So you mean that the most famous picture of the monster was only a toy?",
+"То есть вы хотите сказать, что самый знаменитый снимок чудовища был просто игрушкой?"
+],
+"23_16h": [
+"spur",
+"Say it in your own words, so I know that you understood. So you mean that…",
+"Скажите своими словами, чтобы я знал, что вы поняли. То есть вы хотите сказать, что…"
+],
+"23_17": [
+"spur",
+"Exactly. It was a joke, and then it became too big. Are you angry with me?",
+"Именно. Это была шутка, а потом она стала слишком большой. Вы на меня сердитесь?"
+],
+"23_q8": [
+"hero",
+"I am not angry, but people trusted that picture for sixty years.",
+"Я не сержусь, но люди верили этому снимку шестьдесят лет."
+],
+"23_17h": [
+"spur",
+"Please, be honest with an old man. How do you feel about it?",
+"Прошу, будьте честны со стариком. Что вы об этом думаете?"
+],
+"23_18": [
+"spur",
+"You are right. Then write something useful in your newspaper. How can people check if a story is true?",
+"Вы правы. Тогда напишите в своей газете что-нибудь полезное. Как людям проверить, правдива ли история?"
+],
+"23_q9": [
+"hero",
+"First, people should check who wrote the story. Second, they should compare different sources. Finally, they shouldn't believe a picture too quickly.",
+"Во-первых, людям стоит проверить, кто написал историю. Во-вторых, сравнить разные источники. И наконец, не стоит слишком быстро верить картинке."
+],
+"23_18h": [
+"spur",
+"Give people more advice. First… Second… Finally…",
+"Дайте людям больше советов. Во-первых… Во-вторых… Наконец…"
+],
+"23_19": [
+"angus",
+"So it was all a trick! But the lake is very deep, and the water is as dark as tea. The Spanish tourists always say: ¿Quién sabe? Who knows?",
+"Значит, всё это был трюк! Но озеро очень глубокое, а вода в нём тёмная, как чай. Испанские туристы всегда говорят: ¿Quién sabe? Кто знает?"
+],
+"23_q10": [
+"spanish",
+"¿Quién sabe?",
+"Кто знает?"
+],
+"23_20": [
+"angus",
+"One last question, for the tourists. If the picture was a fake, why do people still come here every year?",
+"Последний вопрос, для туристов. Если снимок был подделкой, почему люди всё равно приезжают сюда каждый год?"
+],
+"23_q11": [
+"hero",
+"Because there is no proof, but everybody loves a good mystery.",
+"Потому что доказательств нет, но все любят хорошие загадки."
+],
+"23_20h": [
+"angus",
+"Think about yourself. Why did you come here? Why do people like such stories?",
+"Подумай о себе. Почему ты сюда приехала? Почему людям нравятся такие истории?"
+],
+"23_21": [
+"angus",
+"Ha! I will put that on my boat. All right, let's go home. There is nothing in this lake. Nothing at all.",
+"Ха! Напишу это на своей лодке. Ладно, поехали домой. В этом озере ничего нет. Совсем ничего."
+],
+"23_w1": [
+"word",
+"an article",
+"статья"
+],
+"23_w2": [
+"word",
+"a footprint",
+"след"
+],
+"23_w3": [
+"word",
+"enormous",
+"огромный"
+],
+"23_w4": [
+"word",
+"a source",
+"источник"
+],
+"23_w5": [
+"word",
+"a fake",
+"подделка"
+],
+"23_w6": [
+"word",
+"proof",
+"доказательство"
+],
+"23_w7": [
+"word",
+"a mystery",
+"загадка"
+],
+"23_w8": [
+"word",
+"to trust",
+"доверять"
+],
+"23_w9": [
+"word",
+"the opposite",
+"противоположное"
+]
+}
