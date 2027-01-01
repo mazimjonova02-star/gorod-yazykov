@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {pose,bit} from './people.js';
+import {pose,bit,bump} from './people.js';
 // Уровень 5. Огонь тут живой: он сам переходит с дома на дом, а игрок решает голосом, где его остановить.
 const R=Math.random,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;
 const NAMES=['red','blue','green','white','yellow'],RU={red:'красный',blue:'синий',green:'зелёный',white:'белый',yellow:'жёлтый'},MARK={red:0xff5a48,blue:0x5aa0ff,green:0x5fd06a,white:0xffffff,yellow:0xffd23c};
@@ -114,7 +114,7 @@ export async function createLevel5(api){
   {const k=1-Math.exp(-tnS*dt),f=scene.fog;U.a.value.lerp(tn.a,k);U.b.value.lerp(tn.b,k);U.c.value.lerp(tn.c,k);U.d.value=lerp(U.d.value,tn.d,k);f.color.lerp(tn.f,k);f.near=lerp(f.near,tn.n,k);f.far=lerp(f.far,tn.r,k);hemi.intensity=lerp(hemi.intensity,tn.h,k);key.intensity=lerp(key.intensity,tn.k,k);key.color.lerp(tn.s,k)}
   let ix=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,iz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0)+joy.y,sp=0;const il=Math.hypot(ix,iz);
   if(free&&!cine&&il>.12){const v=(K.ShiftLeft||K.ShiftRight?6.8:4.7)*Math.min(1,il);ix/=il;iz/=il;p.x+=ix*v*dt;p.z+=iz*v*dt;hero.userData.yaw=Math.atan2(ix,iz);sp=v}
-  if(free){for(const[x,z,r]of solids){const dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz),q=r+.35;if(d<q&&d>.001){p.x=x+dx/d*q;p.z=z+dz/d*q}}p.x=clamp(p.x,-xb,xb);p.z=clamp(p.z,zb[0],zb[1])}
+  if(free){bump(p,solids,.35,0,ix,iz,sp,dt);p.x=clamp(p.x,-xb,xb);p.z=clamp(p.z,zb[0],zb[1])}
   if(wantAt&&Math.hypot(p.x-wantAt.x,p.z-wantAt.z)<wantAt.r){const w=wantAt;wantAt=null;mkAt=null;free=false;w.ok();if(zone==='B')later(.3,()=>{if(!cine)free=true})}
   if(sp&&Math.floor(hero.userData.ph/Math.PI)!==step.f){step.f=Math.floor(hero.userData.ph/Math.PI);audio.step()}
   // ящики в саду

@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {pose,bit} from './people.js';
+import {pose,bit,bump} from './people.js';
 // Уровень 7: сметать, искать по описанию, командовать голосом, отвечать своими словами.
 const R=Math.random,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;
 export async function createLevel7(api){
@@ -82,7 +82,7 @@ export async function createLevel7(api){
   const day=zone==='A';U.d.value=day?1:0;scene.fog.color.setHex(day?0xdcc6a4:0x0b0704);scene.fog.near=day?70:12;scene.fog.far=day?420:46;hemi.intensity=day?1.45:zone==='B'?.22:zone==='F'?.16:.42;hemi.color.setHex(day?0xfff0d8:0xffd9a8);key.intensity=day?3.1:zone==='F'?.5:.55;key.color.setHex(day?0xffe2b0:0xffc27a);env&&(shine.envMapIntensity=day?1:zone==='F'?.75:.5);
   let ix=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,iz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0)+joy.y,sp=0;const il=Math.hypot(ix,iz);
   if(free&&!cine&&il>.12){const v=(K.ShiftLeft||K.ShiftRight?6.2:4.2)*Math.min(1,il)*(dig?.85:1),y0=gy(p.x,p.z),nx=clamp(p.x+ix/il*v*dt,-zx,zx),nz=clamp(p.z+iz/il*v*dt,zb[0],zb[1]);const ok=(x,z)=>{const d=gy(x,z)-y0;return(d<.62&&d>-.9)&&(zone!=='A'||z>P1+.55||Math.abs(x)>PX+.3||!inPit(p.x,p.z))};if(ok(nx,p.z))p.x=nx;if(ok(p.x,nz))p.z=nz;hero.userData.yaw=Math.atan2(ix,iz);sp=v}
-  if(free&&!cine){for(const[x,z,r]of solids){const dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz),q=r+.32;if(d<q&&d>.001){p.x=x+dx/d*q;p.z=z+dz/d*q}}p.x=clamp(p.x,-zx,zx);p.z=clamp(p.z,zb[0],zb[1]);if(wantAt&&Math.hypot(p.x-wantAt.x,p.z-wantAt.z)<wantAt.r){const w=wantAt;wantAt=null;mkAt=null;w.ok()}}
+  if(free&&!cine){bump(p,solids,.32,0,ix,iz,sp,dt);p.x=clamp(p.x,-zx,zx);p.z=clamp(p.z,zb[0],zb[1]);if(wantAt&&Math.hypot(p.x-wantAt.x,p.z-wantAt.z)<wantAt.r){const w=wantAt;wantAt=null;mkAt=null;w.ok()}}
   moved=Math.hypot(p.x-lastP.x,p.z-lastP.z);lastP.copy(p);if(sp&&Math.floor(hero.userData.ph/Math.PI)!==step.f){step.f=Math.floor(hero.userData.ph/Math.PI);audio.step()}
   // песок сходит под ногами
   if(dig&&(sp||moved>.004)&&moved<2){let ch=false;for(let i=0;i<sP.count;i++){const x=cX(i),z=cZ(i);if(z<dig.z)continue;const d=Math.hypot(x-p.x,z-p.z);if(d>.95)continue;const lo=stair(z+.001)-.05;if(sH[i]>lo){sH[i]=Math.max(lo,sH[i]-dt*3.4*(1.15-d));sP.setY(i,sH[i]);ch=true}}if(ch){sP.needsUpdate=true;if((step.n=(step.n||0)+1)%3===0)sG.computeVertexNormals();if(R()<dt*26)puff(p.x+(R()-.5)*1.2,p.y+.2,p.z+(R()-.5)*1.2,.8,0xe6c48c,.8,.9,(R()-.5)*2.4)}const l=left();dig.l=l;goal((dig.z>-5?'Сметай песок, ходи по нему: ':'Очисти все ступеньки: ')+Math.min(99,Math.round((1-l[0])*110))+'%');if(l[0]<.1){dig.ok()}}

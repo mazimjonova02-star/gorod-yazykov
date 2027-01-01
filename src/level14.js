@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {pose,bit} from './people.js';
+import {pose,bit,bump} from './people.js';
 // Уровень 14: рассказать целую историю по порядку. Комната, рынок, пустыня, пещера, дом, дворец.
 const R=Math.random,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp,ss=T.MathUtils.smoothstep,PI=Math.PI;
 export async function createLevel14(api){
@@ -128,7 +128,7 @@ export async function createLevel14(api){
   for(const k in grp)grp[k].visible=k===zone;skyG.visible=true;
   let ix=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,iz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0)+joy.y,sp=0;const il=Math.hypot(ix,iz);
   if(free&&!cine){if(il>.12){const v=(Sn.on?2.6:K.ShiftLeft||K.ShiftRight?5.8:4)*Math.min(1,il);p.x+=ix/il*v*dt;p.z+=iz/il*v*dt;me.userData.yaw=Math.atan2(ix,iz);sp=v;if(Sn.on&&Sn.st===2&&Sn.t>.35){Sn.st=0;Sn.t=0;p.z=Math.min(oz+10,p.z+3.4);audio.boom();cloud(p.x,.5,p.z,6,.7,0xd0a080);tell('va44')}}
-   for(const[x,z,r]of SOL[zone]||[]){const dx=p.x-x,dz=p.z-z-oz,d=Math.hypot(dx,dz),q=r+.28;if(d<q&&d>.001){p.x=x+dx/d*q;p.z=z+oz+dz/d*q;if(sp){p.x-=dz/d*sp*.4*dt;p.z+=dx/d*sp*.4*dt}}}
+   bump(p,SOL[zone]||[],.28,oz,ix,iz,sp,dt);
    const L=LIM[zone];if(L){p.x=clamp(p.x,L[0],L[1]);p.z=clamp(p.z,L[2]+oz,L[3]+oz)}
    if(wantAt&&Math.hypot(p.x-wantAt.x,p.z-wantAt.z)<wantAt.r){const w=wantAt;wantAt=null;mkAt=null;w.ok()}}
   if(sp&&Math.floor(me.userData.ph/PI)!==step.f){step.f=Math.floor(me.userData.ph/PI);audio.step()}

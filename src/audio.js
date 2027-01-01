@@ -17,8 +17,9 @@ export const audio={
  // пока игра слушает, ветер и барабаны почти молчат, иначе они попадают в микрофон
  duck(on){duckOn=on;gains()},
  on:k=>set[k],toggle(k){set[k]=!set[k];try{localStorage.setItem('gorod-set',JSON.stringify(set))}catch(e){}gains();if(k==='voice'&&!set.voice)this.hush();return set[k]},busy:()=>speaking,
- hush(){line.n++;speaking=false;if(syn)syn.cancel();if(cur){cur.pause();cur=null}},
- say(id,l,done,slow){this.hush();const tok=line.n;let ok=false;if(!set.voice){setTimeout(()=>{if(done)done()},1100+l[1].length*60);return}speaking=true;const fin=()=>{if(ok)return;ok=true;if(tok===line.n)speaking=false;if(done)done()};const stop=setTimeout(fin,3000+l[1].length*170);const end=()=>{clearTimeout(stop);if(tok===line.n)fin();else fin()};
+ /* прерванная реплика сразу считается сказанной, иначе история ждала бы до 15 секунд */
+ hush(){line.n++;const p=pend;pend=null;if(p)setTimeout(p.fin,0);speaking=false;if(syn)syn.cancel();if(cur){cur.pause();cur=null}},
+ say(id,l,done,slow){if(pend&&pend.id===id&&!done){done=pend.fin;pend=null}this.hush();const tok=line.n;let ok=false;if(!set.voice){setTimeout(()=>{if(done)done()},1100+l[1].length*60);return}speaking=true;const fin=()=>{if(ok)return;ok=true;clearTimeout(stop);if(pend&&pend.fin===fin)pend=null;if(tok===line.n)speaking=false;if(done)done()};const stop=setTimeout(fin,3000+l[1].length*170);const end=()=>{if(tok===line.n)fin()};pend={id,fin};
   if(l[0]==='radio'){noise(.35,1800,.1,.8);}
   if(have[id]){cur=new Audio('audio/'+id+'.mp3?v='+have[id]);cur.onended=end;cur.playbackRate=slow?.8:1;cur.play().catch(()=>speak(l,end,slow))}else speak(l,end,slow)},
  bark(n=2){for(let i=0;i<n;i++){tone(560,.13,.2,'sawtooth',i*.24,300);noise(.1,900,.12,.8)}},
@@ -27,5 +28,5 @@ export const audio={
  drums(on){clearInterval(drumT);if(!on)return;let i=0;drumT=setInterval(()=>{if(document.hidden)return;const k=i++%8;if(k===0||k===3||k===6)tone(105,.22,.24,'sine',0,48);if(k%2)noise(.05,3800,.03,1);if(k===4)noise(.14,1100,.09,.7)},170)}
 };
 function gains(){if(ac)amb.gain.setTargetAtTime(set.bg?(duckOn?.12:.8):0,ac.currentTime,.06)}
-function line(){}line.n=0;
+function line(){}line.n=0;let pend=null;
 function speak(l,end,slow){if(!syn)return;const w=want[l[0]]||(l[0]==='mom'?want.hero:l[0]==='bird'?want.spanish:want.radio),u=new SpeechSynthesisUtterance(l[1]),vs=syn.getVoices(),lang=w[1].slice(0,2);u.voice=vs.find(v=>w[0].test(v.name)&&v.lang.startsWith(lang))||vs.find(v=>v.lang.replace('_','-')===w[1])||null;u.lang=u.voice?u.voice.lang:w[1];u.pitch=w[2];u.rate=slow?.5:w[3];u.onend=end;u.onerror=end;syn.speak(u)}

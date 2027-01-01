@@ -32,5 +32,20 @@
 "s31":["ali","This is not the right star. Look again.","Это не та звезда. Посмотри ещё раз."],
 "lu":["ali","Look up.","Смотри вверх."],"ld":["ali","Look down.","Смотри вниз."],"ll":["ali","Look left.","Смотри влево."],"lr":["ali","Look right.","Смотри вправо."],
 "n1":["hero","One!","Один"],"n2":["hero","Two!","Два"],"n3":["hero","Three!","Три"],"n4":["hero","Four!","Четыре"],"n5":["hero","Five!","Пять"],"n6":["hero","Six!","Шесть"],"n7":["hero","Seven!","Семь"],"n8":["hero","Eight!","Восемь"],"n9":["hero","Nine!","Девять"],
-"v_sky":["hero","Look at the sky!",""],"v_seven":["hero","Seven stars!",""],"v_five":["hero","Five stars!",""],"v_nine":["hero","Nine stars!",""],"v_bear":["hero","The bear.",""],"v_bird":["hero","The bird.",""],"v_lion":["hero","The lion.",""],"v_hide":["hero","Hide the book!",""],"v_only":["hero","Only bread!",""],"v_home":["hero","I am going home.",""],"v_worker":["hero","I am a worker.",""],"v_have":["hero","I have bread.",""],"v_north":["hero","That is north!",""],"v_mira":["spanish","¡Mira!",""],"v_book":["hero","book",""],"v_light":["hero","light",""]
+"v_sky":["hero","Look at the sky!",""],"v_seven":["hero","Seven stars!",""],"v_five":["hero","Five stars!",""],"v_nine":["hero","Nine stars!",""],"v_bear":["hero","The bear.",""],"v_bird":["hero","The bird.",""],"v_lion":["hero","The lion.",""],"v_hide":["hero","Hide the book!",""],"v_only":["hero","Only bread!",""],"v_home":["hero","I am going home.",""],"v_worker":["hero","I am a worker.",""],"v_have":["hero","I have bread.",""],"v_north":["hero","That is north!",""],"v_mira":["spanish","¡Mira!",""],"v_book":["hero","book",""],"v_light":["hero","light",""],
+"s31b": ["ali", "Look! The stars are only points. People draw an animal between them.", "Смотри! Звёзды это только точки. Люди рисуют между ними животное."],
+"s32": ["ali", "Now tell me about the bear. What does it look like?", "Теперь расскажи мне про медведя. Как он выглядит?"],
+"s33": ["ali", "It is night now. What does the bird do?", "Сейчас ночь. Что делает птица?"],
+"s34": ["ali", "Who is stronger, the bear or the lion? And why?", "Кто сильнее, медведь или лев? И почему?"],
+"v_mbear": ["hero", "The bear is big, and it has a long tail.", "Медведь большой, и у него длинный хвост."],
+"v_mbird": ["hero", "The bird flies at night, and it sees the city.", "Птица летает ночью и видит город."],
+"v_mlion": ["hero", "I think the lion is stronger, because it has big teeth.", "Думаю, лев сильнее, потому что у него большие зубы."],
+"c1": ["boy", "Psst! It is me. Nobody can see us here.", "Тсс! Это я. Здесь нас никто не видит."],
+"c2": ["boy", "Hide the book of the stars. Take a different book for the soldiers. Take the small red book. It is on the left.", "Спрячь книгу звёзд. Возьми для солдат другую. Возьми маленькую красную книгу. Она слева."],
+"c3": ["boy", "No, no! The small red book. Look on the left!", "Нет-нет! Маленькую красную книгу. Посмотри слева!"],
+"c4": ["boy", "Good! Quickly, which book did you take?", "Хорошо! Быстро, какую книгу ты взяла?"],
+"c5": ["boy", "Yes! Now go to the gate. Be very quiet!", "Да! Теперь иди к воротам. Очень тихо!"],
+"c6": ["soldier", "Bread? Good. And what is this book?", "Хлеб? Хорошо. А это что за книга?"],
+"v_took": ["hero", "I took the small red book.", "Я взяла маленькую красную книгу."],
+"v_about": ["hero", "It is a small book about food.", "Это маленькая книга о еде."]
 }

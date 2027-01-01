@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {pose as move,bit} from './people.js';
+import {pose as move,bit,bump} from './people.js';
 // Уровень 3. Главное здесь голос: им ведут за собой людей. Камера смотрит всегда в одну сторону.
 const R=Math.random,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;
 export async function createLevel3(api){
@@ -96,7 +96,7 @@ export async function createLevel3(api){
   const nt=clamp(1-Math.abs(tod-3)*1.35,0,1);tl.forEach((l,i)=>l.intensity=nt*(8+Math.sin(T_*11+i*2)*3+Math.sin(T_*17+i)*2));for(const t of torches){const f=bit(t,'flame');f.visible=tod>1.7&&tod<3.95;f.scale.set(1,1+Math.sin(T_*13+t.position.x)*.16,1)}
   // героиня
   let sp=0;if(free&&!cine){let ix=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,iz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0)+joy.y;const il=Math.hypot(ix,iz);if(il>.12){const v=(K.ShiftLeft||K.ShiftRight?6.2:4)*Math.min(1,il);ix/=il;iz/=il;p.x+=ix*v*dt;p.z+=iz*v*dt;hero.userData.yaw=Math.atan2(ix,iz);sp=v;hero.userData.mode='stand'}
-   for(const[x,z,r]of solids){const dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz),q=r+.35;if(d<q&&d>.001){p.x=x+dx/d*q;p.z=z+dz/d*q}}
+   bump(p,solids,.35,0,ix,iz,sp,dt);
    if(p.z<-54&&p.z>-61.4){const lim=stX>6?-.2:9;if(stX<6)p.z=Math.max(p.z,-54);else p.x=clamp(p.x,-3.6,3.2)}
    if(Math.abs(p.z-WZ)<1.2)p.x=clamp(p.x,-1.2,1.2);p.x=clamp(p.x,-10,10);p.z=clamp(p.z,zMin,11);
    if(sp){const l=trail[0];if(!l||Math.hypot(l[0]-p.x,l[1]-p.z)>.35){trail.unshift([p.x,p.z,Math.atan2(ix,iz)]);if(trail.length>60)trail.pop()}}}

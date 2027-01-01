@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {pose,bit} from './people.js';
+import {pose,bit,bump} from './people.js';
 // Уровень 8: свои цены, торг голосом, обмен вещами, чтение вывесок на бегу.
 const R=Math.random,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp,sm=T.MathUtils.smoothstep;
 // число из услышанного: сначала точные слова, потом похожие на слух
@@ -105,8 +105,8 @@ export async function createLevel8(api){
   if(zone!=='E')billow(dt);seaU.t.value=T_;sea.visible=zone!=='A'&&zone!=='E';sea.position.set(0,-.75,zone==='S'?QZ-40:zone==='B'?SZ-200:HZ-102.6);
   let ix=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,iz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0)+joy.y,sp=0;const il=Math.hypot(ix,iz);slow=Math.max(0,slow-dt);
   if(free&&!cine){if(il>.12){const v=(K.ShiftLeft||K.ShiftRight?6.6:zone==='B'?5.2:4.4)*Math.min(1,il)*(slow>0?.4:1);p.x+=ix/il*v*dt;p.z+=iz/il*v*dt;hero.userData.yaw=Math.atan2(ix,iz);sp=v}
-   for(const[x,z,r]of solids){const dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz),q=r+.32;if(d<q&&d>.001){p.x=x+dx/d*q;p.z=z+dz/d*q}}
-   if(zone==='A'){p.x=clamp(p.x,-zx,zx);p.z=clamp(p.z,zb[0],zb[1])}else{let q=SZ-p.z;if(q>44.4&&q<50.6&&Math.abs(p.x)<3.95){const a=q-44.4,b=50.6-q,c=3.95-Math.abs(p.x);if(c<a&&c<b)p.x=Math.sign(p.x||1)*3.95;else q=a<b?44.4:50.6}if(p.x<0&&q>47&&q<53){q=47;if(!blocked){blocked=1;audio.miss();api.heard('Эта дорога ведёт к горе, и она завалена. Прочитай вторую вывеску')}}q=clamp(q,-4,95);p.z=SZ-q;const l=lim(q);p.x=clamp(p.x,-l,l)}
+   bump(p,solids,.32,0,ix,iz,sp,dt);
+   if(zone==='A'){p.x=clamp(p.x,-zx,zx);p.z=clamp(p.z,zb[0],zb[1])}else{let q=SZ-p.z;if(q>44.4&&q<50.6&&Math.abs(p.x)<3.95){const a=q-44.4,b=50.6-q,c=3.95-Math.abs(p.x);if(c<a&&c<b)p.x=Math.sign(p.x||1)*3.95;else{q=a<b?44.4:50.6;if(sp&&Math.abs(ix)<.3)p.x+=(p.x<0?-1:1)*sp*.8*dt}}if(p.x<0&&q>47&&q<53){q=47;if(!blocked){blocked=1;audio.miss();api.heard('Эта дорога ведёт к горе, и она завалена. Прочитай вторую вывеску')}}q=clamp(q,-4,95);p.z=SZ-q;const l=lim(q);p.x=clamp(p.x,-l,l)}
    if(wantAt&&Math.hypot(p.x-wantAt.x,p.z-wantAt.z)<wantAt.r){const w=wantAt;wantAt=null;mkAt=null;w.ok()}}
   if(sp&&Math.floor(hero.userData.ph/Math.PI)!==step.f){step.f=Math.floor(hero.userData.ph/Math.PI);audio.step();if(zone==='B')puff(p.x,.1,p.z,.6,0x9a928b,.7,.4)}
   // камни с неба

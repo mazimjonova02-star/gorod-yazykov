@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {pose,bit} from './people.js';
+import {pose,bit,bump} from './people.js';
 import {paintMona} from './mona.js';
 // Уровень 12: вопросы о прошлом. Свидетели, улики, портрет, поиски с собакой.
 const R=Math.random,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp,ss=T.MathUtils.smoothstep,PI=Math.PI;
@@ -108,7 +108,7 @@ export async function createLevel12(api){
   for(const k in grp)grp[k].visible=k===zone;sky.visible=zone==='Y';
   let ix=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,iz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0)+joy.y,sp=0;const il=Math.hypot(ix,iz);
   if(free&&!cine){if(il>.12){const v=(K.ShiftLeft||K.ShiftRight?5.8:4)*Math.min(1,il);p.x+=ix/il*v*dt;p.z+=iz/il*v*dt;hero.userData.yaw=Math.atan2(ix,iz);sp=v}
-   for(const[x,z,r]of SOL[zone]){const dx=p.x-x,dz=p.z-z-oz,d=Math.hypot(dx,dz),q=r+.28;if(d<q&&d>.001){p.x=x+dx/d*q;p.z=z+oz+dz/d*q;if(sp){p.x-=dz/d*sp*.4*dt;p.z+=dx/d*sp*.4*dt}}}
+   bump(p,SOL[zone],.28,oz,ix,iz,sp,dt);
    const L=LIM[zone];p.x=clamp(p.x,L[0],L[1]);p.z=clamp(p.z,L[2]+oz,L[3]+oz);
    if(hunt){const d=Math.hypot(p.x-HX,p.z-HZ-oz),h=d<3?3:d<6?2:d<10?1:0;if(h!==hands){hands=h;if(h>1)woof(h-1)}goal('Найди, что он выбросил: '+['холодно','теплее','тепло!','горячо!'][h])}
    if(wantAt&&Math.hypot(p.x-wantAt.x,p.z-wantAt.z)<wantAt.r){const w=wantAt;wantAt=null;mkAt=null;w.ok()}}

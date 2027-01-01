@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {pose,bit} from './people.js';
+import {pose,bit,bump} from './people.js';
 // Уровень 6. Три разных испытания: успеть, услышать команду, не врезаться.
 const R=Math.random,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;
 const N3='float h(vec3 q){q=fract(q*.3183+.1);q*=17.;return fract(q.x*q.y*q.z*(q.x+q.y+q.z));}float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}';
@@ -82,7 +82,7 @@ export async function createLevel6(api){
   {const k=1-Math.exp(-tS*dt),f=scene.fog;U.a.value.lerp(tn.a,k);U.b.value.lerp(tn.b,k);U.c.value.lerp(tn.c,k);U.d.value=lerp(U.d.value,tn.d,k);U.k.value=lerp(U.k.value,tn.e,k);f.color.lerp(tn.f,k);f.near=W.n.value=lerp(f.near,tn.n,k);f.far=W.r.value=lerp(f.far,tn.r,k);hemi.intensity=lerp(hemi.intensity,tn.h,k);key.intensity=lerp(key.intensity,tn.k,k);key.color.lerp(tn.s,k)}
   let ix=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,iz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0)+joy.y,sp=0;const il=Math.hypot(ix,iz),st=clamp(ix,-1,1);
   if(mode==='walk'){if(free&&!cine&&il>.12){const v=(K.ShiftLeft||K.ShiftRight?6.6:4.5)*Math.min(1,il);p.x+=ix/il*v*dt;p.z+=iz/il*v*dt;hero.userData.yaw=Math.atan2(ix,iz);sp=v}
-   if(free){for(const[x,z,r]of solids){const dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz),q=r+.35;if(d<q&&d>.001){p.x=x+dx/d*q;p.z=z+dz/d*q}}p.x=clamp(p.x,-zx,zx);p.z=clamp(p.z,zb[0],zb[1])}
+   if(free){bump(p,solids,.35,0,ix,iz,sp,dt);p.x=clamp(p.x,-zx,zx);p.z=clamp(p.z,zb[0],zb[1])}
    if(wantAt&&Math.hypot(p.x-wantAt.x,p.z-wantAt.z)<wantAt.r){const w=wantAt;wantAt=null;mkAt=null;w.ok()}
    if(sp&&Math.floor(hero.userData.ph/Math.PI)!==step.f){step.f=Math.floor(hero.userData.ph/Math.PI);audio.step();puff(p.x,.1,p.z,.5,0xffffff,.6,.3)}
    if(target){const o=items[target].userData.p;if(Math.hypot(p.x-o[0],p.z-o[1])<1.6){target=null;const g=got;got=null;g()}else{const g=items.gold.userData.p,near=items.gold.visible&&Math.hypot(p.x-g[0],p.z-g[1])<1.3;if(near&&!bad){bad=true;audio.miss();api.line('y7',true);note('leave it','оставь это','','y7')}}}}

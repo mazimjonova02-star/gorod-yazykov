@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {pose,bit} from './people.js';
+import {pose,bit,bump} from './people.js';
 import {at as geo,landPath} from './map.js';
 // Уровень 15, финал: разговор без подсказок. Девять мест, глобус между ними.
 const R=Math.random,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp,ss=T.MathUtils.smoothstep,PI=Math.PI,rad=PI/180;
@@ -127,7 +127,7 @@ export async function createLevel15(api){
   for(const k in grp)grp[k].visible=k===zone;skyG.visible=true;sea.visible=zone==='D';W.t.value=T_*(pal==='storm'?1.7:1);
   let ix=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,iz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0)+joy.y,sp=0;const il=Math.hypot(ix,iz);
   if(free&&!cine){if(il>.12){const v=(K.ShiftLeft||K.ShiftRight?6.2:4.4)*Math.min(1,il);p.x+=ix/il*v*dt;p.z+=iz/il*v*dt;me.userData.yaw=Math.atan2(ix,iz);sp=v}
-   for(const[x,z,r]of SOL[zone]||[]){const dx=p.x-x,dz=p.z-z-oz,d=Math.hypot(dx,dz),q=r+.28;if(d<q&&d>.001){p.x=x+dx/d*q;p.z=z+oz+dz/d*q;if(sp){p.x-=dz/d*sp*.4*dt;p.z+=dx/d*sp*.4*dt}}}
+   bump(p,SOL[zone]||[],.28,oz,ix,iz,sp,dt);
    const L=LIM[zone];if(L){p.x=clamp(p.x,L[0],L[1]);p.z=clamp(p.z,L[2]+oz,L[3]+oz)}
    if(wantAt&&Math.hypot(p.x-wantAt.x,p.z-wantAt.z)<wantAt.r){const w=wantAt;wantAt=null;mkAt=null;w.ok()}}
   if(sp&&Math.floor(me.userData.ph/PI)!==step.f){step.f=Math.floor(me.userData.ph/PI);audio.step()}

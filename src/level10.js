@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {pose,bit} from './people.js';
+import {pose,bit,bump} from './people.js';
 // Уровень 10: планы на завтра. Стройка голосом, подслушивание, ночной поход мимо стражи.
 const R=Math.random,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp,PI=Math.PI;
 export async function createLevel10(api){
@@ -98,7 +98,7 @@ export async function createLevel10(api){
   seaU.value=T_;sea.visible=zone!=='I'&&zone!=='E';const N=zone==='N';if(N)sea.position.set(0,-.35,END-172);else sea.position.set(-163,-.45,-40);
   let ix=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,iz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0)+joy.y,sp=0;const il=Math.hypot(ix,iz);
   if(free&&!cine){if(il>.12){const v=(K.ShiftLeft||K.ShiftRight?6.2:zone==='I'?2.6:4.4)*Math.min(1,il);p.x+=ix/il*v*dt;p.z+=iz/il*v*dt;hero.userData.yaw=Math.atan2(ix,iz);sp=v}
-   if(zone==='I'){p.x=clamp(p.x,-3.8,3.8);p.z=clamp(p.z,IZ-.9,IZ+1.1);if(p.x<2&&p.z<IZ-.2)p.z=IZ-.2}else{for(const[x,z,r]of solids){const dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz),q=r+.32;if(d<q&&d>.001){p.x=x+dx/d*q;p.z=z+dz/d*q}}if(N){p.x=clamp(p.x,-6.2,6.2);p.z=clamp(p.z,END+1.6,CZ+3)}else{p.x=clamp(p.x,-9,10);p.z=clamp(p.z,-3.6,7)}}
+   if(zone==='I'){p.x=clamp(p.x,-3.8,3.8);p.z=clamp(p.z,IZ-.9,IZ+1.1);if(p.x<2&&p.z<IZ-.2)p.z=IZ-.2}else{bump(p,solids,.32,0,ix,iz,sp,dt);if(N){p.x=clamp(p.x,-6.2,6.2);p.z=clamp(p.z,END+1.6,CZ+3)}else{p.x=clamp(p.x,-9,10);p.z=clamp(p.z,-3.6,7)}}
    if(wantAt&&Math.hypot(p.x-wantAt.x,p.z-wantAt.z)<wantAt.r&&!busy){const w=wantAt;wantAt=null;mkAt=null;w.ok()}}
   if(sp&&Math.floor(hero.userData.ph/PI)!==step.f){step.f=Math.floor(hero.userData.ph/PI);audio.step()}
   // стража

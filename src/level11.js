@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {pose,bit} from './people.js';
+import {pose,bit,bump} from './people.js';
 import {paintMona} from './mona.js';
 // Уровень 11: почему и потому что. Разговоры в мастерской, испытания машины, полёт.
 const R=Math.random,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp,ss=T.MathUtils.smoothstep,PI=Math.PI;
@@ -89,7 +89,7 @@ export async function createLevel11(api){
   const W=zone==='W',out=zone==='H'||zone==='F'||zone==='L';room.visible=W;land.visible=out;gl.visible=out;const gy=zone==='H'?HY:0;
   let ix=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,iz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0)+joy.y,sp=0;const il=Math.hypot(ix,iz);
   if(free&&!cine){if(il>.12){const v=(K.ShiftLeft||K.ShiftRight?5.6:3.8)*Math.min(1,il);p.x+=ix/il*v*dt;p.z+=iz/il*v*dt;hero.userData.yaw=Math.atan2(ix,iz);sp=v}
-   for(const[x,z,r]of solids){const dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz),q=(r-(zone==='H'?1.3:0))+.3;if(d<q&&d>.001){p.x=x+dx/d*q;p.z=z+dz/d*q;if(sp){p.x-=dz/d*sp*.4*dt;p.z+=dx/d*sp*.4*dt}}}
+   bump(p,solids.map(([x,z,r])=>[x,z,r-(zone==='H'?1.3:0)]),.3,0,ix,iz,sp,dt);
    if(W){p.x=clamp(p.x,-5.8,5.8);p.z=clamp(p.z,-3.1,4.4)}else{p.x=clamp(p.x,-7,7);p.z=clamp(p.z,HZ-1,HZ+8)}
    if(wantAt&&Math.hypot(p.x-wantAt.x,p.z-wantAt.z)<wantAt.r){const w=wantAt;wantAt=null;mkAt=null;w.ok()}}
   if(sp&&Math.floor(hero.userData.ph/PI)!==step.f){step.f=Math.floor(hero.userData.ph/PI);audio.step()}
