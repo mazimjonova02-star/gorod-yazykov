@@ -1,0 +1,10 @@
+import {open,U} from './lib.mjs';
+const all='umbrella hat stone sledge throne candle creature submarine wheel raft head foot examiner'.split(' '),ph=process.argv[2]==='m';
+for(let r=0;r<(ph?1:3);r++){const{b,p}=await open(ph?{width:390,height:844}:{width:760,height:480},null,ph?{hasTouch:true,isMobile:true}:{});const now=all.slice(r*6-(r===2?5:0),r*6-(r===2?5:0)+6);
+await p.addInitScript(now=>{const old='feather gate wheat bridge church bird cheese hole red blue ship map food chair bed wheels cup knife coin fish pillow dog pen flag mirror horse rope cage hay frame lamp boat baby ring camel umbrella hat stone sledge throne candle creature submarine wheel raft head foot examiner'.split(' '),m={};old.forEach(w=>{if(!now.includes(w))m[w]=1e13});localStorage.setItem('gorod-words',JSON.stringify(m));const d={};for(let i=1;i<25;i++)d[i]={};localStorage.setItem('gorod',JSON.stringify({done:d}));localStorage.setItem('gorod-set','{"voice":false}')},now);
+p.on('console',m=>m.type()==='error'&&console.log('CONS',m.text().slice(0,200)));
+await p.goto(U+'#play99');await p.waitForSelector('#title.ready');await p.evaluate(()=>{__g.still=true;document.getElementById('go').click()});for(let i=0;i<100&&!(await p.evaluate(()=>!!__g.game));i++)await p.waitForTimeout(200);const t0=Date.now();let n=0,pw=0,seen=[];
+while(Date.now()-t0<100000){const s=await p.evaluate(()=>({w:__g.s.want,d:__g.game.dbg,e:/on/.test(document.getElementById('end').className),t:document.querySelector('#end p').textContent}));if(s.e){console.log('END',s.t);break}
+if(s.w){if(pw!==s.w){pw=s.w;seen.push(s.w);await p.evaluate(()=>{__g.still=false;__g.step(1.5)});await p.waitForTimeout(150);await p.screenshot({path:`/tmp/r/road${ph?'m':'d'}${r}${n++}.png`});await p.evaluate(()=>{__g.still=true;__g.hear(['purple bananas'],true);__g.step(.4)});const k=await p.evaluate(()=>!!__g.s.want);if(!k)console.log('LOST',pw);continue}await p.evaluate(a=>{__g.hear([a],true);__g.step(.3)},s.w);continue}
+if(s.d.at)await p.evaluate(a=>{__g.game.warp(...a);__g.step(.3)},s.d.at);else await p.evaluate(()=>__g.step(.4));await p.waitForTimeout(5)}
+console.log(r,n);await b.close()}

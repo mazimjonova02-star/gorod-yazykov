@@ -1,39 +1,252 @@
 {
-"o0":["hero","It is dark. Say the word, and the light comes back.","Темно. Назови вещь, и свет вернётся."],
-"o1":["hero","The road is light again!","Дорога снова светлая!"],
-"o_feather":["hero","I see a feather.","Я вижу перо."],
-"o_gate":["hero","I see a gate.","Я вижу ворота."],
-"o_wheat":["hero","I see wheat.","Я вижу пшеницу."],
-"o_bridge":["hero","I see a bridge.","Я вижу мост."],
-"o_church":["hero","I see a church.","Я вижу церковь."],
-"o_bird":["hero","I see a bird.","Я вижу птицу."],
-"o_cheese":["hero","I see cheese.","Я вижу сыр."],
-"o_hole":["hero","I see a hole.","Я вижу яму."],
-"o_red":["hero","I see a red house.","Я вижу красный дом."],
-"o_blue":["hero","I see a blue house.","Я вижу синий дом."],
-"o_ship":["hero","I see a ship.","Я вижу корабль."],
-"o_map":["hero","I see a map.","Я вижу карту."],
-"o_food":["hero","I see food.","Я вижу еду."],
-"o_chair":["hero","I see a chair.","Я вижу стул."],
-"o_bed":["hero","I see a bed.","Я вижу кровать."],
-"o_wheels":["hero","I see two wheels.","Я вижу два колеса."],
-"o_cup":["hero","I see a white cup.","Я вижу белый кубок."],
-"o_knife":["hero","I see a knife.","Я вижу нож."],
-"o_coin":["hero","I see a coin.","Я вижу монету."],
-"o_fish":["hero","I see a fish.","Я вижу рыбу."],
-"o_pillow":["hero","I see a pillow.","Я вижу подушку."],
-"o_dog":["hero","I see a dog.","Я вижу собаку."],
-"o_pen":["hero","I see a pen.","Я вижу ручку."],
-"o_flag":["hero","I see a flag.","Я вижу флаг."],
-"o_mirror":["hero","I see a mirror.","Я вижу зеркало."],
-"o_horse":["hero","I see a horse.","Я вижу коня."],
-"o_rope":["hero","I see a rope.","Я вижу верёвку."],
-"o_cage":["hero","I see a cage.","Я вижу клетку."],
-"o_hay":["hero","I see a lot of hay.","Я вижу много сена."],
-"o_frame":["hero","I see a gold frame.","Я вижу золотую раму."],
-"o_lamp":["hero","I see a street lamp.","Я вижу уличный фонарь."],
-"o_boat":["hero","I see a white boat.","Я вижу белую лодку."],
-"o_baby":["hero","I see a small baby.","Я вижу маленького малыша."],
-"o_ring":["hero","I see a gold ring.","Я вижу золотое кольцо."],
-"o_camel":["hero","I see a big camel.","Я вижу большого верблюда."]
+"o0": [
+"hero",
+"It is dark. Say the word, and the light comes back.",
+"Темно. Назови вещь, и свет вернётся."
+],
+"o1": [
+"hero",
+"The road is light again!",
+"Дорога снова светлая!"
+],
+"o_feather": [
+"hero",
+"I see a feather.",
+"Я вижу перо."
+],
+"o_gate": [
+"hero",
+"I see a gate.",
+"Я вижу ворота."
+],
+"o_wheat": [
+"hero",
+"I see wheat.",
+"Я вижу пшеницу."
+],
+"o_bridge": [
+"hero",
+"I see a bridge.",
+"Я вижу мост."
+],
+"o_church": [
+"hero",
+"I see a church.",
+"Я вижу церковь."
+],
+"o_bird": [
+"hero",
+"I see a bird.",
+"Я вижу птицу."
+],
+"o_cheese": [
+"hero",
+"I see cheese.",
+"Я вижу сыр."
+],
+"o_hole": [
+"hero",
+"I see a hole.",
+"Я вижу яму."
+],
+"o_red": [
+"hero",
+"I see a red house.",
+"Я вижу красный дом."
+],
+"o_blue": [
+"hero",
+"I see a blue house.",
+"Я вижу синий дом."
+],
+"o_ship": [
+"hero",
+"I see a ship.",
+"Я вижу корабль."
+],
+"o_map": [
+"hero",
+"I see a map.",
+"Я вижу карту."
+],
+"o_food": [
+"hero",
+"I see food.",
+"Я вижу еду."
+],
+"o_chair": [
+"hero",
+"I see a chair.",
+"Я вижу стул."
+],
+"o_bed": [
+"hero",
+"I see a bed.",
+"Я вижу кровать."
+],
+"o_wheels": [
+"hero",
+"I see two wheels.",
+"Я вижу два колеса."
+],
+"o_cup": [
+"hero",
+"I see a white cup.",
+"Я вижу белый кубок."
+],
+"o_knife": [
+"hero",
+"I see a knife.",
+"Я вижу нож."
+],
+"o_coin": [
+"hero",
+"I see a coin.",
+"Я вижу монету."
+],
+"o_fish": [
+"hero",
+"I see a fish.",
+"Я вижу рыбу."
+],
+"o_pillow": [
+"hero",
+"I see a pillow.",
+"Я вижу подушку."
+],
+"o_dog": [
+"hero",
+"I see a dog.",
+"Я вижу собаку."
+],
+"o_pen": [
+"hero",
+"I see a pen.",
+"Я вижу ручку."
+],
+"o_flag": [
+"hero",
+"I see a flag.",
+"Я вижу флаг."
+],
+"o_mirror": [
+"hero",
+"I see a mirror.",
+"Я вижу зеркало."
+],
+"o_horse": [
+"hero",
+"I see a horse.",
+"Я вижу коня."
+],
+"o_rope": [
+"hero",
+"I see a rope.",
+"Я вижу верёвку."
+],
+"o_cage": [
+"hero",
+"I see a cage.",
+"Я вижу клетку."
+],
+"o_hay": [
+"hero",
+"I see a lot of hay.",
+"Я вижу много сена."
+],
+"o_frame": [
+"hero",
+"I see a gold frame.",
+"Я вижу золотую раму."
+],
+"o_lamp": [
+"hero",
+"I see a street lamp.",
+"Я вижу уличный фонарь."
+],
+"o_boat": [
+"hero",
+"I see a white boat.",
+"Я вижу белую лодку."
+],
+"o_baby": [
+"hero",
+"I see a small baby.",
+"Я вижу маленького малыша."
+],
+"o_ring": [
+"hero",
+"I see a gold ring.",
+"Я вижу золотое кольцо."
+],
+"o_camel": [
+"hero",
+"I see a big camel.",
+"Я вижу большого верблюда."
+],
+"o_umbrella": [
+"hero",
+"I see a black umbrella.",
+"Я вижу чёрный зонт."
+],
+"o_hat": [
+"hero",
+"I see a nice hat.",
+"Я вижу красивую шляпу."
+],
+"o_stone": [
+"hero",
+"I see a heavy stone.",
+"Я вижу тяжёлый камень."
+],
+"o_sledge": [
+"hero",
+"I see a wooden sledge.",
+"Я вижу деревянные сани."
+],
+"o_throne": [
+"hero",
+"I see a golden throne.",
+"Я вижу золотой трон."
+],
+"o_candle": [
+"hero",
+"I see a burning candle.",
+"Я вижу горящую свечу."
+],
+"o_creature": [
+"hero",
+"I see a lonely creature.",
+"Я вижу одинокое существо."
+],
+"o_submarine": [
+"hero",
+"I see an enemy submarine.",
+"Я вижу вражескую подводную лодку."
+],
+"o_wheel": [
+"hero",
+"I see an enormous wheel.",
+"Я вижу огромное колесо."
+],
+"o_raft": [
+"hero",
+"I see a strange raft.",
+"Я вижу странный плот."
+],
+"o_head": [
+"hero",
+"I see a fake head.",
+"Я вижу поддельную голову."
+],
+"o_foot": [
+"hero",
+"I see a strange foot.",
+"Я вижу странную ногу."
+],
+"o_examiner": [
+"hero",
+"I see a strict examiner.",
+"Я вижу строгого экзаменатора."
+]
 }
