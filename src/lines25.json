@@ -1,0 +1,462 @@
+{
+"tk_morning0": [
+"emma",
+"Good to see you! Tell me, what does your morning look like?",
+"Рада тебя видеть! Расскажи, как проходит твоё утро?"
+],
+"tk_morning1": [
+"emma",
+"And what was different this morning?",
+"А что сегодня утром было по-другому?"
+],
+"tk_morning2": [
+"emma",
+"If you had one extra hour every morning, what would you do?",
+"Если бы каждое утро был лишний час, что бы ты делала?"
+],
+"tk_morningk0": [
+"emma",
+"Ooh, you need something hot to wake up! How do you like to drink it?",
+"О, тебе нужно что-то горячее, чтобы проснуться! Как ты любишь это пить?"
+],
+"tk_morningk1": [
+"emma",
+"Waking up is hard, I know! What helps you to get up?",
+"Просыпаться трудно, знаю! Что помогает тебе встать?"
+],
+"tk_food0": [
+"tom",
+"I'm hungry, so let's talk about food! What do you like to eat, and why?",
+"Я голодный, давай о еде! Что ты любишь есть и почему?"
+],
+"tk_food1": [
+"tom",
+"Can you cook it? Tell me how, step by step.",
+"Умеешь это готовить? Расскажи как, по шагам."
+],
+"tk_food2": [
+"tom",
+"What food did you hate when you were a child?",
+"Какую еду ты ненавидела в детстве?"
+],
+"tk_foodk0": [
+"tom",
+"Rice! I have heard about plov. What makes it so special?",
+"Рис! Я слышал про плов. Что в нём особенного?"
+],
+"tk_foodk1": [
+"tom",
+"Home food is the best! What is her best dish?",
+"Домашняя еда лучше всех! Какое у неё самое вкусное блюдо?"
+],
+"tk_city0": [
+"emma",
+"I have never been to your city. What should I see there?",
+"Я никогда не была в твоём городе. Что мне там посмотреть?"
+],
+"tk_city1": [
+"emma",
+"What don't you like about your city?",
+"А что тебе в твоём городе не нравится?"
+],
+"tk_city2": [
+"emma",
+"How will your city change in twenty years, do you think?",
+"Как, по-твоему, город изменится через двадцать лет?"
+],
+"tk_cityk0": [
+"emma",
+"Oh, traffic is a problem everywhere. How could people solve it?",
+"О, пробки везде проблема. Как люди могли бы её решить?"
+],
+"tk_cityk1": [
+"emma",
+"I love old places! Which one has the best story?",
+"Обожаю старые места! У какого самая интересная история?"
+],
+"tk_travel0": [
+"tom",
+"Tell me about a trip that you will never forget.",
+"Расскажи о поездке, которую ты никогда не забудешь."
+],
+"tk_travel1": [
+"tom",
+"What went wrong on a trip? Something always goes wrong!",
+"А что в поездке пошло не так? Всегда что-то идёт не так!"
+],
+"tk_travel2": [
+"tom",
+"Imagine I give you a free ticket. Where do you go, and who goes with you?",
+"Представь, я дарю тебе билет. Куда поедешь и с кем?"
+],
+"tk_travelk0": [
+"tom",
+"The sea! Do you prefer to swim or just to lie in the sun?",
+"Море! Ты больше любишь плавать или просто лежать на солнце?"
+],
+"tk_travelk1": [
+"tom",
+"Are you afraid of flying, or do you enjoy it?",
+"Ты боишься летать или тебе нравится?"
+],
+"tk_films0": [
+"emma",
+"I need something to watch tonight. What film or series do you recommend?",
+"Мне нечего смотреть вечером. Какой фильм или сериал посоветуешь?"
+],
+"tk_films1": [
+"emma",
+"What is it about? But please, don't tell me the end!",
+"О чём он? Только не рассказывай конец!"
+],
+"tk_films2": [
+"emma",
+"Is the book usually better than the film? What do you think?",
+"Книга обычно лучше фильма? Как думаешь?"
+],
+"tk_filmsk0": [
+"emma",
+"A love story! Do you believe in love at first sight?",
+"История любви! Веришь в любовь с первого взгляда?"
+],
+"tk_filmsk1": [
+"emma",
+"I can't watch scary films alone! Why do people like them?",
+"Я не могу смотреть страшное одна! Почему людям это нравится?"
+],
+"tk_friends0": [
+"tom",
+"Tell me about your best friend. How did you meet?",
+"Расскажи о лучшем друге. Как вы познакомились?"
+],
+"tk_friends1": [
+"tom",
+"What do you usually do together?",
+"Что вы обычно делаете вместе?"
+],
+"tk_friends2": [
+"tom",
+"Can a person have a hundred real friends? Why, or why not?",
+"Может у человека быть сто настоящих друзей? Почему?"
+],
+"tk_friendsk0": [
+"tom",
+"School friends stay for a long time! What were you like at school?",
+"Школьные друзья надолго! Какой ты была в школе?"
+],
+"tk_friendsk1": [
+"tom",
+"Sounds like fun! What was the last thing that made you two laugh?",
+"Весело! Что вас в последний раз рассмешило?"
+],
+"tk_weekend0": [
+"emma",
+"What did you do last weekend? I want all the details!",
+"Что ты делала в прошлые выходные? Хочу все подробности!"
+],
+"tk_weekend1": [
+"emma",
+"And what are you going to do next weekend?",
+"А что собираешься делать в следующие?"
+],
+"tk_weekend2": [
+"emma",
+"What is a perfect lazy day for you?",
+"Какой для тебя идеальный ленивый день?"
+],
+"tk_weekendk0": [
+"emma",
+"You worked at the weekend! Do you ever switch off completely?",
+"Ты работала в выходные! Ты вообще полностью отключаешься?"
+],
+"tk_weekendk1": [
+"emma",
+"Time with family is precious. What do you do together?",
+"Время с семьёй бесценно. Что вы делаете вместе?"
+],
+"tk_work0": [
+"tom",
+"So, what do you do? Do you work or study?",
+"Чем ты занимаешься? Работаешь или учишься?"
+],
+"tk_work1": [
+"tom",
+"What is the hardest part of it?",
+"Что в этом самое трудное?"
+],
+"tk_work2": [
+"tom",
+"If money were not important, what job would you choose?",
+"Если бы деньги были не важны, какую работу ты бы выбрала?"
+],
+"tk_workk0": [
+"tom",
+"So you spend a lot of time with a screen! How do you rest your eyes?",
+"Значит, ты много времени у экрана! Как даёшь глазам отдохнуть?"
+],
+"tk_workk1": [
+"tom",
+"Working with people is not easy! Tell me about a difficult person.",
+"Работать с людьми непросто! Расскажи о трудном человеке."
+],
+"tk_dream0": [
+"emma",
+"Let's dream a little. Where do you want to be in five years?",
+"Давай немного помечтаем. Где ты хочешь быть через пять лет?"
+],
+"tk_dream1": [
+"emma",
+"What is the first step to get there?",
+"Какой первый шаг к этому?"
+],
+"tk_dream2": [
+"emma",
+"What did you dream about when you were ten?",
+"О чём ты мечтала в десять лет?"
+],
+"tk_dreamk0": [
+"emma",
+"Your English is already working, we are talking! Why do you need it most?",
+"Твой английский уже работает, мы же говорим! Зачем он тебе больше всего?"
+],
+"tk_dreamk1": [
+"emma",
+"Good plan! What will you do on the first day when it happens?",
+"Хороший план! Что сделаешь в первый день, когда это случится?"
+],
+"tk_music0": [
+"tom",
+"What music do you listen to when you are happy? And when you are sad?",
+"Какую музыку слушаешь, когда радостно? А когда грустно?"
+],
+"tk_music1": [
+"tom",
+"Tell me about a concert, or about a singer you would love to see.",
+"Расскажи о концерте или о певце, которого хотела бы увидеть."
+],
+"tk_music2": [
+"tom",
+"Can music help people to learn a language? How?",
+"Может музыка помочь учить язык? Как?"
+],
+"tk_musick0": [
+"tom",
+"You dance! When did you last dance, and where?",
+"Ты танцуешь! Когда и где танцевала в последний раз?"
+],
+"tk_musick1": [
+"tom",
+"Wow, you can make music! Was it difficult to learn?",
+"Ух ты, ты сама играешь! Трудно было учиться?"
+],
+"tk_tech0": [
+"emma",
+"How many hours a day do you spend on your phone? Be honest!",
+"Сколько часов в день ты проводишь в телефоне? Честно!"
+],
+"tk_tech1": [
+"emma",
+"Imagine one week without the internet. What would happen to you?",
+"Представь неделю без интернета. Что бы с тобой было?"
+],
+"tk_tech2": [
+"emma",
+"Do robots and computers make our life better or worse?",
+"Роботы и компьютеры делают жизнь лучше или хуже?"
+],
+"tk_techk0": [
+"emma",
+"Videos eat our time! What did you learn from them?",
+"Видео съедают время! А чему ты из них научилась?"
+],
+"tk_techk1": [
+"emma",
+"So it is not only for fun. Could you do your work without a phone?",
+"Значит, не только для развлечения. Смогла бы работать без телефона?"
+],
+"tk_change0": [
+"tom",
+"If you could change one thing in the world, what would it be?",
+"Если бы можно было изменить одну вещь в мире, что бы это было?"
+],
+"tk_change1": [
+"tom",
+"Why is it so difficult to change it?",
+"Почему это так трудно изменить?"
+],
+"tk_change2": [
+"tom",
+"And what is one thing that you changed in yourself?",
+"А что ты изменила в себе?"
+],
+"tk_changek0": [
+"tom",
+"I agree, peace is the most important thing. What can ordinary people do?",
+"Согласен, мир важнее всего. Что могут сделать обычные люди?"
+],
+"tk_changek1": [
+"tom",
+"Education! What should every child learn at school?",
+"Образование! Чему каждый ребёнок должен научиться в школе?"
+],
+"tk_re0": [
+"emma",
+"Really? That's interesting!",
+"Правда? Интересно!"
+],
+"tk_re1": [
+"emma",
+"I see. I like the way you think.",
+"Понимаю. Мне нравится, как ты думаешь."
+],
+"tk_re2": [
+"emma",
+"Oh, nice!",
+"О, здорово!"
+],
+"tk_re3": [
+"emma",
+"I know what you mean.",
+"Понимаю, о чём ты."
+],
+"tk_me": [
+"emma",
+"Can you say a little more? Why do you think so?",
+"Можешь сказать чуть больше? Почему ты так думаешь?"
+],
+"tk_be": [
+"emma",
+"Thank you, I really enjoyed talking to you! Now let's look at your English.",
+"Спасибо, мне правда было приятно поговорить! А теперь посмотрим на твой английский."
+],
+"tk_se": [
+"emma",
+"Let's say it again, but better.",
+"Давай скажем это ещё раз, только лучше."
+],
+"tk_ee": [
+"emma",
+"Perfect! See you next time!",
+"Отлично! До следующей встречи!"
+],
+"tk_rt0": [
+"tom",
+"Really? That's interesting!",
+"Правда? Интересно!"
+],
+"tk_rt1": [
+"tom",
+"I see. I like the way you think.",
+"Понимаю. Мне нравится, как ты думаешь."
+],
+"tk_rt2": [
+"tom",
+"Oh, nice!",
+"О, здорово!"
+],
+"tk_rt3": [
+"tom",
+"I know what you mean.",
+"Понимаю, о чём ты."
+],
+"tk_mt": [
+"tom",
+"Can you say a little more? Why do you think so?",
+"Можешь сказать чуть больше? Почему ты так думаешь?"
+],
+"tk_bt": [
+"tom",
+"Thank you, I really enjoyed talking to you! Now let's look at your English.",
+"Спасибо, мне правда было приятно поговорить! А теперь посмотрим на твой английский."
+],
+"tk_st": [
+"tom",
+"Let's say it again, but better.",
+"Давай скажем это ещё раз, только лучше."
+],
+"tk_et": [
+"tom",
+"Perfect! See you next time!",
+"Отлично! До следующей встречи!"
+],
+"ie_hi": [
+"mrs",
+"Hello. I am going to give you a topic. You have one minute to prepare, and then you speak for two minutes.",
+"Здравствуйте. Я дам вам тему. Минута на подготовку, потом вы говорите две минуты."
+],
+"ie_go": [
+"mrs",
+"Your time is up. Please start speaking now.",
+"Время вышло. Начинайте говорить."
+],
+"ie_stop": [
+"mrs",
+"Thank you. That is the end of your two minutes.",
+"Спасибо. Ваши две минуты закончились."
+],
+"ie_end": [
+"mrs",
+"Thank you. That is the end of the speaking test.",
+"Спасибо. Это конец устной части."
+],
+"ie_q0": [
+"mrs",
+"Do you think experience teaches us better than school?",
+"Опыт учит нас лучше, чем школа?"
+],
+"ie_q1": [
+"mrs",
+"Why do people in big cities need quiet places?",
+"Зачем людям в больших городах тихие места?"
+],
+"ie_q2": [
+"mrs",
+"Is it better to give money or a present?",
+"Что лучше дарить: деньги или подарок?"
+],
+"ie_q3": [
+"mrs",
+"Why are some people always late?",
+"Почему некоторые люди всегда опаздывают?"
+],
+"ie_q4": [
+"mrs",
+"Are things made by hand better than things from a factory?",
+"Ручная работа лучше фабричной?"
+],
+"ie_q5": [
+"mrs",
+"Is it ever too late to learn something new?",
+"Бывает ли поздно учиться новому?"
+],
+"ie_q6": [
+"mrs",
+"Should every student learn history at school?",
+"Должен ли каждый ученик учить историю?"
+],
+"ie_q7": [
+"mrs",
+"Should young people ask their parents before a big decision?",
+"Должны ли молодые советоваться с родителями?"
+],
+"ie_q8": [
+"mrs",
+"Do families today eat together less than before?",
+"Семьи сегодня реже едят вместе?"
+],
+"ie_q9": [
+"mrs",
+"Do people depend on their phones too much?",
+"Люди слишком зависят от телефонов?"
+],
+"ie_q10": [
+"mrs",
+"How can cities prepare for very bad weather?",
+"Как города могут готовиться к плохой погоде?"
+],
+"ie_q11": [
+"mrs",
+"Do children learn more from parents or from friends?",
+"Дети больше учатся у родителей или у друзей?"
+]
+}

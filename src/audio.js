@@ -21,7 +21,7 @@ export const audio={
  hush(){line.n++;const p=pend;pend=null;if(p)setTimeout(p.fin,0);speaking=false;if(syn)syn.cancel();if(cur){cur.pause();cur=null}},
  say(id,l,done,slow){if(pend&&pend.id===id&&!done){done=pend.fin;pend=null}this.hush();const tok=line.n;let ok=false;if(!set.voice){setTimeout(()=>{if(done)done()},1100+l[1].length*60);return}speaking=true;const fin=()=>{if(ok)return;ok=true;clearTimeout(stop);if(pend&&pend.fin===fin)pend=null;if(tok===line.n)speaking=false;if(done)done()};const stop=setTimeout(fin,3000+l[1].length*170);const end=()=>{if(tok===line.n)fin()};pend={id,fin};
   if(l[0]==='radio'){noise(.35,1800,.1,.8);}
-  if(have[id]){cur=new Audio('audio/'+id+'.mp3?v='+have[id]);cur.onended=end;cur.playbackRate=slow?.8:1;cur.play().catch(()=>speak(l,end,slow))}else speak(l,end,slow)},
+  if(have[id]){cur=new Audio('audio/'+id+'.mp3?v='+have[id]);cur.onended=end;cur.playbackRate=slow===true?.8:slow||1;cur.play().catch(()=>speak(l,end,slow))}else speak(l,end,slow)},
  bark(n=2){for(let i=0;i<n;i++){tone(560,.13,.2,'sawtooth',i*.24,300);noise(.1,900,.12,.8)}},
  lute(f,v=.05){tone(f,.7,v,'triangle');tone(f*2,.35,v*.35,'sine')},step(){noise(.09,650+Math.random()*250,.16,.7)},pick(){out=ui;[523,659,784,1047].forEach((f,i)=>tone(f,.5,.07,'triangle',i*.08));out=amb},good(){out=ui;tone(660,.18,.06,'triangle');tone(990,.3,.06,'triangle',.09);out=amb},miss(){out=ui;tone(300,.25,.05,'triangle',0,220);out=amb},click(){noise(.05,2400,.25,2);tone(130,.4,.12,'sawtooth',.03,60)},whoosh(){noise(.3,900,.12,.6)},
  boom(){tone(92,.3,.3,'sine',0,52);tone(88,.3,.26,'sine',.24,50)},patter(){for(let i=0;i<9;i++)noise(.07,420,.18,1,'bandpass',i*.1)},rumble(){for(let i=0;i<26;i++)noise(.12,160+Math.random()*90,.22,1,'lowpass',i*.17)},creak(){tone(210,.9,.05,'sawtooth',0,330);tone(190,.6,.04,'sawtooth',.8,120)},shout(){noise(.45,1200,.2,.5);tone(420,.35,.06,'square',0,210)},
@@ -29,4 +29,4 @@ export const audio={
 };
 function gains(){if(ac)amb.gain.setTargetAtTime(set.bg?(duckOn?.12:.8):0,ac.currentTime,.06)}
 function line(){}line.n=0;let pend=null;
-function speak(l,end,slow){if(!syn)return;const w=want[l[0]]||(l[0]==='mom'?want.hero:l[0]==='bird'?want.spanish:want.radio),u=new SpeechSynthesisUtterance(l[1]),vs=syn.getVoices(),lang=w[1].slice(0,2);u.voice=vs.find(v=>w[0].test(v.name)&&v.lang.startsWith(lang))||vs.find(v=>v.lang.replace('_','-')===w[1])||null;u.lang=u.voice?u.voice.lang:w[1];u.pitch=w[2];u.rate=slow?.5:w[3];u.onend=end;u.onerror=end;syn.speak(u)}
+function speak(l,end,slow){if(!syn)return;const w=want[l[0]]||(/^(mom|emma|mrs|word)$/.test(l[0])?want.hero:l[0]==='bird'?want.spanish:want.radio),u=new SpeechSynthesisUtterance(l[1]),vs=syn.getVoices(),lang=w[1].slice(0,2);u.voice=vs.find(v=>w[0].test(v.name)&&v.lang.startsWith(lang))||vs.find(v=>v.lang.replace('_','-')===w[1])||null;u.lang=u.voice?u.voice.lang:w[1];u.pitch=w[2];u.rate=slow?(slow<.7?.4:.5):w[3];u.onend=end;u.onerror=end;syn.speak(u)}
